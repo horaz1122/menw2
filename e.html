@@ -1,2278 +1,363 @@
 <!DOCTYPE html>
 <html lang="ku" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ئەپی ئامادەکاری تاقیکردنەوەی ئینگلیزی</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Vazirmatn for Kurdish/Arabic & Inter for English -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        body {
-            font-family: 'Vazirmatn', 'Inter', sans-serif;
-            background-color: #f3f6fb;
-            color: #1e293b;
-            -webkit-tap-highlight-color: transparent;
-        }
-        .en-text {
-            font-family: 'Inter', sans-serif;
-            direction: ltr;
-            unicode-bidi: isolate;
-        }
-        /* Custom Scrollbar for horizontal tabs */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-        /* 3D Flip Card Styles */
-        .perspective-1000 {
-            perspective: 1000px;
-        }
-        .transform-style-3d {
-            transform-style: preserve-3d;
-            transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
-        }
-        .backface-hidden {
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-            transform: rotateY(180deg);
-        }
-        /* Smooth fade animation */
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .animate-fade-in {
-            animation: fadeIn 0.3s ease-out forwards;
-        }
-        /* Print Styles for Malzama (PDF/Print) */
-        @media print {
-            header, nav, .no-print, button {
-                display: none !important;
-            }
-            body {
-                background-color: #ffffff !important;
-                padding: 0 !important;
-            }
-            #tab-guide {
-                display: block !important;
-            }
-            .guide-topic-group {
-                display: block !important;
-            }
-            .shadow-sm, .shadow-md, .shadow-lg {
-                box-shadow: none !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تاقیکردنەوەی کوردۆلۆجی (وەرزی یەک)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col pb-12">
+<body class="bg-slate-100 text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
 
-    <!-- Top Header & Progress Bar -->
-    <header class="bg-gradient-to-l from-indigo-700 via-blue-600 to-indigo-800 text-white shadow-lg sticky top-0 z-40">
-        <div class="max-w-3xl mx-auto px-4 pt-4 pb-3">
-            <div class="flex items-center justify-between gap-2">
-                <div>
-                    <h1 class="text-lg sm:text-xl font-extrabold flex items-center gap-2">
-                        <i class="fa-solid fa-graduation-cap text-amber-300"></i>
-                        <span>ئامادەکاری تاقیکردنەوەی ئینگلیزی</span>
-                    </h1>
-                    <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">مەلزەمە و ڕاهێنانی گشتگیر بۆ هەموو بابەتەکان</p>
-                </div>
-                <div class="bg-white/15 backdrop-blur-sm px-3 py-1.5 rounded-xl text-center border border-white/20">
-                    <span class="block text-[11px] text-indigo-100">فلاشکارتی لەبەرکراو</span>
-                    <span id="header-progress-text" class="text-sm font-bold text-amber-300">0 / 26</span>
-                </div>
-            </div>
-
-            <!-- Overall Progress Bar -->
-            <div class="w-full bg-indigo-950/50 h-2 rounded-full mt-3 overflow-hidden">
-                <div id="header-progress-bar" class="bg-amber-400 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
-            </div>
+  <div class="max-w-3xl mx-auto space-y-6">
+    
+    <!-- Header & Score Bar -->
+    <header class="bg-gradient-to-l from-indigo-700 to-blue-600 text-white rounded-2xl p-6 shadow-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold">تاقیکردنەوەی کوردۆلۆجی</h1>
+          <p class="text-indigo-100 mt-1 text-sm">بەپێی مەلزەمە و دەفتەرەکەت خۆت تاقیبکەرەوە</p>
         </div>
+        <div class="bg-white/15 backdrop-blur-sm border border-white/25 rounded-xl px-4 py-2.5 text-center shrink-0">
+          <div class="text-xs text-indigo-100">نمرەی ئێستا</div>
+          <div id="scoreDisplay" class="text-2xl font-extrabold">0 / 22</div>
+        </div>
+      </div>
 
-        <!-- Navigation Tabs -->
-        <nav class="bg-white text-slate-700 border-b border-slate-200 shadow-sm">
-            <div class="max-w-3xl mx-auto flex overflow-x-auto no-scrollbar px-2 py-1.5 gap-1.5" id="nav-tabs">
-                <button onclick="switchTab('guide')" data-tab="guide" class="tab-btn active-tab flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all bg-indigo-600 text-white shadow-sm">
-                    <i class="fa-solid fa-book-open"></i>
-                    <span>پوختەی وانەکان</span>
-                </button>
-                <button onclick="switchTab('flashcards')" data-tab="flashcards" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all hover:bg-slate-100 text-slate-600">
-                    <i class="fa-solid fa-layer-group"></i>
-                    <span>فلاشکارت</span>
-                </button>
-                <button onclick="switchTab('unscramble')" data-tab="unscramble" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all hover:bg-slate-100 text-slate-600">
-                    <i class="fa-solid fa-arrow-down-a-z"></i>
-                    <span>ڕیزکردن و گۆڕین</span>
-                </button>
-                <button onclick="switchTab('blanks')" data-tab="blanks" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all hover:bg-slate-100 text-slate-600">
-                    <i class="fa-solid fa-pen-to-square"></i>
-                    <span>پڕکردنەوەی بۆشایی</span>
-                </button>
-                <button onclick="switchTab('quiz')" data-tab="quiz" class="tab-btn flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all hover:bg-slate-100 text-slate-600">
-                    <i class="fa-solid fa-clipboard-check"></i>
-                    <span>تاقیکردنەوەی گشتی</span>
-                </button>
-            </div>
-        </nav>
+      <!-- Mode Switcher -->
+      <div class="mt-5 pt-4 border-t border-white/20 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex gap-2">
+          <button onclick="setFilter('all')" id="btn-all" class="bg-white text-indigo-700 font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition">هەمووی (٢٢)</button>
+          <button onclick="setFilter('mcq')" id="btn-mcq" class="bg-indigo-800/60 text-white hover:bg-indigo-800 font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition">هەڵبژاردن (١٦)</button>
+          <button onclick="setFilter('written')" id="btn-written" class="bg-indigo-800/60 text-white hover:bg-indigo-800 font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition">پرسیاری نووسین (٦)</button>
+        </div>
+        <button onclick="resetQuiz()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition">
+          دووبارە دەستپێکردنەوە
+        </button>
+      </div>
     </header>
 
-    <!-- Main Content Container -->
-    <main class="max-w-3xl w-full mx-auto px-4 pt-5 flex-1">
+    <!-- Questions Container -->
+    <div id="quizContainer" class="space-y-4"></div>
 
-        <!-- ========================================================= -->
-        <!-- TAB 1: STUDY GUIDE & NOTES (مەلزەمە و پوختەی وانەکان)      -->
-        <!-- ========================================================= -->
-        <section id="tab-guide" class="tab-content space-y-5 animate-fade-in">
-            
-            <!-- Quick Filter Pills & Print Malzama Button -->
-            <div class="no-print bg-white p-3 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap gap-2 items-center justify-between">
-                <div class="flex flex-wrap gap-1.5" id="guide-filter-btns">
-                    <button onclick="filterGuideTopic('all')" data-topic="all" class="guide-filter-btn bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition">هەموو مەلزەمەکە</button>
-                    <button onclick="filterGuideTopic('advice_sug')" data-topic="advice_sug" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">ئامۆژگاری و پێشنیار (نوێ)</button>
-                    <button onclick="filterGuideTopic('tenses')" data-topic="tenses" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">٤ کاتەکەی ڕێزمان</button>
-                    <button onclick="filterGuideTopic('email')" data-topic="email" class="guide-filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-xl text-xs font-bold transition">بابەتی ئیمەیڵ</button>
-                </div>
-                <button onclick="window.print()" class="bg-rose-600 hover:bg-rose-700 text-white px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-print"></i>
-                    <span>چاپکردنی مەلزەمە</span>
-                </button>
+  </div>
+
+  <script>
+    const questions = [
+      // Multiple Choice Questions (هەڵبژاردن)
+      {
+        id: 1,
+        type: 'mcq',
+        q: 'لە سیستەمی لۆگۆگرافیدا هەر هێمایەک چی دەنوێنێت؟',
+        options: ['بڕگەیەک', 'وشەیەک، مۆرفیمێک یان یەکەیەکی واتایی', 'تەنها دەنگێک', 'خاڵبەندی'],
+        answer: 1
+      },
+      {
+        id: 2,
+        type: 'mcq',
+        q: 'لە کام سیستەمدا هەر هێمایەک (بڕگەیەک) دەنوێنێت؟',
+        options: ['ئەلفابێتیکی', 'لۆگۆگرافی', 'بڕگەیی', 'وێنەیی'],
+        answer: 2
+      },
+      {
+        id: 3,
+        type: 'mcq',
+        q: 'لە کۆندا سیستەمی نووسین زیاتر چۆن بووە؟',
+        options: ['ئەلفابێتیکی', 'وێنەیی و بیرۆکەیی', 'بڕگەیی', 'لاتینی'],
+        answer: 1
+      },
+      {
+        id: 4,
+        type: 'mcq',
+        q: 'مێژووی نووسینی لۆگۆگرافی بە بەراورد بە ئەلفابێتی چۆنە؟',
+        options: ['نوێترە', 'هاوتەمەنن', 'کۆنترە', 'هیچیان'],
+        answer: 2
+      },
+      {
+        id: 5,
+        type: 'mcq',
+        q: 'ئەو خەتانەی لە ناو کۆمەڵگای کوردی بەر لە هاتنی ئیسلام هەبوون زیاتر چ جۆرێک بوون؟',
+        options: ['ئەلفابێتیکی', 'لۆگۆگرافی', 'لاتینی', 'عەرەبی'],
+        answer: 1
+      },
+      {
+        id: 6,
+        type: 'mcq',
+        q: 'سیستەمی نووسین لە زمانی کوردی چ بە شێوەی کوردی بێت یان لاتینی چ سیستەمێکە؟',
+        options: ['سیستەمێکی لۆگۆگرافییە', 'سیستەمێکی بڕگەییە', 'سیستەمێکی ئەلفبێیە', 'سیستەمێکی وێنەییە'],
+        answer: 2
+      },
+      {
+        id: 7,
+        type: 'mcq',
+        q: 'زمانی چینی لە سەردەمی ئێستادا بە کام سیستەم دەنووسرێت؟',
+        options: ['ئەلفابێتیکی', 'لۆگۆگرافی', 'مێخی', 'پەهلەوی'],
+        answer: 1
+      },
+      {
+        id: 8,
+        type: 'mcq',
+        q: 'ئەلفبێی ئینگلیزی، لاتینی و یۆنانی لە چییەوە وەرگیراون (پەیدا بوون)؟',
+        options: ['فینیقییەوە', 'مێخییەوە', 'پەهلەوییەوە', 'ئارامییەوە'],
+        answer: 0
+      },
+      {
+        id: 9,
+        type: 'mcq',
+        q: 'دەوڵەتی میدیا لە سەردەمی ڕێبەری ئەستیاگس (کێ) سەرەتای دەرکەوتنی سیستەمی دیموکراتی بوو لە ڕۆژهەڵاتدا؟',
+        options: ['کورش', 'زەردەشت', 'کەیخەسرەو', 'ئازەربورد'],
+        answer: 2
+      },
+      {
+        id: 10,
+        type: 'mcq',
+        q: 'ئاڤێستا بە چ خەتێک دابەزیوە (نووسراوە) و بۆ کێ دابەزیوە؟',
+        options: ['خەتی ئاریا - بۆ کورش', 'خەتی مێخی - بۆ زەردەشت', 'خەتی ئێزیدی - بۆ ئازەربورد', 'خەتی پەهلەوی - بۆ کەیخەسرەو'],
+        answer: 1
+      },
+      {
+        id: 11,
+        type: 'mcq',
+        q: 'خەتی ئاریا هی کێیە و لە چەند هێما پێکدێت؟',
+        options: ['کورش - ٣٦ هێما', 'زەردەشت - ٤٤ هێما', 'کەیخەسرەو - ٣١ هێما', 'ئازەربورد - ٣٧ هێما'],
+        answer: 0
+      },
+      {
+        id: 12,
+        type: 'mcq',
+        q: 'کێ ئەلفبێیەکی کوردی لەسەر شێوازی ئەلفبێی پەهلەوی داهێناوە؟',
+        options: ['ولیەم جۆن تۆمس', 'کورش', 'ئازەربورد', 'زەردەشت'],
+        answer: 2
+      },
+      {
+        id: 13,
+        type: 'mcq',
+        q: 'خەتی ئێزیدییان لە چەند پیت پێکهاتووە؟',
+        options: ['٣٧ پیت', '٤٤ پیت', '٣٦ پیت', '٣١ پیت'],
+        answer: 3
+      },
+      {
+        id: 14,
+        type: 'mcq',
+        q: '٧ پیت لە ناو ئەم خەتەدا هەیە کە لە ناو هیچ ئەلفبێیەکی زمانی تردا نە پیتی هەیە نە دەنگ، ئەو خەتە کامەیە؟',
+        options: ['خەتی مێخی', 'خەتی ماسی سۆرانی (٣٧ پیت)', 'خەتی ئێزیدی', 'خەتی ئاریا'],
+        answer: 1
+      },
+      {
+        id: 15,
+        type: 'mcq',
+        q: 'کەرەستەی ئەدەب چییە و مێژووی سەرهەڵدانی دەگەڕێتەوە بۆ کەی؟',
+        options: ['وشەیە - پێش نووسین', 'هێمایە - دوای نووسین', 'دەنگە - سەردەمی ئیسلام', 'پیتە - ٨٠٠ پ.ز'],
+        answer: 0
+      },
+      {
+        id: 16,
+        type: 'mcq',
+        q: 'یەکەم کەس کێ بوو زاراوەی فۆلکلۆری بەکارهێنا؟',
+        options: ['ئازەربورد', 'ولیەم جۆن تۆمس', 'ئەستیاگس', 'کورش'],
+        answer: 1
+      },
+
+      // Written / Flashcard Questions (پرسیاری نووسین و پێناسە)
+      {
+        id: 17,
+        type: 'written',
+        q: 'پێناسەی (پیتی ستاندارد) بنووسە:',
+        modelAnswer: 'ئەو پیتانەن کە لە زمانێکدا دانیان پێدانراوە و نووسینیان پێ دەکرێت و هەموو خوێندەوارێکی زمانەکە تێیان دەگات و دەمان ناسێتەوە.'
+      },
+      {
+        id: 18,
+        type: 'written',
+        q: 'بۆچی گومان دەکرێت کە کتێبی (جلیوە و مەسحەفا ڕەش) بە خەتی ئێزیدی نووسرابێت؟ (دوو هۆکار)',
+        modelAnswer: '١- تەمەنی ئەم دوو کتێبە لە ڕووی مێژووەوە هێندە کۆن نییە.\n٢- ئێزیدییەکان زۆربەیان کرمانجین بەڵام نووسینی ئەم دوو کتێبە لە سۆرانی نزیکترە.'
+      },
+      {
+        id: 19,
+        type: 'written',
+        q: 'تایبەتمەندییەکانی خەتی مێخی چین؟ (سێ خاڵ)',
+        modelAnswer: '١- لە ڕاستەوە بۆ چەپ دەست پێ دەکات.\n٢- ژمارەی پیتەکانی ٤٤ پیتە.\n٣- سەر و ژێری بە پیت دەنووسرێت نەک بە هێما.'
+      },
+      {
+        id: 20,
+        type: 'written',
+        q: 'جیاوازی نێوان (دەنگ) و (فۆنیم) چییە لەگەڵ نموونە؟',
+        modelAnswer: '• دەنگ: ١- توانای گۆڕینی مانای نییە. ٢- ناچێتە بواری دەنگسازییەوە. ٣- نموونە: سەگ - هەگ ، سەوز - هەوز.\n• فۆنیم: ١- توانای گۆڕینی مانای هەیە. ٢- دەچێتە بواری دەنگسازییەوە. ٣- نموونە: شار - بار ، شاخ - داخ.'
+      },
+      {
+        id: 21,
+        type: 'written',
+        q: 'بەکارهێنانی هەریەک لە (خاڵ . ) و (جووت کەوانەی بچووک « ») و (جووت کەوانەی گەورە —) بنووسە:',
+        modelAnswer: '• خاڵ ( . ): بۆ کورتکردنەوەی ناوێکی تایبەتی بوارێک یان نازناوێک (وەک: پ.د - ک.د.ک).\n• جووت کەوانەی بچووک: لە کاتی گێڕانەوەی وتەیەک کە هی خۆمان نییە، یان بۆ جەختکردنەوە لەسەر وشەیەک بۆ سەرنج ڕاکێشانی خوێنەر.\n• جووت کەوانەی گەورە: لە کاتی بوونی دەستەواژەیەک کە مانا هەڵگر بێت.'
+      },
+      {
+        id: 22,
+        type: 'written',
+        q: 'پێناسەی (ئەدەب) چییە؟',
+        modelAnswer: 'داڕشتنێکی هونەرییە بۆ ئەزموونێکی سیمبولی.'
+      }
+    ];
+
+    let userAnswers = {};
+    let revealedWritten = {};
+    let selfScores = {};
+    let currentFilter = 'all';
+
+    function updateScore() {
+      let score = 0;
+      questions.forEach(q => {
+        if (q.type === 'mcq' && userAnswers[q.id] === q.answer) {
+          score++;
+        } else if (q.type === 'written' && selfScores[q.id] === true) {
+          score++;
+        }
+      });
+      document.getElementById('scoreDisplay').textContent = `${score} / ${questions.length}`;
+    }
+
+    function selectOption(qId, optIdx) {
+      if (userAnswers[qId] !== undefined) return;
+      userAnswers[qId] = optIdx;
+      updateScore();
+      renderQuiz();
+    }
+
+    function toggleWrittenAnswer(qId) {
+      revealedWritten[qId] = !revealedWritten[qId];
+      renderQuiz();
+    }
+
+    function markSelfScore(qId, isCorrect) {
+      selfScores[qId] = isCorrect;
+      updateScore();
+      renderQuiz();
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      ['all', 'mcq', 'written'].forEach(f => {
+        const btn = document.getElementById(`btn-${f}`);
+        if (f === filter) {
+          btn.className = 'bg-white text-indigo-700 font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition';
+        } else {
+          btn.className = 'bg-indigo-800/60 text-white hover:bg-indigo-800 font-bold px-3.5 py-1.5 rounded-lg text-xs sm:text-sm cursor-pointer transition';
+        }
+      });
+      renderQuiz();
+    }
+
+    function resetQuiz() {
+      userAnswers = {};
+      revealedWritten = {};
+      selfScores = {};
+      updateScore();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      const container = document.getElementById('quizContainer');
+      container.innerHTML = '';
+
+      const filtered = questions.filter(q => currentFilter === 'all' || q.type === currentFilter);
+
+      filtered.forEach((q, index) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6 transition';
+
+        if (q.type === 'mcq') {
+          const answered = userAnswers[q.id] !== undefined;
+          const chosen = userAnswers[q.id];
+
+          let optionsHtml = q.options.map((opt, idx) => {
+            let btnClass = 'border-slate-200 bg-slate-50 hover:bg-indigo-50 hover:border-indigo-300 text-slate-800';
+            let badge = '';
+
+            if (answered) {
+              if (idx === q.answer) {
+                btnClass = 'border-emerald-500 bg-emerald-50 text-emerald-900 font-bold';
+                badge = '<span class="text-emerald-600 font-extrabold text-sm">✓ ڕاستە</span>';
+              } else if (idx === chosen) {
+                btnClass = 'border-rose-500 bg-rose-50 text-rose-900 font-bold';
+                badge = '<span class="text-rose-600 font-extrabold text-sm">✕ هەڵەیە</span>';
+              } else {
+                btnClass = 'border-slate-200 bg-slate-50/50 text-slate-400';
+              }
+            }
+
+            return `
+              <button onclick="selectOption(${q.id}, ${idx})" ${answered ? 'disabled' : ''}
+                class="w-full text-right border-2 rounded-xl px-4 py-3 text-sm sm:text-base transition flex items-center justify-between gap-2 ${btnClass} ${answered ? 'cursor-default' : 'cursor-pointer'}">
+                <span>${opt}</span>
+                ${badge}
+              </button>
+            `;
+          }).join('');
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-4">
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">
+                <span class="text-indigo-600 ml-1">${q.id}.</span> ${q.q}
+              </h3>
+              <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-md shrink-0">هەڵبژاردن</span>
+            </div>
+            <div class="space-y-2.5">
+              ${optionsHtml}
+            </div>
+          `;
+        } else {
+          const isRevealed = !!revealedWritten[q.id];
+          const selfScore = selfScores[q.id];
+
+          card.innerHTML = `
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <h3 class="font-bold text-slate-900 text-base sm:text-lg">
+                <span class="text-teal-600 ml-1">${q.id}.</span> ${q.q}
+              </h3>
+              <span class="bg-teal-100 text-teal-900 text-xs font-bold px-2.5 py-1 rounded-md shrink-0">پرسیار و وەڵام</span>
             </div>
 
-            <!-- NEW SECTION: ADVICE & MAKING SUGGESTIONS (لاپەڕە ١٥ D) -->
-            <div class="guide-topic-group space-y-4" data-group="advice_sug">
-                <div class="bg-gradient-to-l from-rose-700 to-pink-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-                    <div>
-                        <h2 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-hand-holding-heart text-amber-300"></i>
-                            <span>بەشی یەکەم: ئامۆژگاری و پێشنیارکردن (Advice & Suggestions)</span>
-                        </h2>
-                        <p class="text-xs text-rose-100 mt-0.5">پەیمانگەی نۆڵجی ناحکومی - یاسا و نموونەکانی ناو دەفتەر</p>
-                    </div>
-                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">٢ بابەت</span>
-                </div>
+            <textarea rows="3" placeholder="وەڵامەکەت لێرە بنووسە بۆ تاقیکردنەوەی خۆت..."
+              class="w-full border border-slate-300 rounded-xl p-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-teal-500 bg-slate-50/50"></textarea>
 
-                <!-- 1. Advice Card -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-rose-50 px-4 py-3 border-b border-rose-100 flex flex-wrap items-center justify-between gap-2">
-                        <h3 class="font-bold text-rose-900 text-base flex items-center gap-2">
-                            <span class="bg-rose-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">١</span>
-                            <span>ئامۆژگاری (Advice)</span>
-                        </h3>
-                        <span class="en-text text-xs font-extrabold bg-white text-rose-800 px-3 py-1 rounded-lg border border-rose-200">
-                            S + should (not) + V.base + Complement
-                        </span>
-                    </div>
-                    <div class="p-4 space-y-3">
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            بۆ پێدانی ئامۆژگاری بە کەسێک وشەی <span class="en-text font-bold text-emerald-700">should</span> (دەبێت) یان <span class="en-text font-bold text-rose-700">should not / shouldn't</span> (نابێت) بەکاردەهێنین و دوای ئەوان کردارەکە هەمیشە بە سادەیی (<span class="en-text font-bold">V.base</span>) دێت:
-                        </p>
-                        <div class="space-y-2.5">
-                            <!-- Example 1 -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">پرسیار ١</span>
-                                    <span class="en-text text-sm font-semibold text-slate-700 flex-1">Azad has a difficult exam.</span>
-                                    <button onclick="speakText('Azad has a difficult exam. Azad should study hard.')" class="text-rose-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                                </div>
-                                <div class="flex items-center gap-2 pt-1 border-t border-slate-200/70">
-                                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">وەڵام</span>
-                                    <span class="en-text text-sm font-extrabold text-emerald-800">Azad should study hard.</span>
-                                </div>
-                                <span class="text-xs text-slate-500 block">ئازاد تاقیکردنەوەیەکی قورسی هەیە ← ئازاد دەبێت بە سەختی بخوێنێت.</span>
-                            </div>
+            <div class="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="toggleWrittenAnswer(${q.id})"
+                class="bg-teal-600 hover:bg-teal-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm cursor-pointer transition">
+                ${isRevealed ? 'شاردنەوەی وەڵامی دەفتەر' : 'پیشاندانی وەڵامی دەفتەر'}
+              </button>
 
-                            <!-- Example 2 -->
-                            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
-                                <div class="flex items-center justify-between gap-2">
-                                    <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">پرسیار ٢</span>
-                                    <span class="en-text text-sm font-semibold text-slate-700 flex-1">Naz has a throat ache. (advise her / use: drink cold water)</span>
-                                    <button onclick="speakText('Naz has a throat ache. Naz should not drink cold water.')" class="text-rose-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                                </div>
-                                <div class="flex items-center gap-2 pt-1 border-t border-slate-200/70">
-                                    <span class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">وەڵام</span>
-                                    <span class="en-text text-sm font-extrabold text-rose-700">Naz should not drink cold water.</span>
-                                </div>
-                                <span class="text-xs text-slate-500 block">ناز قوڕگ ئێشەی هەیە ← ناز نابێت ئاوی سارد بخواتەوە.</span>
-                            </div>
-                        </div>
-                    </div>
+              ${isRevealed ? `
+                <div class="flex items-center gap-2">
+                  <span class="text-xs text-slate-500">وەڵامەکەت ڕاست بوو؟</span>
+                  <button onclick="markSelfScore(${q.id}, true)"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition ${selfScore === true ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'}">
+                    بەڵێ (+١)
+                  </button>
+                  <button onclick="markSelfScore(${q.id}, false)"
+                    class="px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer border transition ${selfScore === false ? 'bg-rose-600 text-white border-rose-600' : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'}">
+                    نەخێر
+                  </button>
                 </div>
-
-                <!-- 2. Making Suggestions Card (Page 15 D) -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100 flex items-center justify-between">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">٢</span>
-                            <span>دروستکردنی پێشنیار (Making Suggestions - لاپەڕە ١٥ D)</span>
-                        </h3>
-                        <span class="text-xs font-bold text-indigo-700 bg-white px-2.5 py-1 rounded-lg border border-indigo-100">٤ یاسا</span>
-                    </div>
-                    <div class="p-4 space-y-3" id="guide-suggestions-list">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
+              ` : ''}
             </div>
 
-            <!-- SECTION: 4 GRAMMAR TENSES -->
-            <div class="guide-topic-group space-y-4" data-group="tenses">
-                <div class="bg-gradient-to-l from-emerald-700 to-teal-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-                    <div>
-                        <h2 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-clock-rotate-left text-amber-300"></i>
-                            <span>بەشی دووەم: چوار کاتەکەی ڕێزمان (Grammar Tenses)</span>
-                        </h2>
-                        <p class="text-xs text-emerald-100 mt-0.5">یاسا، ئەرێ (Positive)، نەرێ (Negative) و پرسیار (Question)</p>
-                    </div>
-                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">٤ کات</span>
-                </div>
-
-                <div id="guide-tenses-container" class="space-y-4">
-                    <!-- Populated via JS -->
-                </div>
-            </div>
-
-            <!-- EMAIL WRITING SECTIONS -->
-            <div class="guide-topic-group space-y-5" data-group="email">
-                <div class="bg-gradient-to-l from-indigo-700 to-blue-700 text-white rounded-2xl p-4 shadow-sm flex items-center justify-between">
-                    <div>
-                        <h2 class="font-extrabold text-base sm:text-lg flex items-center gap-2">
-                            <i class="fa-solid fa-envelope-open-text text-amber-300"></i>
-                            <span>بەشی سێیەم: نووسینی ئیمەیڵ و وشە فەرمییەکان</span>
-                        </h2>
-                        <p class="text-xs text-indigo-100 mt-0.5">شێوازەکان، گۆڕین بۆ فەرمی، وشەکان و ئیمەیڵی Hi Angela</p>
-                    </div>
-                    <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full">٥ بەش</span>
-                </div>
-
-                <!-- Section 1: Email Writing Styles -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">١</span>
-                            شێوازەکانی نووسینی ئیمەیڵ (Email Writing Styles)
-                        </h3>
-                    </div>
-                    <div class="p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
-                        <!-- Formal -->
-                        <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="en-text font-bold text-blue-800 text-base">Formal</span>
-                                <span class="text-xs font-bold bg-blue-600 text-white px-2.5 py-0.5 rounded-full">فەرمی</span>
-                            </div>
-                            <ul class="space-y-2 text-xs sm:text-sm">
-                                <li class="bg-white p-2 rounded-lg border border-blue-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">1. Old-fashioned letter</span>
-                                        <button onclick="speakText('Old-fashioned letter')" class="text-blue-600 hover:text-blue-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">جۆرێکە لە نووسینی نامەی کۆن</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-blue-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">2. Politely and carefully</span>
-                                        <button onclick="speakText('Politely and carefully')" class="text-blue-600 hover:text-blue-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">بە شێوەیەکی ورد و بەڕێزانە دەنووسرێت</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-blue-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">3. Grammar and punctuation are important</span>
-                                        <button onclick="speakText('Grammar and punctuation are important')" class="text-blue-600 hover:text-blue-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">ڕێزمان و خاڵبەندی تێیدا گرنگن</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Neutral -->
-                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="en-text font-bold text-emerald-800 text-base">Neutral</span>
-                                <span class="text-xs font-bold bg-emerald-600 text-white px-2.5 py-0.5 rounded-full">بێلایەن / ئاسایی</span>
-                            </div>
-                            <ul class="space-y-2 text-xs sm:text-sm">
-                                <li class="bg-white p-2 rounded-lg border border-emerald-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">1. Common style</span>
-                                        <button onclick="speakText('Common style')" class="text-emerald-600 hover:text-emerald-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">شێوازێکی باوە</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-emerald-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">2. The writer and reader are both busy</span>
-                                        <button onclick="speakText('The writer and reader are both busy')" class="text-emerald-600 hover:text-emerald-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">نووسەر و خوێنەر هەردووکیان سەرقاڵن</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-emerald-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">3. Language is simple</span>
-                                        <button onclick="speakText('Language is simple')" class="text-emerald-600 hover:text-emerald-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">زمانەکەی سادەیە</span>
-                                </li>
-                            </ul>
-                        </div>
-
-                        <!-- Informal -->
-                        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-3.5">
-                            <div class="flex items-center justify-between mb-2">
-                                <span class="en-text font-bold text-amber-800 text-base">Informal</span>
-                                <span class="text-xs font-bold bg-amber-600 text-white px-2.5 py-0.5 rounded-full">نافەرمی</span>
-                            </div>
-                            <ul class="space-y-2 text-xs sm:text-sm">
-                                <li class="bg-white p-2 rounded-lg border border-amber-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">1. Between friends</span>
-                                        <button onclick="speakText('Between friends')" class="text-amber-600 hover:text-amber-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">لە نێوان هاوڕێیاندا بەکاردێت</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-amber-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">2. Personal news, funny comments</span>
-                                        <button onclick="speakText('Personal news, funny comments')" class="text-amber-600 hover:text-amber-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">بۆ هەواڵی کەسی و کۆمێنتی پێکەنیناوی</span>
-                                </li>
-                                <li class="bg-white p-2 rounded-lg border border-amber-100">
-                                    <div class="flex justify-between items-start gap-1">
-                                        <span class="en-text font-semibold text-slate-800">3. Social media style</span>
-                                        <button onclick="speakText('Social media style')" class="text-amber-600 hover:text-amber-800 p-1"><i class="fa-solid fa-volume-high"></i></button>
-                                    </div>
-                                    <span class="text-slate-500 text-xs block mt-0.5">وەکو شێوازی تۆڕە کۆمەڵایەتییەکان وایە</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Section 2: Informal to Formal Sentences -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">٢</span>
-                            گۆڕینی ڕستە لە نافەرمییەوە بۆ فەرمی (Informal → Formal)
-                        </h3>
-                    </div>
-                    <div class="p-4 space-y-3" id="guide-informal-formal-list">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Section 3: Formal vs Simple Vocabulary -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">٣</span>
-                            وشە فەرمییەکان و هاوواتا سادەکانیان (Vocabulary)
-                        </h3>
-                    </div>
-                    <div class="p-4 grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="guide-vocab-list">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Section 4: Identifying Formal vs Informal -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">٤</span>
-                            ناسینەوەی جۆری ڕستە (Formal یان Informal)
-                        </h3>
-                    </div>
-                    <div class="p-4 space-y-2.5" id="guide-identify-list">
-                        <!-- Populated via JS -->
-                    </div>
-                </div>
-
-                <!-- Section 5: Email Fill-in-the-blanks (Hi Angela) -->
-                <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100">
-                        <h3 class="font-bold text-indigo-900 text-base flex items-center gap-2">
-                            <span class="bg-indigo-600 text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs">٥</span>
-                            ئیمەیڵە نافەرمییەکە (Hi Angela)
-                        </h3>
-                    </div>
-                    <div class="p-4 space-y-2.5 en-text text-sm sm:text-base text-slate-800 leading-relaxed bg-slate-50/60">
-                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-                            <p>1. Hi Angela, thanks for your email. <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">Haven't heard</span> from you for ages!</p>
-                            <button onclick="speakText('Hi Angela, thanks for your email. Haven\'t heard from you for ages!')" class="text-indigo-600 p-1.5 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-                            <p>2. Was it really a year ago that we <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">were</span> at the English center?</p>
-                            <button onclick="speakText('Was it really a year ago that we were at the English center?')" class="text-indigo-600 p-1.5 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-                            <p>3. Do you know I've already <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">forgotten</span> the name of our teacher!</p>
-                            <button onclick="speakText('Do you know I\'ve already forgotten the name of our teacher!')" class="text-indigo-600 p-1.5 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-                            <p>4. That your relationship with Carlos <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">is going</span> well.</p>
-                            <button onclick="speakText('That your relationship with Carlos is going well.')" class="text-indigo-600 p-1.5 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                        <div class="p-2.5 bg-white rounded-xl border border-slate-200 flex items-center justify-between gap-2">
-                            <p>5. For the last few months <span class="font-bold text-rose-600 bg-rose-50 px-2 py-0.5 rounded border border-rose-200">I've been working</span> at a wine bar.</p>
-                            <button onclick="speakText('For the last few months I\'ve been working at a wine bar.')" class="text-indigo-600 p-1.5 shrink-0"><i class="fa-solid fa-volume-high"></i></button>
-                        </div>
-                    </div>
-                </div>
-            </div> <!-- End email topic group -->
-
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 2: INTERACTIVE FLIP FLASHCARDS (فلاشکارت)              -->
-        <!-- ========================================================= -->
-        <section id="tab-flashcards" class="tab-content hidden space-y-4 animate-fade-in">
-            
-            <!-- Filter & Category Controls -->
-            <div class="bg-white p-3.5 rounded-2xl shadow-sm border border-slate-200 space-y-3">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="flex flex-wrap gap-1.5" id="fc-category-btns">
-                        <button onclick="setFlashcardFilter('all')" data-cat="all" class="fc-cat-btn bg-indigo-600 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition">هەمووی (26)</button>
-                        <button onclick="setFlashcardFilter('advice_sug')" data-cat="advice_sug" class="fc-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">ئامۆژگاری و پێشنیار (6)</button>
-                        <button onclick="setFlashcardFilter('tenses')" data-cat="tenses" class="fc-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">ڕێزمان و کاتەکان (8)</button>
-                        <button onclick="setFlashcardFilter('vocab')" data-cat="vocab" class="fc-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">وشەکان (5)</button>
-                        <button onclick="setFlashcardFilter('sentences')" data-cat="sentences" class="fc-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">ڕستە فەرمییەکان (4)</button>
-                        <button onclick="setFlashcardFilter('styles')" data-cat="styles" class="fc-cat-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-3 py-1.5 rounded-lg text-xs font-bold transition">شێوازەکان (3)</button>
-                    </div>
-                    <label class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 cursor-pointer select-none">
-                        <input type="checkbox" id="fc-unlearned-only" onchange="renderFlashcard()" class="rounded text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-                        <span>تەنها ئەوانەی ماون</span>
-                    </label>
-                </div>
-            </div>
-
-            <!-- Flashcard Display Area -->
-            <div id="fc-container" class="space-y-4">
-                <!-- Card Counter & Status -->
-                <div class="flex items-center justify-between text-xs font-bold text-slate-500 px-1">
-                    <span id="fc-counter">کارت ١ لە ١٢</span>
-                    <span id="fc-status-badge" class="px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">لەبەرنەکراوە</span>
-                </div>
-
-                <!-- 3D Flip Card -->
-                <div class="perspective-1000 w-full h-72 sm:h-80 cursor-pointer select-none" onclick="flipFlashcard()">
-                    <div id="fc-inner" class="relative w-full h-full transform-style-3d shadow-md rounded-3xl">
-                        
-                        <!-- Front Face -->
-                        <div class="absolute inset-0 backface-hidden bg-white border-2 border-indigo-100 rounded-3xl p-6 flex flex-col justify-between items-center text-center">
-                            <div class="w-full flex justify-between items-center">
-                                <span id="fc-front-tag" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">وشەی فەرمی</span>
-                                <button onclick="event.stopPropagation(); speakCurrentCard('front')" class="w-10 h-10 rounded-full bg-indigo-50 hover:bg-indigo-100 text-indigo-600 flex items-center justify-center transition shadow-sm" title="گوێگرتن">
-                                    <i class="fa-solid fa-volume-high text-base"></i>
-                                </button>
-                            </div>
-                            
-                            <div class="my-auto px-2">
-                                <p id="fc-front-text" class="en-text text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">Assistance</p>
-                                <p id="fc-front-sub" class="text-xs text-slate-400 mt-2">مانای سادە و کوردییەکەی چییە؟</p>
-                            </div>
-
-                            <div class="text-xs text-indigo-500 font-semibold flex items-center gap-1.5">
-                                <i class="fa-solid fa-rotate"></i>
-                                <span>کرتە بکە بۆ بینینی وەڵام</span>
-                            </div>
-                        </div>
-
-                        <!-- Back Face -->
-                        <div class="absolute inset-0 backface-hidden rotate-y-180 bg-gradient-to-br from-indigo-600 to-blue-700 text-white rounded-3xl p-6 flex flex-col justify-between items-center text-center">
-                            <div class="w-full flex justify-between items-center">
-                                <span id="fc-back-tag" class="text-xs font-bold bg-white/20 text-white px-3 py-1 rounded-full">هاوواتای سادە / فەرمی</span>
-                                <button onclick="event.stopPropagation(); speakCurrentCard('back')" class="w-10 h-10 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center transition" title="گوێگرتن">
-                                    <i class="fa-solid fa-volume-high text-base"></i>
-                                </button>
-                            </div>
-
-                            <div class="my-auto px-2 space-y-2">
-                                <p id="fc-back-text" class="en-text text-xl sm:text-2xl font-bold text-white leading-snug">Help</p>
-                                <p id="fc-back-kurdish" class="text-base sm:text-lg font-bold text-amber-300">یارمەتی</p>
-                            </div>
-
-                            <div class="text-xs text-indigo-200 font-medium">
-                                <span>کرتە بکە بۆ گەڕانەوە</span>
-                            </div>
-                        </div>
-
-                    </div>
-                </div>
-
-                <!-- Action Buttons (Known / Review Again) -->
-                <div class="grid grid-cols-2 gap-3">
-                    <button onclick="markFlashcard(false)" class="py-3 px-4 rounded-2xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-sm flex items-center justify-center gap-2 transition border border-amber-200">
-                        <i class="fa-solid fa-rotate-left"></i>
-                        <span>دووبارەی بکەرەوە</span>
-                    </button>
-                    <button onclick="markFlashcard(true)" class="py-3 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2 transition shadow-sm">
-                        <i class="fa-solid fa-check-circle"></i>
-                        <span>زانیومە (لەبەرم کرد)</span>
-                    </button>
-                </div>
-
-                <!-- Prev / Next Navigation -->
-                <div class="flex items-center justify-between pt-1">
-                    <button onclick="prevFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
-                        <i class="fa-solid fa-chevron-right"></i>
-                        <span>پێشوو</span>
-                    </button>
-                    <button onclick="resetFlashcardsProgress()" class="text-xs text-slate-400 hover:text-rose-600 underline">
-                        سڕینەوەی نیشانەکان
-                    </button>
-                    <button onclick="nextFlashcard()" class="px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-sm">
-                        <span>دواتر</span>
-                        <i class="fa-solid fa-chevron-left"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Empty State when all cards are learned -->
-            <div id="fc-empty-state" class="hidden bg-white rounded-3xl p-8 text-center border border-slate-200 shadow-sm space-y-3">
-                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-2xl">
-                    <i class="fa-solid fa-trophy"></i>
-                </div>
-                <h3 class="text-lg font-bold text-slate-800">ئافەرم! هەموو کارتەکانی ئەم بەشەت لەبەر کردووە</h3>
-                <p class="text-sm text-slate-500">دەتوانیت فلتەرەکە لاببەیت بۆ پێداچوونەوە یان بچیتە بەشی تاقیکردنەوە.</p>
-                <button onclick="document.getElementById('fc-unlearned-only').checked = false; renderFlashcard();" class="bg-indigo-600 text-white px-5 py-2.5 rounded-xl text-sm font-bold">
-                    پیشاندانی هەموو کارتەکان
-                </button>
-            </div>
-
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 3: WORD UNSCRAMBLE (ڕیزکردنی وشەکان)                  -->
-        <!-- ========================================================= -->
-        <section id="tab-unscramble" class="tab-content hidden space-y-4 animate-fade-in">
-            <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200">
-                <div class="flex items-center justify-between mb-2">
-                    <h2 class="font-bold text-slate-800 text-base">ڕیزکردن و گۆڕینی ڕستەکان</h2>
-                    <span id="unscramble-progress" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full">ڕستەی ١ لە ١٠</span>
-                </div>
-                <p class="text-xs text-slate-500">کرتە لە وشەکان بکە بە ڕیزبەندی دروست (ڕستەکانی ئیمەیڵ + گۆڕینی کاتەکان بۆ نەرێ و پرسیار).</p>
-            </div>
-
-            <!-- Sentence Builder Card -->
-            <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-                
-                <!-- Scrambled Prompt Reference -->
-                <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
-                    <span id="unscramble-prompt-label" class="text-[11px] font-bold text-slate-400 block mb-1">ڕستە تێکەڵەکەی ناو دەفتەر:</span>
-                    <p id="unscramble-original-broken" class="en-text text-xs sm:text-sm text-slate-700 font-semibold"></p>
-                </div>
-
-                <!-- Answer Dropzone -->
-                <div>
-                    <div class="flex items-center justify-between mb-1.5">
-                        <span class="text-xs font-bold text-indigo-700">وەڵامەکەی تۆ:</span>
-                        <button onclick="clearUnscrambleAttempt()" class="text-xs text-rose-600 hover:underline font-semibold">
-                            <i class="fa-solid fa-trash-can ml-1"></i>پاککردنەوە
-                        </button>
-                    </div>
-                    <div id="unscramble-answer-box" class="en-text min-h-[84px] p-3 rounded-2xl bg-indigo-50/50 border-2 border-dashed border-indigo-200 flex flex-wrap gap-2 items-center content-start">
-                        <span class="text-slate-400 text-xs italic w-full text-center py-4">کرتە لە وشەکانی خوارەوە بکە...</span>
-                    </div>
-                </div>
-
-                <!-- Available Word Bank -->
-                <div>
-                    <span class="text-xs font-bold text-slate-500 block mb-2">وشەکان (کرتەیان لێ بکە):</span>
-                    <div id="unscramble-word-bank" class="en-text flex flex-wrap gap-2 justify-center bg-slate-50 p-3.5 rounded-2xl border border-slate-200">
-                        <!-- Word chips injected via JS -->
-                    </div>
-                </div>
-
-                <!-- Feedback Box -->
-                <div id="unscramble-feedback" class="hidden p-3.5 rounded-xl text-sm font-bold"></div>
-
-                <!-- Action Buttons -->
-                <div class="flex flex-wrap gap-2 pt-1">
-                    <button onclick="checkUnscrambleAnswer()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-3 px-4 rounded-xl font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
-                        <i class="fa-solid fa-check"></i>
-                        <span>پشکنینی وەڵام</span>
-                    </button>
-                    <button onclick="showUnscrambleHint()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 py-3 px-4 rounded-xl font-bold text-sm transition flex items-center justify-center gap-1.5">
-                        <i class="fa-solid fa-lightbulb"></i>
-                        <span>ئاسانکاری</span>
-                    </button>
-                    <button onclick="speakUnscrambleTarget()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-3 px-4 rounded-xl font-bold text-sm transition" title="گوێگرتن لە ڕستە ڕاستەکە">
-                        <i class="fa-solid fa-volume-high"></i>
-                    </button>
-                </div>
-
-                <!-- Navigation between sentences -->
-                <div class="flex items-center justify-between pt-3 border-t border-slate-100">
-                    <button onclick="changeUnscrambleIndex(-1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                        <i class="fa-solid fa-chevron-right ml-1"></i> ڕستەی پێشوو
-                    </button>
-                    <button onclick="changeUnscrambleIndex(1)" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">
-                        ڕستەی دواتر <i class="fa-solid fa-chevron-left mr-1"></i>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 4: FILL IN THE BLANKS (پڕکردنەوەی بۆشایی)            -->
-        <!-- ========================================================= -->
-        <section id="tab-blanks" class="tab-content hidden space-y-5 animate-fade-in">
-            
-            <!-- Exercise 0A (NEW): Advice (should / should not) -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-rose-50 px-4 py-3 border-b border-rose-100 flex items-center justify-between">
-                    <h2 class="font-bold text-rose-900 text-sm sm:text-base">ڕاهێنانی ١: ئامۆژگاری (Advice: should / should not)</h2>
-                    <span class="text-xs font-bold text-rose-700 bg-white px-2.5 py-1 rounded-lg border border-rose-100">٢ ڕستە</span>
-                </div>
-                <div class="p-4 space-y-3">
-                    <p class="text-xs text-slate-600">بەپێی یاسای (<span class="en-text font-bold">S + should (not) + V.base</span>) بۆشاییەکان پڕ بکەرەوە:</p>
-                    <div class="space-y-3 en-text text-sm" id="advice-blanks-container">
-                        <!-- Injected via JS -->
-                    </div>
-                    <div class="flex gap-2 pt-2">
-                        <button onclick="checkAdviceBlanks()" class="flex-1 bg-rose-600 hover:bg-rose-700 text-white py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            پشکنینی ئامۆژگارییەکان
-                        </button>
-                        <button onclick="resetAdviceBlanks()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            سڕینەوە
-                        </button>
-                    </div>
-                    <div id="advice-blanks-feedback" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
-                </div>
-            </div>
-
-            <!-- Exercise 0B: Grammar Tenses Auxiliary & Verb Forms -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-teal-50 px-4 py-3 border-b border-teal-100 flex items-center justify-between">
-                    <h2 class="font-bold text-teal-900 text-sm sm:text-base">ڕاهێنانی ٢: تەواوکردنی کاتەکان (Tenses: Negative & Question)</h2>
-                    <span class="text-xs font-bold text-teal-700 bg-white px-2.5 py-1 rounded-lg border border-teal-100">٦ بۆشایی</span>
-                </div>
-                <div class="p-4 space-y-3">
-                    <p class="text-xs text-slate-600">کردار یان کاری یاریدەدەری گونجاو هەڵبژێرە (ئاگاداری نەرێ و پرسیار بە کە کردار دەگەڕێتەوە سەر شێوەی سادە):</p>
-                    <div class="space-y-3 en-text text-sm" id="tenses-blanks-container">
-                        <!-- Injected via JS -->
-                    </div>
-                    <div class="flex gap-2 pt-2">
-                        <button onclick="checkTensesBlanks()" class="flex-1 bg-teal-600 hover:bg-teal-700 text-white py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            پشکنینی کاتەکان
-                        </button>
-                        <button onclick="resetTensesBlanks()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            سڕینەوە
-                        </button>
-                    </div>
-                    <div id="tenses-blanks-feedback" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
-                </div>
-            </div>
-
-            <!-- Exercise A: Hi Angela Email -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-indigo-50 px-4 py-3 border-b border-indigo-100 flex items-center justify-between">
-                    <h2 class="font-bold text-indigo-900 text-sm sm:text-base">ڕاهێنانی ٣: تەواوکردنی ئیمەیڵی (Hi Angela)</h2>
-                    <span class="text-xs font-bold text-indigo-600 bg-white px-2.5 py-1 rounded-lg border border-indigo-100">٥ بۆشایی</span>
-                </div>
-                <div class="p-4 space-y-4">
-                    <!-- Word Bank Helper -->
-                    <div class="bg-amber-50/80 border border-amber-200 p-3 rounded-xl">
-                        <span class="text-xs font-bold text-amber-900 block mb-1.5">وشە گونجاوەکان (بۆ یارمەتی):</span>
-                        <div class="en-text flex flex-wrap gap-1.5 text-xs">
-                            <span class="bg-white border border-amber-300 text-slate-800 px-2.5 py-1 rounded-lg font-semibold">forgotten</span>
-                            <span class="bg-white border border-amber-300 text-slate-800 px-2.5 py-1 rounded-lg font-semibold">Haven't heard</span>
-                            <span class="bg-white border border-amber-300 text-slate-800 px-2.5 py-1 rounded-lg font-semibold">I've been working</span>
-                            <span class="bg-white border border-amber-300 text-slate-800 px-2.5 py-1 rounded-lg font-semibold">were</span>
-                            <span class="bg-white border border-amber-300 text-slate-800 px-2.5 py-1 rounded-lg font-semibold">is going</span>
-                        </div>
-                    </div>
-
-                    <div class="space-y-3 en-text text-sm text-slate-800" id="angela-blanks-container">
-                        <!-- Injected via JS -->
-                    </div>
-
-                    <div class="flex gap-2 pt-2">
-                        <button onclick="checkAngelaBlanks()" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            پشکنینی وەڵامەکان
-                        </button>
-                        <button onclick="resetAngelaBlanks()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            دووبارەکردنەوە
-                        </button>
-                    </div>
-                    <div id="angela-feedback" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
-                </div>
-            </div>
-
-            <!-- Exercise B: Making Suggestions -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-emerald-50 px-4 py-3 border-b border-emerald-100 flex items-center justify-between">
-                    <h2 class="font-bold text-emerald-900 text-sm sm:text-base">ڕاهێنانی ٤: پێشنیارکردن (Making Suggestions - لاپەڕە ١٥ D)</h2>
-                    <span class="text-xs font-bold text-emerald-700 bg-white px-2.5 py-1 rounded-lg border border-emerald-100">٥ ڕستە</span>
-                </div>
-                <div class="p-4 space-y-3">
-                    <p class="text-xs text-slate-600">کرداری گونجاو هەڵبژێرە بۆ تەواوکردنی هەر پێشنیارێک (دوای Let's / Why don't we / Shall we کرداری سادە دێت، دوای How about کردار + ing):</p>
-                    <div class="space-y-3 en-text text-sm" id="suggestions-blanks-container">
-                        <!-- Injected via JS -->
-                    </div>
-                    <div class="flex gap-2 pt-2">
-                        <button onclick="checkSuggestionsBlanks()" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            پشکنینی پێشنیارەکان
-                        </button>
-                        <button onclick="resetSuggestionsBlanks()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 px-4 rounded-xl font-bold text-sm transition">
-                            سڕینەوە
-                        </button>
-                    </div>
-                    <div id="suggestions-feedback" class="hidden p-3 rounded-xl text-xs sm:text-sm font-bold"></div>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- ========================================================= -->
-        <!-- TAB 5: COMPREHENSIVE EXAM QUIZ (تاقیکردنەوەی گشتی)         -->
-        <!-- ========================================================= -->
-        <section id="tab-quiz" class="tab-content hidden space-y-4 animate-fade-in">
-            
-            <!-- Quiz Active View -->
-            <div id="quiz-active-box" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-6 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                    <span id="quiz-q-counter" class="text-xs font-bold bg-indigo-50 text-indigo-700 px-3 py-1.5 rounded-full">پرسیاری ١ لە ٢٣</span>
-                    <span id="quiz-score-badge" class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full">نمرە: 0</span>
-                </div>
-
-                <div class="space-y-2">
-                    <span id="quiz-q-category" class="text-[11px] font-bold text-slate-400 block">بەشی وشەکان</span>
-                    <h3 id="quiz-q-text" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed"></h3>
-                </div>
-
-                <div id="quiz-options-list" class="space-y-2.5">
-                    <!-- Options injected via JS -->
-                </div>
-
-                <!-- Explanation Box -->
-                <div id="quiz-explanation" class="hidden p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border"></div>
-
-                <div class="pt-2 flex justify-end">
-                    <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-sm transition flex items-center gap-2">
-                        <span>پرسیاری دواتر</span>
-                        <i class="fa-solid fa-arrow-left"></i>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Quiz Result Summary View -->
-            <div id="quiz-result-box" class="hidden bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 text-center space-y-5">
-                <div id="quiz-result-icon" class="w-20 h-20 rounded-full mx-auto flex items-center justify-center text-3xl bg-amber-100 text-amber-600">
-                    <i class="fa-solid fa-award"></i>
-                </div>
-                <div>
-                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">ئەنجامی تاقیکردنەوەکەت</h2>
-                    <p id="quiz-result-msg" class="text-sm text-slate-500 mt-1">ئافەرم! ئاستێکی زۆر باشت هەیە.</p>
-                </div>
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-xs mx-auto">
-                    <span class="text-xs text-slate-500 block">نمرەی کۆتایی</span>
-                    <span id="quiz-final-score" class="text-3xl font-extrabold text-indigo-600">23 / 23</span>
-                </div>
-                <button onclick="startQuiz()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-sm transition inline-flex items-center gap-2">
-                    <i class="fa-solid fa-rotate-right"></i>
-                    <span>دووبارەکردنەوەی تاقیکردنەوە</span>
-                </button>
-            </div>
-
-        </section>
-
-    </main>
-
-    <!-- ========================================================= -->
-    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
-    <!-- ========================================================= -->
-    <script>
-        // ==========================================
-        // 1. DATA REPOSITORY (FROM USER'S NOTEBOOK & BOARD)
-        // ==========================================
-        const grammarTensesData = [
-            {
-                name: "Present Simple",
-                kurdishName: "ڕانەبردووی سادە",
-                usage: "بۆ کارێکی دووبارەبووەوە یان ڕاستییەکی گشتی بەکاردێت. لەگەڵ (He / She / It) کردار (s/es) وەردەگرێت، بەڵام لە نەرێ و پرسیاردا دەبێتەوە بە چاوگی سادە (Base).",
-                formula: "S + V (s/es) + C",
-                negFormula: "S + don't / doesn't + V (base) + C",
-                qFormula: "Do / Does + S + V (base) + C ?",
-                color: "blue",
-                examples: [
-                    {
-                        pos: "They watch TV.",
-                        neg: "They don't watch TV.",
-                        que: "Do they watch TV?",
-                        shortAns: ""
-                    },
-                    {
-                        pos: "The girl listens to music.",
-                        neg: "The girl doesn't listen to music.",
-                        que: "Does the girl listen to music?",
-                        shortAns: ""
-                    }
-                ]
-            },
-            {
-                name: "Past Simple",
-                kurdishName: "ڕابردووی سادە",
-                usage: "بۆ کارێک کە لە ڕابردوودا ڕوویداوە و تەواو بووە. لە نەرێدا (didn't) و لە پرسیاردا (Did) بەکاردێت و کردارەکە دەگەڕێتەوە سەر شێوەی سادە (Base).",
-                formula: "S + V (past / ed) + C",
-                negFormula: "S + didn't + V (base) + C",
-                qFormula: "Did + S + V (base) + C ?",
-                color: "purple",
-                examples: [
-                    {
-                        pos: "They watched TV.",
-                        neg: "They didn't watch TV.",
-                        que: "Did they watch TV?",
-                        shortAns: ""
-                    },
-                    {
-                        pos: "The girl listened to music.",
-                        neg: "The girl didn't listen to music.",
-                        que: "Did the girl listen to music?",
-                        shortAns: ""
-                    }
-                ]
-            },
-            {
-                name: "Present Continuous",
-                kurdishName: "ڕانەبردووی بەردەوام (ئێستا بەردەوام)",
-                usage: "بۆ کارێک کە هەر ئێستا لە کاتی قسەکردندا بەردەوامە. کاری یاریدەدەر (am / is / are) + کردار (V-ing) بەکاردێت.",
-                formula: "S + am / is / are + V-ing + C",
-                negFormula: "S + am not / isn't / aren't + V-ing + C",
-                qFormula: "Am / Is / Are + S + V-ing + C ?",
-                color: "emerald",
-                examples: [
-                    {
-                        pos: "She is washing the dishes.",
-                        neg: "She isn't washing the dishes.",
-                        que: "Is she washing the dishes?",
-                        shortAns: "Yes, she is. / No, she isn't."
-                    },
-                    {
-                        pos: "They are watching TV.",
-                        neg: "They aren't watching TV.",
-                        que: "Are they watching TV?",
-                        shortAns: ""
-                    },
-                    {
-                        pos: "The girl is listening to music.",
-                        neg: "The girl isn't listening to music.",
-                        que: "Is the girl listening to music?",
-                        shortAns: ""
-                    }
-                ]
-            },
-            {
-                name: "Past Continuous",
-                kurdishName: "ڕابردووی بەردەوام",
-                usage: "بۆ کارێک کە لە ڕابردوودا و لە کاتێکی دیاریکراودا بەردەوام بووە. کاری یاریدەدەر (was / were) + کردار (V-ing) بەکاردێت.",
-                formula: "S + was / were + V-ing + C",
-                negFormula: "S + wasn't / weren't + V-ing + C",
-                qFormula: "Was / Were + S + V-ing + C ?",
-                color: "amber",
-                examples: [
-                    {
-                        pos: "He was washing his car.",
-                        neg: "He wasn't washing his car.",
-                        que: "Was he washing his car?",
-                        shortAns: "Yes, he was. / No, he wasn't."
-                    },
-                    {
-                        pos: "They were watching TV.",
-                        neg: "They weren't watching TV.",
-                        que: "Were they watching TV?",
-                        shortAns: ""
-                    },
-                    {
-                        pos: "The girl was listening to music.",
-                        neg: "The girl wasn't listening to music.",
-                        que: "Was the girl listening to music?",
-                        shortAns: ""
-                    }
-                ]
-            }
-        ];
-
-        const informalToFormalData = [
-            {
-                informal: "What do you need?",
-                formal: "Please let us know your requirements.",
-                kurdish: "پێویستت بە چییە؟ ← تکایە داواکارییەکانتمان پێ بڵێ."
-            },
-            {
-                informal: "Thanks for your email.",
-                formal: "Thank you for your email of 12 February.",
-                kurdish: "سوپاس بۆ ئیمەیڵەکەت ← سوپاس بۆ ئیمەیڵەکەت لە ١٢ی شوبات."
-            },
-            {
-                informal: "Sorry, I can't make it.",
-                formal: "Unfortunately, I will not be able to attend the meeting.",
-                kurdish: "ببورە ناتوانم بێم ← بەداخەوە ناتوانم ئامادەی کۆبوونەوەکە ببم."
-            },
-            {
-                informal: "Could you...?",
-                formal: "I was wondering if you could...?",
-                kurdish: "دەتوانیت...؟ ← دەمویست بزانم ئایا دەتوانیت...؟"
-            }
-        ];
-
-        const vocabData = [
-            { formal: "Assistance", simple: "Help", kurdish: "یارمەتی" },
-            { formal: "Due to", simple: "Because of", kurdish: "بەهۆی" },
-            { formal: "In the near future", simple: "Soon", kurdish: "لە داهاتوویەکی نزیکدا / بەم زووانە" },
-            { formal: "Further", simple: "More", kurdish: "زیاتر" },
-            { formal: "Inform", simple: "Tell", kurdish: "ئاگادارکردنەوە / پێوتن" }
-        ];
-
-        const identifySentencesData = [
-            {
-                text: "Further to our phone call, I now have the information you requested.",
-                type: "Formal",
-                reason: "وشەی فەرمی (Further) و (requested) تێدایە."
-            },
-            {
-                text: "Thx for your email - great to hear from you again.",
-                type: "Informal",
-                reason: "کورتکراوەی (Thx) و شێوازی هاوڕێیانەی تێدایە."
-            },
-            {
-                text: "Sorry I haven't been in touch. Really busy with all kinds of stuff.",
-                type: "Informal",
-                reason: "وشەی (stuff) و کورتکردنەوەی (haven't) تێدایە."
-            },
-            {
-                text: "With reference to your last email, I am writing to let you know...",
-                type: "Formal",
-                reason: "دەستەواژەی فەرمی (With reference to) تێدایە."
-            }
-        ];
-
-        const suggestionsData = [
-            {
-                rule: "1. Let's + V.base + Com.",
-                examples: [
-                    "Let's go to an Italian restaurant.",
-                    "Let's drive the car."
-                ],
-                note: "دوای (Let's) هەمیشە کردارەکە بە سادەیی (V.base) دێت و خاڵ (.) لە کۆتایی دادەنرێت."
-            },
-            {
-                rule: "2. Why don't we + V.base + Com?",
-                examples: [
-                    "Why don't we go to an Italian restaurant?"
-                ],
-                note: "دوای (Why don't we) کرداری سادە (V.base) دێت و نیشانەی پرسیار (?) لە کۆتایی دادەنرێت."
-            },
-            {
-                rule: "3. Shall we + V.base + Com?",
-                examples: [
-                    "Shall we go to an Italian restaurant?"
-                ],
-                note: "دوای (Shall we) کرداری سادە (V.base) دێت و نیشانەی پرسیار (?) لە کۆتایی دادەنرێت."
-            },
-            {
-                rule: "4. How about + V.ing + Com?",
-                examples: [
-                    "How about going to an Italian restaurant?"
-                ],
-                note: "تەنها دوای (How about) کردارەکە (ing) وەردەگرێت و نیشانەی پرسیار (?) دادەنرێت."
-            }
-        ];
-
-        const flashcardsMasterData = [
-            // 6 Advice & Making Suggestions Cards (NEW)
-            { id: "as1", category: "advice_sug", tagFront: "یاسای ئامۆژگاری (Advice)", front: "Advice Formula", tagBack: "یاسای S + should", back: "S + should (not) + V.base + Complement", kurdish: "بۆ ئامۆژگاری: بکەر + should (not) + چاوگی سادە" },
-            { id: "as2", category: "advice_sug", tagFront: "نموونەی ئامۆژگاری ١", front: "Azad has a difficult exam.", tagBack: "Advice (ئامۆژگاری)", back: "Azad should study hard.", kurdish: "ئازاد دەبێت بە سەختی بخوێنێت" },
-            { id: "as3", category: "advice_sug", tagFront: "نموونەی ئامۆژگاری ٢", front: "Naz has a throat ache.\n(use: drink cold water)", tagBack: "Negative Advice", back: "Naz should not drink cold water.", kurdish: "ناز نابێت ئاوی سارد بخواتەوە" },
-            { id: "as4", category: "advice_sug", tagFront: "دروستکردنی پێشنیار (١)", front: "Let's + ________ ?", tagBack: "یاسا و نموونە", back: "Let's + V.base + Com.\nEx: Let's drive the car. / Let's go to an Italian restaurant.", kurdish: "دوای Let's کرداری سادە دێت" },
-            { id: "as5", category: "advice_sug", tagFront: "دروستکردنی پێشنیار (٢ و ٣)", front: "Why don't we + _____ ?\nShall we + _____ ?", tagBack: "یاسا و نموونە", back: "Why don't we / Shall we + V.base + Com?\nEx: Shall we go to an Italian restaurant?", kurdish: "دوای هەردووکیان کرداری سادە (go) دێت" },
-            { id: "as6", category: "advice_sug", tagFront: "دروستکردنی پێشنیار (٤)", front: "How about + ________ ?", tagBack: "یاسا و نموونە", back: "How about + V.ing + Com?\nEx: How about going to an Italian restaurant?", kurdish: "تەنها دوای How about کردار (ing) وەردەگرێت" },
-            // 8 Grammar Tenses Cards
-            { id: "t1", category: "tenses", tagFront: "یاسای کاتەکان (Formula)", front: "Present Simple Formula", tagBack: "ڕانەبردووی سادە", back: "S + V (s/es) + C\n(Neg: don't / doesn't + base)", kurdish: "ڕانەبردووی سادە (نموونە: The girl listens to music)" },
-            { id: "t2", category: "tenses", tagFront: "یاسای کاتەکان (Formula)", front: "Past Simple Formula", tagBack: "ڕابردووی سادە", back: "S + V (past / ed) + C\n(Neg: didn't + base)", kurdish: "ڕابردووی سادە (نموونە: They watched TV)" },
-            { id: "t3", category: "tenses", tagFront: "یاسای کاتەکان (Formula)", front: "Present Continuous Formula", tagBack: "ڕانەبردووی بەردەوام", back: "S + am / is / are + V-ing + C", kurdish: "ئێستا بەردەوام (نموونە: She is washing the dishes)" },
-            { id: "t4", category: "tenses", tagFront: "یاسای کاتەکان (Formula)", front: "Past Continuous Formula", tagBack: "ڕابردووی بەردەوام", back: "S + was / were + V-ing + C", kurdish: "ڕابردووی بەردەوام (نموونە: He was washing his car)" },
-            { id: "t5", category: "tenses", tagFront: "گۆڕین بۆ نەرێ (Negative)", front: "The girl listens to music.", tagBack: "Present Simple Negative", back: "The girl doesn't listen to music.", kurdish: "کچەکە گوێ لە مۆسیقا ناگرێت (s لادەچێت)" },
-            { id: "t6", category: "tenses", tagFront: "گۆڕین بۆ پرسیار (Question)", front: "They watched TV.", tagBack: "Past Simple Question", back: "Did they watch TV?", kurdish: "ئایا ئەوان سەیری تەلەفزیۆنیان کرد؟ (ed لادەچێت)" },
-            { id: "t7", category: "tenses", tagFront: "پرسیار و وەڵامی کورت", front: "She is washing the dishes. (Question?)", tagBack: "Present Continuous Question", back: "Is she washing the dishes?\nYes, she is. / No, she isn't.", kurdish: "ئایا ئەو قاپەکان دەشوات؟" },
-            { id: "t8", category: "tenses", tagFront: "پرسیار و وەڵامی کورت", front: "He was washing his car. (Question?)", tagBack: "Past Continuous Question", back: "Was he washing his car?\nYes, he was. / No, he wasn't.", kurdish: "ئایا ئەو ئۆتۆمبێلەکەی دەشوشت؟" },
-            // 5 Vocab Cards
-            { id: "v1", category: "vocab", tagFront: "وشەی فەرمی (Formal)", front: "Assistance", tagBack: "هاوواتای سادە (Simple)", back: "Help", kurdish: "یارمەتی" },
-            { id: "v2", category: "vocab", tagFront: "وشەی فەرمی (Formal)", front: "Due to", tagBack: "هاوواتای سادە (Simple)", back: "Because of", kurdish: "بەهۆی" },
-            { id: "v3", category: "vocab", tagFront: "وشەی فەرمی (Formal)", front: "In the near future", tagBack: "هاوواتای سادە (Simple)", back: "Soon", kurdish: "بەم زووانە / لە داهاتوویەکی نزیکدا" },
-            { id: "v4", category: "vocab", tagFront: "وشەی فەرمی (Formal)", front: "Further", tagBack: "هاوواتای سادە (Simple)", back: "More", kurdish: "زیاتر" },
-            { id: "v5", category: "vocab", tagFront: "وشەی فەرمی (Formal)", front: "Inform", tagBack: "هاوواتای سادە (Simple)", back: "Tell", kurdish: "ئاگادارکردنەوە / پێوتن" },
-            // 4 Informal -> Formal Sentence Cards
-            { id: "s1", category: "sentences", tagFront: "نافەرمی (Informal)", front: "What do you need?", tagBack: "فەرمی (Formal)", back: "Please let us know your requirements.", kurdish: "تکایە داواکارییەکانتمان پێ بڵێ" },
-            { id: "s2", category: "sentences", tagFront: "نافەرمی (Informal)", front: "Thanks for your email.", tagBack: "فەرمی (Formal)", back: "Thank you for your email of 12 February.", kurdish: "سوپاس بۆ ئیمەیڵەکەت لە ١٢ی شوبات" },
-            { id: "s3", category: "sentences", tagFront: "نافەرمی (Informal)", front: "Sorry, I can't make it.", tagBack: "فەرمی (Formal)", back: "Unfortunately, I will not be able to attend the meeting.", kurdish: "بەداخەوە ناتوانم ئامادەی کۆبوونەوەکە ببم" },
-            { id: "s4", category: "sentences", tagFront: "نافەرمی (Informal)", front: "Could you...?", tagBack: "فەرمی (Formal)", back: "I was wondering if you could...?", kurdish: "دەمویست بزانم ئایا دەتوانیت...؟" },
-            // 3 Styles Cards
-            { id: "st1", category: "styles", tagFront: "شێوازی ئیمەیڵ", front: "Formal Style", tagBack: "خەسڵەتەکانی", back: "1. Old-fashioned letter\n2. Politely and carefully\n3. Grammar & punctuation important", kurdish: "نامەی کۆن، بەڕێزانە، ڕێزمان و خاڵبەندی گرنگن" },
-            { id: "st2", category: "styles", tagFront: "شێوازی ئیمەیڵ", front: "Neutral Style", tagBack: "خەسڵەتەکانی", back: "1. Common style\n2. Writer & reader both busy\n3. Language is simple", kurdish: "شێوازی باو، هەردوولا سەرقاڵن، زمان سادەیە" },
-            { id: "st3", category: "styles", tagFront: "شێوازی ئیمەیڵ", front: "Informal Style", tagBack: "خەسڵەتەکانی", back: "1. Between friends\n2. Personal news, funny comments\n3. Social media style", kurdish: "نێوان هاوڕێیان، هەواڵی کەسی، شێوازی سۆشیاڵ میدیا" }
-        ];
-
-        const unscrambleSentencesData = [
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "I'm writing our appointment 6 June on Tuesday to confirm.",
-                correct: "I'm writing to confirm our appointment on Tuesday 6 June.",
-                words: ["I'm", "writing", "to", "confirm", "our", "appointment", "on", "Tuesday", "6", "June."]
-            },
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "Hey Max, you'll guess never happened what's!",
-                correct: "Hey Max, you'll never guess what's happened!",
-                words: ["Hey", "Max,", "you'll", "never", "guess", "what's", "happened!"]
-            },
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "Here's the project on an update.",
-                correct: "Here's an update on the project.",
-                words: ["Here's", "an", "update", "on", "the", "project."]
-            },
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "Mean you to send this did? I want to open the attachment a virus in case it's got.",
-                correct: "Did you mean to send this? I don't want to open the attachment in case it's got a virus.",
-                words: ["Did", "you", "mean", "to", "send", "this?", "I", "don't", "want", "to", "open", "the", "attachment", "in", "case", "it's", "got", "a", "virus."]
-            },
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "I'll check and get you back to later today.",
-                correct: "I'll check and get back to you later today.",
-                words: ["I'll", "check", "and", "get", "back", "to", "you", "later", "today."]
-            },
-            {
-                label: "ڕستە تێکەڵەکەی ناو دەفتەر:",
-                broken: "I'm sure not what mean you by this. You could clarify?",
-                correct: "I'm not sure what you mean by this. Could you clarify?",
-                words: ["I'm", "not", "sure", "what", "you", "mean", "by", "this.", "Could", "you", "clarify?"]
-            },
-            {
-                label: "بیگۆڕە بۆ پرسیار (Present Simple Question):",
-                broken: "The girl listens to music. → (Question?)",
-                correct: "Does the girl listen to music?",
-                words: ["Does", "the", "girl", "listen", "to", "music?"]
-            },
-            {
-                label: "بیگۆڕە بۆ نەرێ (Past Simple Negative):",
-                broken: "The girl listened to music. → (Negative)",
-                correct: "The girl didn't listen to music.",
-                words: ["The", "girl", "didn't", "listen", "to", "music."]
-            },
-            {
-                label: "بیگۆڕە بۆ نەرێ (Present Continuous Negative):",
-                broken: "She is washing the dishes. → (Negative)",
-                correct: "She isn't washing the dishes.",
-                words: ["She", "isn't", "washing", "the", "dishes."]
-            },
-            {
-                label: "بیگۆڕە بۆ پرسیار (Past Continuous Question):",
-                broken: "He was washing his car. → (Question?)",
-                correct: "Was he washing his car?",
-                words: ["Was", "he", "washing", "his", "car?"]
-            },
-            {
-                label: "ئامۆژگاری (Advice - Azad):",
-                broken: "Azad has a difficult exam. → (Advise him)",
-                correct: "Azad should study hard.",
-                words: ["Azad", "should", "study", "hard."]
-            },
-            {
-                label: "ئامۆژگاری نەرێ (Negative Advice - Naz):",
-                broken: "Naz has a throat ache. → (use: drink cold water)",
-                correct: "Naz should not drink cold water.",
-                words: ["Naz", "should", "not", "drink", "cold", "water."]
-            },
-            {
-                label: "دروستکردنی پێشنیار (Let's):",
-                broken: "Make a suggestion using (Let's / drive the car):",
-                correct: "Let's drive the car.",
-                words: ["Let's", "drive", "the", "car."]
-            }
-        ];
-
-        const adviceBlanksData = [
-            {
-                prompt: "Azad has a difficult exam.",
-                prefix: "1. Azad ",
-                answer: "should study",
-                options: ["should study", "should studies", "should not study"],
-                suffix: " hard."
-            },
-            {
-                prompt: "Naz has a throat ache. (use: drink cold water)",
-                prefix: "2. Naz ",
-                answer: "should not drink",
-                options: ["should drink", "should not drink", "should not drinks"],
-                suffix: " cold water."
-            }
-        ];
-
-        const tensesBlanksData = [
-            {
-                tenseTag: "Present Simple (Negative)",
-                prefix: "1. The girl ",
-                answer: "doesn't listen",
-                options: ["doesn't listen", "doesn't listens", "don't listen"],
-                suffix: " to music."
-            },
-            {
-                tenseTag: "Past Simple (Negative)",
-                prefix: "2. They ",
-                answer: "didn't watch",
-                options: ["didn't watched", "didn't watch", "don't watched"],
-                suffix: " TV."
-            },
-            {
-                tenseTag: "Past Simple (Question)",
-                prefix: "3. ",
-                answer: "Did the girl listen",
-                options: ["Did the girl listened", "Does the girl listen", "Did the girl listen"],
-                suffix: " to music?"
-            },
-            {
-                tenseTag: "Present Continuous (Negative)",
-                prefix: "4. They ",
-                answer: "aren't watching",
-                options: ["isn't watching", "aren't watching", "weren't watching"],
-                suffix: " TV right now."
-            },
-            {
-                tenseTag: "Past Continuous (Positive)",
-                prefix: "5. He ",
-                answer: "was washing",
-                options: ["is washing", "was washing", "were washing"],
-                suffix: " his car yesterday."
-            },
-            {
-                tenseTag: "Past Continuous (Question)",
-                prefix: "6. ",
-                answer: "Were they",
-                options: ["Was they", "Are they", "Were they"],
-                suffix: " watching TV?"
-            }
-        ];
-
-        const angelaBlanksData = [
-            {
-                prefix: "1. Hi Angela, thanks for your email. ",
-                answer: "Haven't heard",
-                options: ["Haven't heard", "forgotten", "were", "is going", "I've been working"],
-                suffix: " from you for ages!"
-            },
-            {
-                prefix: "2. Was it really a year ago that we ",
-                answer: "were",
-                options: ["were", "is going", "Haven't heard", "forgotten", "I've been working"],
-                suffix: " at the English center?"
-            },
-            {
-                prefix: "3. Do you know I've already ",
-                answer: "forgotten",
-                options: ["forgotten", "were", "I've been working", "Haven't heard", "is going"],
-                suffix: " the name of our teacher!"
-            },
-            {
-                prefix: "4. That your relationship with Carlos ",
-                answer: "is going",
-                options: ["is going", "were", "forgotten", "Haven't heard", "I've been working"],
-                suffix: " well."
-            },
-            {
-                prefix: "5. For the last few months ",
-                answer: "I've been working",
-                options: ["I've been working", "Haven't heard", "is going", "forgotten", "were"],
-                suffix: " at a wine bar."
-            }
-        ];
-
-        const quizQuestionsData = [
-            // 6 New Advice & Suggestions Questions (Page 15 D)
-            {
-                category: "ئامۆژگاری (Advice)",
-                question: "یاسای دروستی ئامۆژگاری (Advice) کامەیە؟",
-                options: [
-                    "S + should (not) + V.ing + Complement",
-                    "S + should (not) + V.base + Complement",
-                    "S + should (not) + V.past + Complement",
-                    "Should + S + V.ing + Complement"
-                ],
-                correctIndex: 1,
-                explanation: "یاسای ئامۆژگاری بریتییە لە: S + should (not) + V.base + Complement، واتە کردارەکە هەمیشە سادەیە."
-            },
-            {
-                category: "ئامۆژگاری (Advice)",
-                question: "وەڵامی ڕاست بۆ ئەم پرسیارە کامەیە؟ Azad has a difficult exam.",
-                options: [
-                    "Azad should studies hard.",
-                    "Azad should studying hard.",
-                    "Azad should study hard.",
-                    "Azad should not study hard."
-                ],
-                correctIndex: 2,
-                explanation: "دوای (should) کرداری سادە (study) بەکاردێت: Azad should study hard."
-            },
-            {
-                category: "ئامۆژگاری (Advice)",
-                question: "ئامۆژگاری گونجاو بۆ ناز چییە؟ Naz has a throat ache. (use: drink cold water)",
-                options: [
-                    "Naz should drink cold water.",
-                    "Naz should not drink cold water.",
-                    "Naz should not drinks cold water.",
-                    "Naz should not drinking cold water."
-                ],
-                correctIndex: 1,
-                explanation: "چونکە قوڕگی دێشێت، دەبێت ئامۆژگاری نەرێی پێ بدەین: Naz should not drink cold water."
-            },
-            {
-                category: "دروستکردنی پێشنیار (لاپەڕە ١٥ D)",
-                question: "بۆشاییەکە پڕ بکەرەوە: Let's ______ the car.",
-                options: ["driving", "drives", "drive", "drove"],
-                correctIndex: 2,
-                explanation: "بەپێی یاسای یەکەمی پێشنیار (Let's + V.base + Com) کرداری سادە (drive) بەکاردێت."
-            },
-            {
-                category: "دروستکردنی پێشنیار (لاپەڕە ١٥ D)",
-                question: "بۆشاییەکە پڕ بکەرەوە: Shall we ______ to an Italian restaurant?",
-                options: ["go", "going", "went", "to go"],
-                correctIndex: 0,
-                explanation: "بەپێی یاسای سێیەمی لاپەڕە ١٥ D (Shall we + V.base + Com?) کرداری سادە (go) بەکاردێت."
-            },
-            {
-                category: "دروستکردنی پێشنیار (لاپەڕە ١٥ D)",
-                question: "کام لەم دەستەواژانەی پێشنیارکردن کرداری (V.ing) وەردەگرێت؟",
-                options: ["Let's", "Why don't we", "Shall we", "How about"],
-                correctIndex: 3,
-                explanation: "تەنها (How about) کرداری (V.ing) وەردەگرێت: How about going to an Italian restaurant?"
-            },
-            // 8 Grammar Tenses Questions
-            {
-                category: "ڕێزمان (Present Simple)",
-                question: "شێوەی نەرێی ڕاستی ڕستەی (The girl listens to music.) کامەیە؟",
-                options: [
-                    "The girl doesn't listen to music.",
-                    "The girl doesn't listens to music.",
-                    "The girl don't listen to music.",
-                    "The girl didn't listen to music."
-                ],
-                correctIndex: 0,
-                explanation: "لە Present Simple دوای (doesn't) کردارەکە دەگەڕێتەوە سەر شێوەی سادە (listen) و (s)ـەکەی لادەچێت."
-            },
-            {
-                category: "ڕێزمان (Past Simple)",
-                question: "چۆن ڕستەی (They watched TV.) دەگۆڕین بۆ پرسیار (Question)؟",
-                options: [
-                    "Did they watched TV?",
-                    "Do they watch TV?",
-                    "Did they watch TV?",
-                    "Were they watching TV?"
-                ],
-                correctIndex: 2,
-                explanation: "لە Past Simple بۆ پرسیار (Did) لە سەرەتا دادەنێین و کردارەکە دەبێتەوە بە چاوگی سادە (watch)."
-            },
-            {
-                category: "ڕێزمان (Present Continuous)",
-                question: "یاسای دروستی کاتی (Present Continuous) کامەیە؟",
-                options: [
-                    "S + was / were + V-ing + C",
-                    "S + am / is / are + V-ing + C",
-                    "S + V (s/es) + C",
-                    "S + V (ed) + C"
-                ],
-                correctIndex: 1,
-                explanation: "یاسای ڕانەبردووی بەردەوام بریتییە لە: S + am / is / are + V-ing + C."
-            },
-            {
-                category: "ڕێزمان (Present Continuous)",
-                question: "وەڵامی کورتی پرسیاری (Is she washing the dishes?) بە نەرێ چۆن دەبێت؟",
-                options: [
-                    "No, she doesn't.",
-                    "No, she wasn't.",
-                    "No, she isn't.",
-                    "No, she didn't."
-                ],
-                correctIndex: 2,
-                explanation: "چونکە پرسیارەکە بە (Is she) کراوە، وەڵامی کورتی نەرێ دەبێتە: No, she isn't."
-            },
-            {
-                category: "ڕێزمان (Past Continuous)",
-                question: "یاسای کاتی ڕابردووی بەردەوام (Past Continuous) کامەیە؟",
-                options: [
-                    "S + am / is / are + V-ing + C",
-                    "S + did + V + C",
-                    "S + was / were + V-ing + C",
-                    "S + have / has + V-ing + C"
-                ],
-                correctIndex: 2,
-                explanation: "یاسای ڕابردووی بەردەوام (Past Continuous) بریتییە لە: S + was / were + V-ing + C."
-            },
-            {
-                category: "ڕێزمان (Past Continuous)",
-                question: "بۆشاییەکە پڕ بکەرەوە: ______ they watching TV yesterday?",
-                options: ["Was", "Were", "Did", "Are"],
-                correctIndex: 1,
-                explanation: "لە Past Continuous لەگەڵ جێناوی کۆ (they) کاری یاریدەدەری (Were) بەکاردێت."
-            },
-            {
-                category: "ڕێزمان (Past Continuous)",
-                question: "وەڵامی کورتی پرسیاری (Was he washing his car?) بە ئەرێ کامەیە؟",
-                options: [
-                    "Yes, he is.",
-                    "Yes, he did.",
-                    "Yes, he was.",
-                    "Yes, he were."
-                ],
-                correctIndex: 2,
-                explanation: "پرسیارەکە بە (Was he) کراوە، بۆیە وەڵامی کورتی ئەرێ دەبێتە: Yes, he was."
-            },
-            {
-                category: "ڕێزمان (Past Simple)",
-                question: "شێوەی نەرێی ڕستەی (The girl listened to music.) کامەیە؟",
-                options: [
-                    "The girl didn't listened to music.",
-                    "The girl doesn't listen to music.",
-                    "The girl didn't listen to music.",
-                    "The girl wasn't listening to music."
-                ],
-                correctIndex: 2,
-                explanation: "لە ڕابردووی سادەدا دوای (didn't) کردار دەبێتەوە بە چاوگی سادە (listen)."
-            },
-            // Original 15 Email & Vocabulary Questions
-            {
-                category: "وشە فەرمییەکان (Vocabulary)",
-                question: "هاوواتا سادەکەی وشەی (Assistance) چییە؟",
-                options: ["Help", "Tell", "Soon", "More"],
-                correctIndex: 0,
-                explanation: "وشەی فەرمی (Assistance) بە واتای (Help - یارمەتی) دێت."
-            },
-            {
-                category: "وشە فەرمییەکان (Vocabulary)",
-                question: "وشەی فەرمی بۆ (Because of) کامەیە؟",
-                options: ["Further", "Inform", "Due to", "In the near future"],
-                correctIndex: 2,
-                explanation: "وشەی (Due to) شێوە فەرمییەکەی (Because of - بەهۆی)ـە."
-            },
-            {
-                category: "وشە فەرمییەکان (Vocabulary)",
-                question: "مانای (In the near future) بە سادەیی چییە؟",
-                options: ["More", "Soon", "Help", "Tell"],
-                correctIndex: 1,
-                explanation: "دەستەواژەی (In the near future) واتە (Soon - بەم زووانە)."
-            },
-            {
-                category: "وشە فەرمییەکان (Vocabulary)",
-                question: "کام لەم وشانە بە واتای (Tell - ئاگادارکردنەوە) دێت لە شێوازی فەرمیدا؟",
-                options: ["Further", "Assistance", "Inform", "Due to"],
-                correctIndex: 2,
-                explanation: "وشەی (Inform) واتە ئاگادارکردنەوە یان پێوتن (Tell)."
-            },
-            {
-                category: "گۆڕین بۆ فەرمی (Informal → Formal)",
-                question: "شێوە فەرمییەکەی ڕستەی (What do you need?) کامەیە؟",
-                options: [
-                    "Please let us know your requirements.",
-                    "I was wondering if you could?",
-                    "Thank you for your email of 12 February.",
-                    "Unfortunately, I will not be able to attend the meeting."
-                ],
-                correctIndex: 0,
-                explanation: "لە ئیمەیڵی فەرمیدا لە بری (What do you need?) دەنووسین: Please let us know your requirements."
-            },
-            {
-                category: "گۆڕین بۆ فەرمی (Informal → Formal)",
-                question: "چۆن ڕستەی (Sorry, I can't make it.) دەکەین بە فەرمی؟",
-                options: [
-                    "Please let us know your requirements.",
-                    "Unfortunately, I will not be able to attend the meeting.",
-                    "I was wondering if you could?",
-                    "Further to our phone call..."
-                ],
-                correctIndex: 1,
-                explanation: "شێوە فەرمییەکەی بریتییە لە: Unfortunately, I will not be able to attend the meeting."
-            },
-            {
-                category: "گۆڕین بۆ فەرمی (Informal → Formal)",
-                question: "بۆ دەربڕینی داواکاری بە شێوەی فەرمی لە بری (Could you...?) چی بەکاردێت؟",
-                options: [
-                    "Thx for your email.",
-                    "I was wondering if you could...?",
-                    "Here's an update on the project.",
-                    "Let's go to an Italian restaurant."
-                ],
-                correctIndex: 1,
-                explanation: "دەستەواژەی (I was wondering if you could...?) شێوە فەرمی و بەڕێزەکەی (Could you...?)ـە."
-            },
-            {
-                category: "شێوازەکانی نووسین (Writing Styles)",
-                question: "کام شێوازی نووسینی ئیمەیڵ وەک (Old-fashioned letter) وایە و ڕێزمان و خاڵبەندی تێیدا گرنگن؟",
-                options: ["Informal", "Neutral", "Formal", "Social media"],
-                correctIndex: 2,
-                explanation: "شێوازی فەرمی (Formal) وەک نامەی کۆن وایە و ڕێزمان و خاڵبەندی زۆر گرنگن تێیدا."
-            },
-            {
-                category: "شێوازەکانی نووسین (Writing Styles)",
-                question: "کام شێواز بەکاردێت کاتێک (The writer and reader are both busy) و زمانەکەی سادەیە؟",
-                options: ["Formal", "Neutral", "Informal", "Old-fashioned"],
-                correctIndex: 1,
-                explanation: "شێوازی بێلایەن/ئاسایی (Neutral) باوترین شێوازە کاتێک نووسەر و خوێنەر هەردووکیان سەرقاڵن."
-            },
-            {
-                category: "شێوازەکانی نووسین (Writing Styles)",
-                question: "شێوازی (Informal) لە کوێدا بەکاردێت؟",
-                options: [
-                    "Between friends & social media style",
-                    "Old-fashioned letters",
-                    "When grammar and punctuation are strictly required",
-                    "Official government letters"
-                ],
-                correctIndex: 0,
-                explanation: "شێوازی نافەرمی (Informal) لە نێوان هاوڕێیان و بۆ هەواڵی کەسی و سۆشیاڵ میدیا بەکاردێت."
-            },
-            {
-                category: "ناسینەوەی جۆری ڕستە",
-                question: "ئەم ڕستەیە کام جۆرەیە؟ (Thx for your email - great to hear from you again.)",
-                options: ["Formal", "Informal"],
-                correctIndex: 1,
-                explanation: "ئەم ڕستەیە (Informal)ـە چونکە کورتکراوەی (Thx) تێدایە."
-            },
-            {
-                category: "ناسینەوەی جۆری ڕستە",
-                question: "ئەم ڕستەیە کام جۆرەیە؟ (With reference to your last email, I am writing to let you know...)",
-                options: ["Formal", "Informal"],
-                correctIndex: 0,
-                explanation: "ئەم ڕستەیە (Formal)ـە چونکە دەستەواژەی فەرمی (With reference to) تێدایە."
-            },
-            {
-                category: "پێشنیارکردن (Making Suggestions)",
-                question: "بۆشاییەکە پڕ بکەرەوە: How about ______ to an Italian restaurant?",
-                options: ["go", "going", "went", "to go"],
-                correctIndex: 1,
-                explanation: "دوای (How about) کردارەکە دەبێت (ing) وەربگرێت واتە (going)."
-            },
-            {
-                category: "پێشنیارکردن (Making Suggestions)",
-                question: "بۆشاییەکە پڕ بکەرەوە: Why don't we ______ to an Italian restaurant?",
-                options: ["going", "goes", "go", "gone"],
-                correctIndex: 2,
-                explanation: "دوای (Why don't we) و (Let's) کردار بە سادەیی (go) دێت."
-            },
-            {
-                category: "ئیمەیڵی (Hi Angela)",
-                question: "بۆشاییەکە تەواو بکە: Do you know I've already ______ the name of our teacher!",
-                options: ["forgotten", "were", "is going", "Haven't heard"],
-                correctIndex: 0,
-                explanation: "دوای (I've already) شێوەی سێیەمی کردار (forgotten) بەکاردێت."
-            }
-        ];
-
-        // ==========================================
-        // 2. STATE MANAGEMENT
-        // ==========================================
-        let learnedCardIds = JSON.parse(localStorage.getItem('ku_eng_learned_cards') || '[]');
-        let fcCategory = 'all';
-        let fcCurrentIndex = 0;
-        let fcIsFlipped = false;
-
-        let unscrambleIndex = 0;
-        let unscrambleSelectedWords = []; // array of indices from shuffledWords
-        let unscrambleShuffledWords = [];
-
-        let quizIndex = 0;
-        let quizScore = 0;
-        let quizAnswered = false;
-
-        // ==========================================
-        // 3. SPEECH SYNTHESIS (ENGLISH PRONUNCIATION)
-        // ==========================================
-        function speakText(text) {
-            if (!('speechSynthesis' in window)) return;
-            window.speechSynthesis.cancel();
-            const cleanText = text.replace(/\n/g, '. ');
-            const utterance = new SpeechSynthesisUtterance(cleanText);
-            utterance.lang = 'en-US';
-            utterance.rate = 0.92;
-            window.speechSynthesis.speak(utterance);
+            ${isRevealed ? `
+              <div class="mt-3 bg-emerald-50/80 border border-emerald-200 rounded-xl p-4 text-sm sm:text-base text-emerald-950 whitespace-pre-line leading-relaxed">
+                <div class="font-bold text-emerald-800 text-xs mb-1">وەڵامی ناو دەفتەر:</div>
+                ${q.modelAnswer}
+              </div>
+            ` : ''}
+          `;
         }
 
-        // ==========================================
-        // 4. NAVIGATION TABS
-        // ==========================================
-        function switchTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            // Show target tab
-            const target = document.getElementById(`tab-${tabName}`);
-            if (target) target.classList.remove('hidden');
-
-            // Update button styles
-            document.querySelectorAll('.tab-btn').forEach(btn => {
-                if (btn.dataset.tab === tabName) {
-                    btn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
-                    btn.classList.remove('hover:bg-slate-100', 'text-slate-600');
-                } else {
-                    btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
-                    btn.classList.add('hover:bg-slate-100', 'text-slate-600');
-                }
-            });
-
-            if (tabName === 'flashcards') renderFlashcard();
-            if (tabName === 'unscramble') initUnscrambleQuestion();
-        }
-
-        function updateHeaderProgress() {
-            const total = flashcardsMasterData.length;
-            const learned = learnedCardIds.length;
-            const pct = Math.round((learned / total) * 100);
-            document.getElementById('header-progress-text').textContent = `${learned} / ${total}`;
-            document.getElementById('header-progress-bar').style.width = `${pct}%`;
-        }
-
-        // ==========================================
-        // 5. RENDER STUDY GUIDE (TAB 1)
-        // ==========================================
-        function filterGuideTopic(topic) {
-            document.querySelectorAll('.guide-filter-btn').forEach(btn => {
-                if (btn.dataset.topic === topic) {
-                    btn.classList.add('bg-indigo-600', 'text-white');
-                    btn.classList.remove('bg-slate-100', 'text-slate-700');
-                } else {
-                    btn.classList.remove('bg-indigo-600', 'text-white');
-                    btn.classList.add('bg-slate-100', 'text-slate-700');
-                }
-            });
-
-            document.querySelectorAll('.guide-topic-group').forEach(group => {
-                if (topic === 'all' || group.dataset.group === topic) {
-                    group.classList.remove('hidden');
-                } else {
-                    group.classList.add('hidden');
-                }
-            });
-        }
-
-        function renderStudyGuide() {
-            // Render 4 Grammar Tenses
-            const tensesContainer = document.getElementById('guide-tenses-container');
-            const colorMap = {
-                blue: { header: 'bg-blue-50 border-blue-100 text-blue-900', badge: 'bg-blue-600', box: 'bg-blue-50/60 border-blue-200 text-blue-900' },
-                purple: { header: 'bg-purple-50 border-purple-100 text-purple-900', badge: 'bg-purple-600', box: 'bg-purple-50/60 border-purple-200 text-purple-900' },
-                emerald: { header: 'bg-emerald-50 border-emerald-100 text-emerald-900', badge: 'bg-emerald-600', box: 'bg-emerald-50/60 border-emerald-200 text-emerald-900' },
-                amber: { header: 'bg-amber-50 border-amber-100 text-amber-900', badge: 'bg-amber-600', box: 'bg-amber-50/60 border-amber-200 text-amber-900' }
-            };
-
-            tensesContainer.innerHTML = grammarTensesData.map((t, idx) => {
-                const c = colorMap[t.color];
-                return `
-                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-                        <div class="${c.header} px-4 py-3 border-b flex flex-wrap items-center justify-between gap-2">
-                            <div class="flex items-center gap-2">
-                                <span class="${c.badge} text-white w-6 h-6 rounded-lg inline-flex items-center justify-center text-xs font-bold">${idx + 1}</span>
-                                <span class="en-text font-extrabold text-base">${t.name}</span>
-                                <span class="text-xs font-bold opacity-80">(${t.kurdishName})</span>
-                            </div>
-                            <span class="en-text text-xs font-bold bg-white px-3 py-1 rounded-lg border border-slate-200 shadow-xs text-slate-800">${t.formula}</span>
-                        </div>
-                        <div class="p-4 space-y-3">
-                            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${t.usage}</p>
-                            
-                            <!-- Formulas Strip -->
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 en-text text-xs">
-                                <div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900">
-                                    <span class="block text-[10px] font-bold uppercase text-emerald-600">Positive (+)</span>
-                                    <span class="font-bold">${t.formula}</span>
-                                </div>
-                                <div class="p-2 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                                    <span class="block text-[10px] font-bold uppercase text-rose-600">Negative (-)</span>
-                                    <span class="font-bold">${t.negFormula}</span>
-                                </div>
-                                <div class="p-2 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-900">
-                                    <span class="block text-[10px] font-bold uppercase text-indigo-600">Question (?)</span>
-                                    <span class="font-bold">${t.qFormula}</span>
-                                </div>
-                            </div>
-
-                            <!-- Examples Table -->
-                            <div class="space-y-2 pt-1">
-                                ${t.examples.map(ex => `
-                                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1.5 en-text text-xs sm:text-sm">
-                                        <div class="flex items-center justify-between gap-2">
-                                            <div><span class="font-bold text-emerald-700">P (+):</span> <span class="font-semibold text-slate-800">${ex.pos}</span></div>
-                                            <button onclick="speakText('${ex.pos.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                                        </div>
-                                        <div class="flex items-center justify-between gap-2">
-                                            <div><span class="font-bold text-rose-700">N (-):</span> <span class="font-semibold text-slate-800">${ex.neg}</span></div>
-                                            <button onclick="speakText('${ex.neg.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                                        </div>
-                                        <div class="flex items-center justify-between gap-2">
-                                            <div><span class="font-bold text-indigo-700">Q (?):</span> <span class="font-semibold text-slate-800">${ex.que}</span></div>
-                                            <button onclick="speakText('${ex.que.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                                        </div>
-                                        ${ex.shortAns ? `<div class="pt-1 border-t border-slate-200 text-xs text-slate-600"><span class="font-bold text-teal-700">Short Answers:</span> ${ex.shortAns}</div>` : ''}
-                                    </div>
-                                `).join('')}
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Informal -> Formal
-            const infForContainer = document.getElementById('guide-informal-formal-list');
-            infForContainer.innerHTML = informalToFormalData.map((item, idx) => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold bg-amber-100 text-amber-800 px-2 py-0.5 rounded">Informal</span>
-                            <span class="en-text font-semibold text-slate-700 text-sm">${idx + 1}. ${item.informal}</span>
-                            <button onclick="speakText('${item.informal.replace(/'/g, "\\'")}')" class="text-slate-400 hover:text-indigo-600 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                        </div>
-                        <span class="hidden sm:inline text-slate-400">←</span>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2 py-0.5 rounded">Formal</span>
-                            <span class="en-text font-bold text-indigo-800 text-sm">${item.formal}</span>
-                            <button onclick="speakText('${item.formal.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-indigo-800 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                        </div>
-                    </div>
-                    <p class="text-xs text-slate-500 border-t border-slate-200/70 pt-1.5">${item.kurdish}</p>
-                </div>
-            `).join('');
-
-            // Vocabulary
-            const vocabContainer = document.getElementById('guide-vocab-list');
-            vocabContainer.innerHTML = vocabData.map((v, idx) => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2">
-                    <div>
-                        <div class="en-text flex items-center gap-2 text-sm">
-                            <span class="font-bold text-indigo-700">${idx + 1}. ${v.formal}</span>
-                            <span class="text-slate-400">→</span>
-                            <span class="font-semibold text-emerald-700">${v.simple}</span>
-                        </div>
-                        <span class="text-xs text-slate-500 block mt-0.5">${v.kurdish}</span>
-                    </div>
-                    <button onclick="speakText('${v.formal} ... ${v.simple}')" class="w-8 h-8 rounded-lg bg-white border border-slate-200 text-indigo-600 hover:bg-indigo-50 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-volume-high text-xs"></i>
-                    </button>
-                </div>
-            `).join('');
-
-            // Identify Formal/Informal
-            const identifyContainer = document.getElementById('guide-identify-list');
-            identifyContainer.innerHTML = identifySentencesData.map((item, idx) => {
-                const badgeClass = item.type === 'Formal' ? 'bg-blue-100 text-blue-800 border-blue-200' : 'bg-amber-100 text-amber-800 border-amber-200';
-                return `
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <div class="space-y-1">
-                            <div class="flex items-center gap-2">
-                                <p class="en-text text-sm font-semibold text-slate-800">${idx + 1}. ${item.text}</p>
-                                <button onclick="speakText('${item.text.replace(/'/g, "\\'")}')" class="text-indigo-600 p-1 shrink-0"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                            </div>
-                            <span class="text-xs text-slate-500 block">${item.reason}</span>
-                        </div>
-                        <span class="en-text text-xs font-bold px-3 py-1 rounded-full border self-start sm:self-center ${badgeClass}">${item.type}</span>
-                    </div>
-                `;
-            }).join('');
-
-            // Making Suggestions (Page 15 D)
-            const sugContainer = document.getElementById('guide-suggestions-list');
-            sugContainer.innerHTML = suggestionsData.map((s) => `
-                <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
-                    <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="en-text font-extrabold text-indigo-800 text-sm bg-indigo-100/70 px-2.5 py-1 rounded-lg">${s.rule}</span>
-                    </div>
-                    <div class="space-y-1.5 pt-1">
-                        ${s.examples.map(ex => `
-                            <div class="flex items-center justify-between bg-white px-3 py-2 rounded-lg border border-slate-200">
-                                <span class="en-text text-sm font-bold text-slate-800">• ${ex}</span>
-                                <button onclick="speakText('${ex.replace(/'/g, "\\'")}')" class="text-indigo-600 hover:text-indigo-800 p-1"><i class="fa-solid fa-volume-high text-xs"></i></button>
-                            </div>
-                        `).join('')}
-                    </div>
-                    <span class="text-xs text-slate-500 block">${s.note}</span>
-                </div>
-            `).join('');
-        }
-
-        // ==========================================
-        // 6. FLASHCARDS LOGIC (TAB 2)
-        // ==========================================
-        function getFilteredFlashcards() {
-            const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
-            return flashcardsMasterData.filter(card => {
-                const catMatch = fcCategory === 'all' || card.category === fcCategory;
-                const learnedMatch = !unlearnedOnly || !learnedCardIds.includes(card.id);
-                return catMatch && learnedMatch;
-            });
-        }
-
-        function setFlashcardFilter(cat) {
-            fcCategory = cat;
-            fcCurrentIndex = 0;
-            fcIsFlipped = false;
-
-            document.querySelectorAll('.fc-cat-btn').forEach(btn => {
-                if (btn.dataset.cat === cat) {
-                    btn.classList.add('bg-indigo-600', 'text-white');
-                    btn.classList.remove('bg-slate-100', 'text-slate-700');
-                } else {
-                    btn.classList.remove('bg-indigo-600', 'text-white');
-                    btn.classList.add('bg-slate-100', 'text-slate-700');
-                }
-            });
-
-            renderFlashcard();
-        }
-
-        function renderFlashcard() {
-            const list = getFilteredFlashcards();
-            const container = document.getElementById('fc-container');
-            const emptyState = document.getElementById('fc-empty-state');
-
-            if (list.length === 0) {
-                container.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                return;
-            }
-
-            container.classList.remove('hidden');
-            emptyState.classList.add('hidden');
-
-            if (fcCurrentIndex >= list.length) fcCurrentIndex = 0;
-            if (fcCurrentIndex < 0) fcCurrentIndex = list.length - 1;
-
-            const card = list[fcCurrentIndex];
-            const isLearned = learnedCardIds.includes(card.id);
-
-            // Reset flip without jarring transition if switching cards
-            fcIsFlipped = false;
-            document.getElementById('fc-inner').classList.remove('rotate-y-180');
-
-            document.getElementById('fc-counter').textContent = `کارت ${fcCurrentIndex + 1} لە ${list.length}`;
-            const badge = document.getElementById('fc-status-badge');
-            if (isLearned) {
-                badge.textContent = 'لەبەرکراوە ✓';
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-bold';
-            } else {
-                badge.textContent = 'لەبەرنەکراوە';
-                badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
-            }
-
-            document.getElementById('fc-front-tag').textContent = card.tagFront;
-            document.getElementById('fc-front-text').textContent = card.front;
-            document.getElementById('fc-back-tag').textContent = card.tagBack;
-            document.getElementById('fc-back-text').innerText = card.back;
-            document.getElementById('fc-back-kurdish').textContent = card.kurdish;
-        }
-
-        function flipFlashcard() {
-            fcIsFlipped = !fcIsFlipped;
-            const inner = document.getElementById('fc-inner');
-            if (fcIsFlipped) {
-                inner.classList.add('rotate-y-180');
-            } else {
-                inner.classList.remove('rotate-y-180');
-            }
-        }
-
-        function speakCurrentCard(side) {
-            const list = getFilteredFlashcards();
-            if (!list.length) return;
-            const card = list[fcCurrentIndex];
-            speakText(side === 'front' ? card.front : card.back);
-        }
-
-        function markFlashcard(known) {
-            const list = getFilteredFlashcards();
-            if (!list.length) return;
-            const card = list[fcCurrentIndex];
-
-            if (known) {
-                if (!learnedCardIds.includes(card.id)) {
-                    learnedCardIds.push(card.id);
-                }
-            } else {
-                learnedCardIds = learnedCardIds.filter(id => id !== card.id);
-            }
-
-            localStorage.setItem('ku_eng_learned_cards', JSON.stringify(learnedCardIds));
-            updateHeaderProgress();
-
-            // Move to next card automatically
-            const unlearnedOnly = document.getElementById('fc-unlearned-only').checked;
-            if (!unlearnedOnly || !known) {
-                fcCurrentIndex++;
-            }
-            renderFlashcard();
-        }
-
-        function nextFlashcard() {
-            fcCurrentIndex++;
-            renderFlashcard();
-        }
-
-        function prevFlashcard() {
-            fcCurrentIndex--;
-            renderFlashcard();
-        }
-
-        function resetFlashcardsProgress() {
-            learnedCardIds = [];
-            localStorage.removeItem('ku_eng_learned_cards');
-            updateHeaderProgress();
-            renderFlashcard();
-        }
-
-        // ==========================================
-        // 7. WORD UNSCRAMBLE LOGIC (TAB 3)
-        // ==========================================
-        function shuffleArray(arr) {
-            const copy = [...arr];
-            for (let i = copy.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [copy[i], copy[j]] = [copy[j], copy[i]];
-            }
-            return copy;
-        }
-
-        function initUnscrambleQuestion() {
-            const item = unscrambleSentencesData[unscrambleIndex];
-            document.getElementById('unscramble-progress').textContent = `ڕستەی ${unscrambleIndex + 1} لە ${unscrambleSentencesData.length}`;
-            document.getElementById('unscramble-prompt-label').textContent = item.label || 'ڕستە تێکەڵەکەی ناو دەفتەر:';
-            document.getElementById('unscramble-original-broken').textContent = item.broken;
-            
-            unscrambleSelectedWords = [];
-            unscrambleShuffledWords = shuffleArray(item.words);
-            // Ensure shuffled order isn't accidentally identical to correct order
-            if (unscrambleShuffledWords.join(' ') === item.words.join(' ')) {
-                unscrambleShuffledWords.reverse();
-            }
-
-            const fb = document.getElementById('unscramble-feedback');
-            fb.classList.add('hidden');
-            renderUnscrambleBoard();
-        }
-
-        function renderUnscrambleBoard() {
-            const answerBox = document.getElementById('unscramble-answer-box');
-            const wordBank = document.getElementById('unscramble-word-bank');
-
-            if (unscrambleSelectedWords.length === 0) {
-                answerBox.innerHTML = `<span class="text-slate-400 text-xs italic w-full text-center py-4">کرتە لە وشەکانی خوارەوە بکە...</span>`;
-            } else {
-                answerBox.innerHTML = unscrambleSelectedWords.map((wordIdx, pos) => `
-                    <button onclick="removeUnscrambleWord(${pos})" class="bg-indigo-600 text-white px-3 py-1.5 rounded-xl text-sm font-semibold shadow-sm hover:bg-rose-600 transition">
-                        ${unscrambleShuffledWords[wordIdx]}
-                    </button>
-                `).join('');
-            }
-
-            wordBank.innerHTML = unscrambleShuffledWords.map((word, idx) => {
-                const isUsed = unscrambleSelectedWords.includes(idx);
-                if (isUsed) {
-                    return `<span class="bg-slate-200/70 text-slate-400 px-3 py-1.5 rounded-xl text-sm font-semibold select-none">${word}</span>`;
-                }
-                return `
-                    <button onclick="selectUnscrambleWord(${idx})" class="bg-white border border-slate-300 hover:border-indigo-500 hover:bg-indigo-50 text-slate-800 px-3 py-1.5 rounded-xl text-sm font-semibold shadow-sm transition active:scale-95">
-                        ${word}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectUnscrambleWord(idx) {
-            if (!unscrambleSelectedWords.includes(idx)) {
-                unscrambleSelectedWords.push(idx);
-                document.getElementById('unscramble-feedback').classList.add('hidden');
-                renderUnscrambleBoard();
-            }
-        }
-
-        function removeUnscrambleWord(pos) {
-            unscrambleSelectedWords.splice(pos, 1);
-            document.getElementById('unscramble-feedback').classList.add('hidden');
-            renderUnscrambleBoard();
-        }
-
-        function clearUnscrambleAttempt() {
-            unscrambleSelectedWords = [];
-            document.getElementById('unscramble-feedback').classList.add('hidden');
-            renderUnscrambleBoard();
-        }
-
-        function showUnscrambleHint() {
-            const item = unscrambleSentencesData[unscrambleIndex];
-            // Find first incorrect or missing position
-            let nextPos = 0;
-            while (
-                nextPos < unscrambleSelectedWords.length &&
-                unscrambleShuffledWords[unscrambleSelectedWords[nextPos]] === item.words[nextPos]
-            ) {
-                nextPos++;
-            }
-
-            if (nextPos >= item.words.length) return;
-
-            // Keep only valid prefix
-            unscrambleSelectedWords = unscrambleSelectedWords.slice(0, nextPos);
-            const targetWord = item.words[nextPos];
-            const foundIdx = unscrambleShuffledWords.findIndex((w, i) => w === targetWord && !unscrambleSelectedWords.includes(i));
-            if (foundIdx !== -1) {
-                unscrambleSelectedWords.push(foundIdx);
-                renderUnscrambleBoard();
-            }
-        }
-
-        function checkUnscrambleAnswer() {
-            const item = unscrambleSentencesData[unscrambleIndex];
-            const userSentence = unscrambleSelectedWords.map(i => unscrambleShuffledWords[i]).join(' ');
-            const fb = document.getElementById('unscramble-feedback');
-            fb.classList.remove('hidden');
-
-            if (userSentence === item.correct) {
-                fb.className = 'p-3.5 rounded-xl text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200';
-                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 ml-1"></i> ئافەرم! ڕستەکەت بە تەواوی ڕاست ڕێکخست.`;
-                speakText(item.correct);
-            } else {
-                fb.className = 'p-3.5 rounded-xl text-sm font-bold bg-rose-50 text-rose-800 border border-rose-200 space-y-1';
-                fb.innerHTML = `
-                    <div><i class="fa-solid fa-circle-xmark text-rose-600 ml-1"></i> هێشتا ڕیزبەندییەکە تەواو ڕاست نییە.</div>
-                    <div class="text-xs font-normal text-rose-700">شێوە ڕاستەکە: <span class="en-text font-bold">${item.correct}</span></div>
-                `;
-            }
-        }
-
-        function speakUnscrambleTarget() {
-            speakText(unscrambleSentencesData[unscrambleIndex].correct);
-        }
-
-        function changeUnscrambleIndex(delta) {
-            unscrambleIndex = (unscrambleIndex + delta + unscrambleSentencesData.length) % unscrambleSentencesData.length;
-            initUnscrambleQuestion();
-        }
-
-        // ==========================================
-        // 8. FILL IN THE BLANKS LOGIC (TAB 4)
-        // ==========================================
-        function renderBlanksExercises() {
-            // Advice Blanks (NEW)
-            const adviceBlanksContainer = document.getElementById('advice-blanks-container');
-            adviceBlanksContainer.innerHTML = adviceBlanksData.map((row, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <span class="inline-block text-[11px] font-bold bg-rose-100 text-rose-800 px-2.5 py-0.5 rounded">${row.prompt}</span>
-                    <div class="leading-loose">
-                        <span>${row.prefix}</span>
-                        <select id="advice-select-${idx}" class="mx-1 px-2.5 py-1 rounded-lg border-2 border-rose-300 bg-white font-bold text-rose-900 focus:outline-none focus:border-rose-600">
-                            <option value="">--- هەڵبژێرە ---</option>
-                            ${row.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
-                        </select>
-                        <span>${row.suffix}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            // Tenses Blanks
-            const tensesBlanksContainer = document.getElementById('tenses-blanks-container');
-            tensesBlanksContainer.innerHTML = tensesBlanksData.map((row, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-                    <span class="inline-block text-[10px] font-bold bg-teal-100 text-teal-800 px-2 py-0.5 rounded">${row.tenseTag}</span>
-                    <div class="leading-loose">
-                        <span>${row.prefix}</span>
-                        <select id="tense-select-${idx}" class="mx-1 px-2.5 py-1 rounded-lg border-2 border-teal-300 bg-white font-bold text-teal-900 focus:outline-none focus:border-teal-600">
-                            <option value="">--- هەڵبژێرە ---</option>
-                            ${row.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
-                        </select>
-                        <span>${row.suffix}</span>
-                    </div>
-                </div>
-            `).join('');
-
-            // Angela Blanks
-            const angelaContainer = document.getElementById('angela-blanks-container');
-            angelaContainer.innerHTML = angelaBlanksData.map((row, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 leading-loose">
-                    <span>${row.prefix}</span>
-                    <select id="angela-select-${idx}" class="mx-1 px-2.5 py-1 rounded-lg border-2 border-indigo-300 bg-white font-bold text-indigo-800 focus:outline-none focus:border-indigo-600">
-                        <option value="">--- هەڵبژێرە ---</option>
-                        ${row.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
-                    </select>
-                    <span>${row.suffix}</span>
-                </div>
-            `).join('');
-
-            // Suggestions Blanks (Page 15 D)
-            const sugContainer = document.getElementById('suggestions-blanks-container');
-            const sugItems = [
-                { starter: "1. Let's", rest: "to an Italian restaurant.", correct: "go", options: ["go", "going", "drive"] },
-                { starter: "2. Let's", rest: "the car.", correct: "drive", options: ["drive", "driving", "go"] },
-                { starter: "3. Why don't we", rest: "to an Italian restaurant?", correct: "go", options: ["go", "going", "drive"] },
-                { starter: "4. Shall we", rest: "to an Italian restaurant?", correct: "go", options: ["go", "going", "drive"] },
-                { starter: "5. How about", rest: "to an Italian restaurant?", correct: "going", options: ["go", "going", "drive"] }
-            ];
-
-            sugContainer.innerHTML = sugItems.map((row, idx) => `
-                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center gap-1.5">
-                    <span class="font-bold text-slate-800">${row.starter}</span>
-                    <select id="sug-select-${idx}" data-correct="${row.correct}" class="px-2.5 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-800 focus:outline-none">
-                        <option value="">---</option>
-                        ${row.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
-                    </select>
-                    <span class="text-slate-700">${row.rest}</span>
-                </div>
-            `).join('');
-        }
-
-        function checkAngelaBlanks() {
-            let correctCount = 0;
-            angelaBlanksData.forEach((row, idx) => {
-                const sel = document.getElementById(`angela-select-${idx}`);
-                if (sel.value === row.answer) {
-                    correctCount++;
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800";
-                } else {
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-rose-500 bg-rose-50 font-bold text-rose-800";
-                }
-            });
-
-            const fb = document.getElementById('angela-feedback');
-            fb.classList.remove('hidden');
-            if (correctCount === angelaBlanksData.length) {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
-                fb.textContent = `نایابە! هەر ${correctCount} بۆشاییەکەت بە ڕاستی پڕ کردەوە.`;
-            } else {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
-                fb.textContent = `تۆ ${correctCount} لە ${angelaBlanksData.length}ت ڕاست وەڵام داوەتەوە. سەیری چوارچێوە سوورەکان بکەرەوە.`;
-            }
-        }
-
-        function resetAngelaBlanks() {
-            angelaBlanksData.forEach((_, idx) => {
-                const sel = document.getElementById(`angela-select-${idx}`);
-                sel.value = "";
-                sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-indigo-300 bg-white font-bold text-indigo-800";
-            });
-            document.getElementById('angela-feedback').classList.add('hidden');
-        }
-
-        function checkSuggestionsBlanks() {
-            let correctCount = 0;
-            const totalSug = 5;
-            for (let i = 0; i < totalSug; i++) {
-                const sel = document.getElementById(`sug-select-${i}`);
-                const c1 = sel.dataset.correct;
-                if (sel.value === c1) {
-                    correctCount++;
-                    sel.className = "px-2.5 py-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800";
-                } else {
-                    sel.className = "px-2.5 py-1 rounded-lg border-2 border-rose-500 bg-rose-50 font-bold text-rose-800";
-                }
-            }
-            const fb = document.getElementById('suggestions-feedback');
-            fb.classList.remove('hidden');
-            fb.className = correctCount === totalSug
-                ? "p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200"
-                : "p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
-            fb.textContent = correctCount === totalSug
-                ? "ئافەرم! هەموو یاساکانی پێشنیارکردنی لاپەڕە ١٥ Dت بە ڕاستی زانی."
-                : `تۆ ${correctCount} لە ${totalSug}ت ڕاست وەڵام داوەتەوە. تەنها دوای How about وشەی going بەکاردێت.`;
-        }
-
-        function resetSuggestionsBlanks() {
-            for (let i = 0; i < 5; i++) {
-                const sel = document.getElementById(`sug-select-${i}`);
-                sel.value = "";
-                sel.className = "px-2.5 py-1 rounded-lg border-2 border-emerald-300 bg-white font-bold text-emerald-800";
-            }
-            document.getElementById('suggestions-feedback').classList.add('hidden');
-        }
-
-        function checkAdviceBlanks() {
-            let correctCount = 0;
-            adviceBlanksData.forEach((row, idx) => {
-                const sel = document.getElementById(`advice-select-${idx}`);
-                if (sel.value === row.answer) {
-                    correctCount++;
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800";
-                } else {
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-rose-500 bg-rose-50 font-bold text-rose-800";
-                }
-            });
-
-            const fb = document.getElementById('advice-blanks-feedback');
-            fb.classList.remove('hidden');
-            if (correctCount === adviceBlanksData.length) {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
-                fb.textContent = "ئافەرم! هەردوو ئامۆژگارییەکەت بە تەواوی ڕاست پڕ کردەوە.";
-            } else {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
-                fb.textContent = `تۆ ${correctCount} لە ${adviceBlanksData.length}ت ڕاست وەڵام داوەتەوە. دوای should (not) کرداری سادە دێت.`;
-            }
-        }
-
-        function resetAdviceBlanks() {
-            adviceBlanksData.forEach((_, idx) => {
-                const sel = document.getElementById(`advice-select-${idx}`);
-                sel.value = "";
-                sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-rose-300 bg-white font-bold text-rose-900";
-            });
-            document.getElementById('advice-blanks-feedback').classList.add('hidden');
-        }
-
-        function checkTensesBlanks() {
-            let correctCount = 0;
-            tensesBlanksData.forEach((row, idx) => {
-                const sel = document.getElementById(`tense-select-${idx}`);
-                if (sel.value === row.answer) {
-                    correctCount++;
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-emerald-500 bg-emerald-50 font-bold text-emerald-800";
-                } else {
-                    sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-rose-500 bg-rose-50 font-bold text-rose-800";
-                }
-            });
-
-            const fb = document.getElementById('tenses-blanks-feedback');
-            fb.classList.remove('hidden');
-            if (correctCount === tensesBlanksData.length) {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-emerald-800 border border-emerald-200";
-                fb.textContent = `ئافەرم! هەر ${correctCount} بۆشاییەکەی کاتەکانت بە تەواوی ڕاست پڕ کردەوە.`;
-            } else {
-                fb.className = "p-3 rounded-xl text-xs sm:text-sm font-bold bg-amber-50 text-amber-900 border border-amber-200";
-                fb.textContent = `تۆ ${correctCount} لە ${tensesBlanksData.length}ت ڕاست وەڵام داوەتەوە. سەیری چوارچێوە سوورەکان بکەرەوە.`;
-            }
-        }
-
-        function resetTensesBlanks() {
-            tensesBlanksData.forEach((_, idx) => {
-                const sel = document.getElementById(`tense-select-${idx}`);
-                sel.value = "";
-                sel.className = "mx-1 px-2.5 py-1 rounded-lg border-2 border-teal-300 bg-white font-bold text-teal-900";
-            });
-            document.getElementById('tenses-blanks-feedback').classList.add('hidden');
-        }
-
-        // ==========================================
-        // 9. COMPREHENSIVE EXAM QUIZ LOGIC (TAB 5)
-        // ==========================================
-        function startQuiz() {
-            quizIndex = 0;
-            quizScore = 0;
-            quizAnswered = false;
-            document.getElementById('quiz-active-box').classList.remove('hidden');
-            document.getElementById('quiz-result-box').classList.add('hidden');
-            renderQuizQuestion();
-        }
-
-        function renderQuizQuestion() {
-            const q = quizQuestionsData[quizIndex];
-            quizAnswered = false;
-
-            document.getElementById('quiz-q-counter').textContent = `پرسیاری ${quizIndex + 1} لە ${quizQuestionsData.length}`;
-            document.getElementById('quiz-score-badge').textContent = `نمرە: ${quizScore}`;
-            document.getElementById('quiz-q-category').textContent = q.category;
-            document.getElementById('quiz-q-text').textContent = q.question;
-
-            const expBox = document.getElementById('quiz-explanation');
-            expBox.classList.add('hidden');
-            document.getElementById('quiz-next-btn').classList.add('hidden');
-
-            const optionsList = document.getElementById('quiz-options-list');
-            optionsList.innerHTML = q.options.map((opt, idx) => `
-                <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="w-full text-left en-text p-3.5 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-indigo-50/50 font-semibold text-sm sm:text-base text-slate-800 transition flex items-center justify-between gap-2">
-                    <span>${opt}</span>
-                    <span class="w-6 h-6 rounded-full border border-slate-300 inline-flex items-center justify-center text-xs text-slate-400 shrink-0">${String.fromCharCode(65 + idx)}</span>
-                </button>
-            `).join('');
-        }
-
-        function selectQuizOption(selectedIdx) {
-            if (quizAnswered) return;
-            quizAnswered = true;
-
-            const q = quizQuestionsData[quizIndex];
-            const isCorrect = selectedIdx === q.correctIndex;
-            if (isCorrect) quizScore++;
-
-            document.getElementById('quiz-score-badge').textContent = `نمرە: ${quizScore}`;
-
-            q.options.forEach((_, idx) => {
-                const btn = document.getElementById(`quiz-opt-${idx}`);
-                btn.disabled = true;
-                if (idx === q.correctIndex) {
-                    btn.className = "w-full text-left en-text p-3.5 rounded-xl border-2 border-emerald-500 bg-emerald-50 font-bold text-sm sm:text-base text-emerald-900 flex items-center justify-between gap-2";
-                    btn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
-                } else if (idx === selectedIdx) {
-                    btn.className = "w-full text-left en-text p-3.5 rounded-xl border-2 border-rose-500 bg-rose-50 font-bold text-sm sm:text-base text-rose-900 flex items-center justify-between gap-2";
-                    btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-600"></i>`;
-                } else {
-                    btn.classList.add('opacity-50');
-                }
-            });
-
-            const expBox = document.getElementById('quiz-explanation');
-            expBox.classList.remove('hidden');
-            expBox.className = isCorrect
-                ? "p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border bg-emerald-50/80 border-emerald-200 text-emerald-900"
-                : "p-3.5 rounded-xl text-xs sm:text-sm leading-relaxed border bg-rose-50/80 border-rose-200 text-rose-900";
-            expBox.innerHTML = `<strong>${isCorrect ? 'ڕاستە! ' : 'هەڵەیە! '}</strong> ${q.explanation}`;
-
-            const nextBtn = document.getElementById('quiz-next-btn');
-            nextBtn.classList.remove('hidden');
-            nextBtn.querySelector('span').textContent = quizIndex === quizQuestionsData.length - 1 ? 'بینینی ئەنجام' : 'پرسیاری دواتر';
-        }
-
-        function nextQuizQuestion() {
-            quizIndex++;
-            if (quizIndex < quizQuestionsData.length) {
-                renderQuizQuestion();
-            } else {
-                showQuizResults();
-            }
-        }
-
-        function showQuizResults() {
-            document.getElementById('quiz-active-box').classList.add('hidden');
-            const resBox = document.getElementById('quiz-result-box');
-            resBox.classList.remove('hidden');
-
-            const total = quizQuestionsData.length;
-            document.getElementById('quiz-final-score').textContent = `${quizScore} / ${total}`;
-
-            const msgEl = document.getElementById('quiz-result-msg');
-            if (quizScore >= 24) {
-                msgEl.textContent = "نایابە! تۆ بە تەواوی بۆ تاقیکردنەوەکەت ئامادەیت.";
-            } else if (quizScore >= 18) {
-                msgEl.textContent = "زۆر باشە! تەنها کەمێک پێداچوونەوەی تر بکە بۆ نمرەی تەواو.";
-            } else {
-                msgEl.textContent = "سەرەتایەکی باشە، بگەڕێوە سەر فلاشکارتەکان و دووبارە خۆت تاقی بکەرەوە.";
-            }
-        }
-
-        // ==========================================
-        // 10. INITIALIZATION ON PAGE LOAD
-        // ==========================================
-        window.addEventListener('DOMContentLoaded', () => {
-            updateHeaderProgress();
-            renderStudyGuide();
-            renderFlashcard();
-            initUnscrambleQuestion();
-            renderBlanksExercises();
-            startQuiz();
-        });
-    </script>
+        container.appendChild(card);
+      });
+    }
+
+    renderQuiz();
+  </script>
 </body>
 </html>
