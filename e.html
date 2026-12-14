@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تاقیکردنەوەی گشتی مەلزەمەی C# (هەموو بەشەکان)</title>
+  <title>تاقیکردنەوەی گشتی تێبینییەکانی دەفتەر - C#</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -25,14 +25,12 @@
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md sticky top-2 z-10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی گشتگیر • Comprehensive Quiz</span>
-          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">تاقیکردنەوەی تەواوی مەلزەمەی <span class="code-font">C#</span></h1>
-          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">٣٠ پرسیاری هەڵبژاردن و ڕاست/هەڵە لە هەموو بابەتەکان (لاپەڕە ٤ تا ٢٣ + دەفتەر)</p>
+          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی تایبەت بە ٤ لاپەڕەکەی دەفتەر</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">پرسیار و وەڵامی تەواوی تێبینییەکانی دەفتەر (<span class="code-font">C#</span>)</h1>
+          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">هەموو خاڵ، پێناسە، کورتکراوە، و یاساکانی ناو ئەم ٤ لاپەڕەیەت کراون بە پرسیار (٢٢ پرسیار)</p>
         </div>
-        <div class="flex items-center gap-3">
-          <div id="score-badge" class="bg-white text-[#233E44] px-4 py-2 rounded-xl font-bold text-sm shadow">
-            نمرە: <span id="score">0</span> / <span id="total">0</span>
-          </div>
+        <div id="score-badge" class="bg-white text-[#233E44] px-4 py-2 rounded-xl font-bold text-sm shadow">
+          نمرە: <span id="score">0</span> / <span id="total">0</span>
         </div>
       </div>
     </header>
@@ -60,354 +58,254 @@
 
   <script>
     const questions = [
-      // Section 1: Introduction
+      // Page 1 (10635_2.jpg)
       {
-        section: "بەشی یەکەم: ناساندنی زمانی C#",
-        q: "١. زمانی C# لە لایەن کێوە و لە چ ساڵێکدا ناسێنرا؟",
+        section: "لاپەڕەی یەکەمی دەفتەر: ناساندن و تایبەتمەندییەکانی C#",
+        q: "١. پێناسەی (C#) چییە بەپێی نووسینی دەفتەرەکەت و چۆن دەخوێندرێتەوە؟",
         options: [
-          "James Gosling لە ساڵی ١٩٩٥",
-          "Anders Hejlsberg لە مایکرۆسۆفت لە ساڵی ٢٠٠٠",
-          "Bjarne Stroustrup لە ساڵی ١٩٨٥",
-          "Guido van Rossum لە ساڵی ١٩٩١"
-        ],
-        answer: 1,
-        explanation: "زمانی C# لە لایەن Anders Hejlsberg لە کۆمپانیای مایکرۆسۆفت لە ساڵی ٢٠٠٠ ناسێنرا."
-      },
-      {
-        q: "٢. زمانی C# لە ڕووی ڕێزمانەوە (Syntax) زۆر لە کام زمانانە دەچێت؟",
-        options: [
-          "C, C++, Java",
-          "HTML, CSS, XML",
-          "Python, PHP, Ruby",
-          "SQL, PL/SQL, Dart"
+          "زمانێکی پڕۆگرامسازی گشتی هاوچەرخ و ئۆبجێکت ئۆریێنتدە، بە (C Sharp) دەخوێندرێتەوە",
+          "تەنها زمانێکی دیزاینی وێبە، بە (C Hash) دەخوێندرێتەوە",
+          "سیستەمێکی کارپێکردنە، بە (C Star) دەخوێندرێتەوە",
+          "زمانێکی داتابەیسە، بە (C Plus) دەخوێندرێتەوە"
         ],
         answer: 0,
-        explanation: "ڕێزمانی C# هاوشێوەی زمانەکانی C, C++, و Java ـیە."
+        explanation: "لە سەرەتای لاپەڕەی یەکەمدا نووسراوە: C# زمانێکی پڕۆگرامسازی گشتی هاوچەرخە، هەروەها ئۆبجێکت ئۆریێنتدە کە بە (C Sharp) دەخوێندرێتەوە."
       },
       {
-        q: "٣. بۆچی زمانی C# بەکاردەهێنرێت؟ (تایبەتمەندییە بنەڕەتییەکانی)",
+        q: "٢. پ/ سینتاکسەکانی C# چین؟",
         options: [
-          "چونکە تەنها بۆ دروستکردنی وێبسایت بەکاردێت",
-          "چونکە زمانێکی پارێزراو (Type-safe)، بەهێز (Robust) و کائینخوازە (Object-Oriented)",
-          "چونکە هیچ پێویستی بە کۆمپایلەر نییە",
-          "چونکە تەنها لەسەر سیستەمی Linux کار دەکات"
+          "وەک زمانەکانی HTML و CSS وایە",
+          "وەک زمانەکانی (C, C++, Java) وایە و لە بواری OOP کار دەکات",
+          "وەک زمانی Python و PHP وایە",
+          "وەک زمانی SQL و Oracle وایە"
         ],
         answer: 1,
-        explanation: "C# زمانێکی Type-safe، Robust و Object-Oriented ـە بۆ دروستکردنی نەرمەکاڵای گەورە."
-      },
-
-      // Section 2: Applications & Uses
-      {
-        section: "بەشی دووەم: بەکارهێنانەکانی C#",
-        q: "٤. کام بزوێنەر (Engine) لەگەڵ زمانی C# بەکاردێت بۆ پەرەپێدانی یاری (Game Development)؟",
-        options: [
-          "Xamarin",
-          "Unity",
-          "ASP.NET",
-          "WinForms"
-        ],
-        answer: 1,
-        explanation: "بزوێنەری بەناوبانگی Unity زمانی C# بەکاردەهێنێت بۆ دروستکردنی یارییەکان."
+        explanation: "بەپێی دەفتەرەکە: سینتاکسەکانی وەک (C, C++, Java) وایە و لە بواری OOP کار دەکات."
       },
       {
-        q: "٥. کام تەکنەلۆژیایەی C# بۆ دروستکردنی بەرنامەی مۆبایل (iOS و Android) بەکاردێت؟",
+        q: "٣. ئەو کۆدەی لە C# نووسراوە لە ڕێگەی کۆمپایلەرەوە وەردەگێڕدرێت بۆ چ زمانێک و لەسەر چی کار دەکات؟",
         options: [
-          "WPF",
-          "Xamarin",
-          "ERP",
-          "Azure"
-        ],
-        answer: 1,
-        explanation: "Xamarin بۆ دروستکردنی ئەپڵیکەیشنی مۆبایل بەکاردێت، لە کاتێکدا WPF بۆ Desktop بەکاردێت."
-      },
-      {
-        q: "٦. کام لەمانە بۆ پەرەپێدانی وێب ئەپڵیکەیشن (Web Applications) بەکاردێت لە C#؟",
-        options: [
-          "ASP.NET / ASP.NET Core",
-          "WinForms",
-          "Unity",
-          "CRM"
+          "وەردەگێڕدرێت بۆ زمانی (IL) و لەسەر CLR کار دەکات",
+          "وەردەگێڕدرێت بۆ زمانی (FCL) و لەسەر OOP کار دەکات",
+          "وەردەگێڕدرێت بۆ زمانی (C++) و لەسەر Windows کار دەکات",
+          "وەردەگێڕدرێت بۆ زمانی ئامێر و لەسەر BIOS کار دەکات"
         ],
         answer: 0,
-        explanation: "ASP.NET و ASP.NET Core بۆ دروستکردنی وێبسایت و سێرڤەر بەکاردێن."
+        explanation: "ئەو کۆدەی لە C# نووسراوە لە ڕێگەی کۆمپایلەرەوە وەردەگێڕدرێت بۆ زمانی (IL) و لەسەر CLR کار دەکات."
       },
-
-      // Section 3 & 4: Features & Execution
       {
-        section: "بەشی سێیەم و چوارەم: تایبەتمەندییەکان و شێوازی کارکردن",
-        q: "٧. ڕاست یان هەڵە (True / False): زمانی C# زۆر ئاسانە بۆ فێربوون هەرچەندە زمانێکی ئاست بەرزە.",
+        q: "٤. پ/ ئەو پلاتفۆرمانە بڵێ کە C# لەگەڵی کار دەکات؟",
+        options: [
+          "تەنها Windows",
+          "Windows, Linux, macOS",
+          "Android و iOS تەنها",
+          "Linux و Unix تەنها"
+        ],
+        answer: 1,
+        explanation: "سێ پلاتفۆرمەکەی ناو دەفتەرەکە بریتین لە: Windows, Linux, macOS."
+      },
+      {
+        q: "٥. پ/ C# بۆچی بەکاردێت؟ (٥ خاڵەکەی ناو دەفتەر کامانەن؟)",
+        options: [
+          "Desktop Applications, Web Applications, Mobile Applications, Game Development, Cloud Services",
+          "Video Editing, Photo Design, Audio Mixing, 3D Printing, Networking",
+          "Database only, Hardware repair, BIOS setup, Antivirus, OS Kernel",
+          "هیچ کام لەمانە"
+        ],
+        answer: 0,
+        explanation: "٥ خاڵەکە بریتین لە: Desktop Applications, Web Applications, Mobile Applications, Game Development, Cloud Services."
+      },
+      {
+        q: "٦. ڕاست یان هەڵە (T / F): C# زۆر ئاسانە بۆ فێربوون هەرچەندە زمانێکی ئاست بەرزە.",
         options: [
           "True (ڕاستە)",
           "False (هەڵەیە)"
         ],
         answer: 0,
-        explanation: "ڕاستە (True)، بەپێی تێبینییەکانی ناو دەفتەر و مەلزەمە."
+        explanation: "لە دەفتەرەکەدا بە (T.F) دیاریکراوە و ڕاستە (True)."
       },
       {
-        q: "٨. کۆدی C# سەرەتا وەردەگێڕدرێت بۆ چ زمانێکی ناوەند و پاشان لە لایەن کێوە جێبەجێ دەکرێت؟",
+        q: "٧. تایبەتمەندییەکانی C# کامانەن؟ (٤ خاڵەکەی ناو دەفتەر)",
         options: [
-          "وەردەگێڕدرێت بۆ IL و لە لایەن CLR جێبەجێ دەکرێت",
-          "وەردەگێڕدرێت بۆ FCL و لە لایەن IDE جێبەجێ دەکرێت",
-          "وەردەگێڕدرێت بۆ LINQ و لە لایەن SQL جێبەجێ دەکرێت",
-          "وەردەگێڕدرێت بۆ Assembly و لە لایەن RAM جێبەجێ دەکرێت"
+          "Simple, Object-Oriented, Type Safe, Fast Speed",
+          "Hard, Slow, Unsafe, Old",
+          "Complex, Procedural, Untyped, Heavy",
+          "Simple, Web-only, Low-level, Manual Memory"
         ],
         answer: 0,
-        explanation: "کۆدی C# دەگۆڕدرێت بۆ زمانی ناوەند (IL - Intermediate Language) و پاشان CLR جێبەجێی دەکات."
-      },
-      {
-        q: "٩. تایبەتمەندی (LINQ) لە زمانی C# چییە؟",
-        options: [
-          "بۆ پەیوەندیکردن بە ئینتەرنێت بەکاردێت",
-          "ڕێگە بە گەڕان و هێنانی زانیاری دەدات لە داتابەیس و XML و کۆمەڵەکان لە ناو کۆددا",
-          "بۆ سڕینەوەی میمۆری زیادە بەکاردێت",
-          "بۆ دیزاینکردنی ڕووکاری بەرنامە بەکاردێت"
-        ],
-        answer: 1,
-        explanation: "LINQ (Language Integrated Query) بۆ گەڕان و هێنانی داتا لە سەرچاوە جیاوازەکان بەکاردێت."
-      },
-      {
-        q: "١٠. کام کلیلە وشانە بۆ (Asynchronous Programming) و جێبەجێکردنی فرە-کاری بەکاردێن؟",
-        options: [
-          "public و void",
-          "async و await",
-          "signed و unsigned",
-          "int و double"
-        ],
-        answer: 1,
-        explanation: "کلیلە وشەکانی async و await بۆ پڕۆگرامسازی هاوکات (Asynchronous) بەکاردێن."
-      },
-      {
-        q: "١١. کام لەمانە پلاتفۆرمێک نییە کە C# لەسەری کار بکات؟",
-        options: [
-          "Windows",
-          "Linux",
-          "macOS",
-          "هەموویان پلاتفۆرمی پشتگیریکراون"
-        ],
-        answer: 3,
-        explanation: "C# زمانێکی فرە-پلاتفۆرمە و لەسەر هەرسێ سیستەمی Windows, Linux و macOS کار دەکات."
+        explanation: "٤ تایبەتمەندییەکە بریتین لە: Simple, Object-Oriented, Type Safe, Fast Speed."
       },
 
-      // Section 5: Abbreviations & .NET Framework
+      // Page 2 (10636_2.jpg)
       {
-        section: "بەشی پێنجەم: کورتکراوەکان و .NET Framework",
-        q: "١٢. دوو پێکهاتە سەرەکییەکەی (.NET Framework) کامانەن؟",
+        section: "لاپەڕەی دووەمی دەفتەر: .NET Framework، پێکهاتەی کۆد، و ڤاریابڵ",
+        q: "٨. (.NET Framework) چییە؟",
         options: [
-          "IL و OOP",
-          "CLR و FCL",
-          "IDE و LINQ",
-          "CPU و RAM"
-        ],
-        answer: 1,
-        explanation: ".NET Framework لە دوو بەشی سەرەکی پێکدێت: CLR (Common Language Runtime) و FCL (Framework Class Library)."
-      },
-      {
-        q: "١٣. کورتکراوەی (OOP) چییە؟",
-        options: [
-          "Object-Oriented Programming",
-          "Open Operation Process",
-          "Output Oriented Program",
-          "Object Operator Pointer"
+          "فرەیمۆرکێکی گەشەپێدانی سۆفتوێرە لە لایەن کۆمپانیای مایکرۆسۆفتەوە پەرەی پێدراوە، ژینگەیەکی جێبەجێکردنە",
+          "زمانێکی پڕۆگرامسازییە لە لایەن کۆمپانیای ئەپڵەوە دروستکراوە",
+          "بەرنامەیەکە تەنها بۆ نووسینی دەق بەکاردێت",
+          "جۆرێکە لە داتاتایپەکانی زمانی C#"
         ],
         answer: 0,
-        explanation: "OOP کورتکراوەی Object-Oriented Programming ـە."
+        explanation: "پێناسەی دەفتەر: فرەیمۆرکێکی گەشەپێدانی سۆفتوێرە لە لایەن کۆمپانیای مایکرۆسۆفتەوە پەرەی پێدراوە، ژینگەیەکی جێبەجێکردنە (H & T.F)."
       },
-
-      // Section 6 & 7: Program Structure & Rectangle Example
       {
-        section: "بەشی شەشەم و حەوتەم: پێکهاتەی کۆد و نموونەی Rectangle",
-        q: "١٤. کام بەشی پڕۆگرامی C# وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان؟",
+        q: "٩. پێکهاتە سەرەکییەکانی پڕۆگرامی C# کامانەن؟ (٤ خاڵەکە)",
         options: [
-          "Comments",
-          "Namespace Declaration",
-          "Main Method",
-          "Class Attributes"
+          "A class, Class methods, Class attributes, Comments",
+          "int, float, double, char",
+          "Windows, Linux, macOS, Android",
+          "OOP, CLR, IL, FCL"
         ],
-        answer: 1,
-        explanation: "Namespace Declaration بۆ کۆکردنەوە و ڕێکخستنی کلاسەکان لەژێر یەک ناودا بەکاردێت."
+        answer: 0,
+        explanation: "٤ پێکهاتە سەرەکییەکە بریتین لە: A class, Class methods, Class attributes, Comments."
       },
       {
-        q: "١٥. خاڵی سەرەتایی جێبەجێکردنی هەر پڕۆگرامێکی C# کام فەنکشنەیە؟",
+        q: "١٠. (Namespace Declaration) کاری چییە؟",
         options: [
-          "GetArea()",
-          "Main()",
-          "Acceptdetails()",
-          "Start()"
+          "وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان",
+          "بۆ سڕینەوەی کۆمێنتەکان بەکاردێت",
+          "بۆ گۆڕینی نرخی ڤاریابڵ بەکاردێت",
+          "بۆ ئەنجامدانی کرداری بیرکاری بەکاردێت"
         ],
-        answer: 1,
-        explanation: "Main method خاڵی دەستپێکی جێبەجێکردنی پڕۆگرامە."
+        answer: 0,
+        explanation: "لە دەفتەرەکەدا نووسراوە: Namespace Declaration وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان."
       },
       {
-        q: "١٦. لە نموونەی کلاسی (Rectangle)، فەنکشنی (GetArea) چ کارێک دەکات؟",
+        q: "١١. (C# Variable) بۆچی بەکاردێت و تێبینی (N.B) یەکەمی چییە؟",
         options: [
-          "بەهای 4.5 و 3.5 دەدات بە گۆڕاوەکان",
-          "ڕووبەری لاکێشە دەژمێرێت بە لێکدانی length * width",
-          "چێوەی لاکێشە دەژمێرێت",
-          "زانیارییەکان لەسەر شاشە دەسڕێتەوە"
+          "بەکاردێت بۆ هەڵگرتنی کاڵا یان داتا بە ناوێک لە ناو میمۆری؛ و دەتوانین نرخی ناو ڤاریابڵەکە بگۆڕین هەر کاتێک بمانەوێت",
+          "بەکاردێت بۆ سڕینەوەی میمۆری؛ و ناتوانین نرخەکەی بگۆڕین",
+          "بەکاردێت بۆ گرووپکردنی کلاسەکان",
+          "تەنها بۆ هەڵگرتنی پیت بەکاردێت"
         ],
-        answer: 1,
-        explanation: "GetArea() لێکدانی درێژی و پانی (length * width) دەگەڕێنێتەوە."
+        answer: 0,
+        explanation: "بەکاردێت بۆ هەڵگرتنی کاڵا یان داتا بە ناوێک لە ناو میمۆری، و دەتوانین نرخی ناو ڤاریابڵەکە بگۆڕین هەر کاتێک بمانەوێت."
       },
-
-      // Section 8: Variables & Naming Rules
       {
-        section: "بەشی هەشتەم: گۆڕاوەکان و یاساکانی ناونان",
-        q: "١٧. کام لەم ناوانە بۆ گۆڕاو (Variable) هەڵەیە چونکە کلیلە وشەی زمانەکەیە (Keyword)؟",
+        q: "١٢. ڕاست یان هەڵە (T / F): دەتوانین بە یەک داتاتایپ چەند ڤاریابڵێک تعریف بکەین و نرخی پێبدەین (وەک: int i = 2, j = 4;).",
         options: [
-          "int _x;",
-          "int k20;",
-          "int double;",
-          "int x;"
+          "True (ڕاستە)",
+          "False (هەڵەیە)"
         ],
-        answer: 2,
-        explanation: "وشەی double کلیلە وشەی تایبەتی زمانەکەیە و نابێت وەک ناوی گۆڕاو بەکاربێت."
+        answer: 0,
+        explanation: "لە تێبینی دووەمدا (N.B) بە ڕوونی نووسراوە کە (True) ڕاستە."
       },
       {
-        q: "١٨. کام لەمانە یاسایەکی ڕاستە بۆ ناونانی گۆڕاو لە C#؟",
+        q: "١٣. کام لەمانە یاسایەکی ڕاستە بۆ ناونانی ڤاریابڵ بەپێی نووسینی دەفتەرەکەت؟",
         options: [
           "دەتوانێت بە ژمارە دەست پێ بکات",
-          "دەتوانێت بۆشایی (Space) لە نێواندا بێت",
           "ئەگەر ئەندەرسکۆر (_) لە پێشییەوە بێت کێشەی نییە",
-          "دەتوانێت هەر ناوێکی تایبەت بە زمانەکە بێت"
+          "دەتوانێت سپەیس (بۆشایی) بەکاربهێنرێت",
+          "دەکرێت ناوێکی تایبەت بە زمانەکە بێت"
         ],
-        answer: 2,
-        explanation: "ناوی گۆڕاو دەتوانێت بە پیت یان هێمای ژێرخەت (_) دەست پێ بکات، بەڵام بە ژمارە نا."
-      },
-      {
-        q: "١٩. ڕاست یان هەڵە (True / False): دەتوانین بە یەک داتاتایپ چەند ڤاریابڵێک تعریف بکەین و نرخی پێبدەین.",
-        options: [
-          "True (ڕاستە)",
-          "False (هەڵەیە)"
-        ],
-        answer: 0,
-        explanation: "ڕاستە (True)، بۆ نموونە: int i = 2, j = 4;"
+        answer: 1,
+        explanation: "یاساکانی ناونانی ڤاریابڵ: ئەگەر ئەندەرسکۆر (_) لە پێشییەوە بێت کێشەی نییە، ناتوانێت بە ژمارە دەست پێ بکات، نابێت سپەیس بەکاربێت، و نابێت ناوێکی تایبەت بە زمانەکە بێت."
       },
 
-      // Section 9 & 10: Data Types & Memory Sizes
+      // Page 3 (10637_2.jpg)
       {
-        section: "بەشی نۆیەم و دەیەم: جۆرەکانی داتا و قەبارەی میمۆری",
-        q: "٢٠. سێ جۆرە سەرەکییەکەی داتا لە C# کامانەن؟",
+        section: "لاپەڕەی سێیەمی دەفتەر: شێوازی ڕاست و هەڵە، داتاتایپەکان، و ئۆپەرەیتەرەکان",
+        q: "١٤. کام کۆمەڵە لەمانە هەموویان شێوازی ڕاستن بۆ ناونانی ڤاریابڵ؟",
         options: [
-          "Value, Reference, Pointer",
-          "Integer, Float, String",
-          "Public, Private, Protected",
-          "Binary, Unary, Ternary"
+          "int x;  |  int _x;  |  int k20;",
+          "int 4;  |  int x y;  |  int double;",
+          "int 4;  |  int _x;  |  int k20;",
+          "int x;  |  int x y;  |  int double;"
         ],
         answer: 0,
-        explanation: "سێ جۆرە سەرەکییەکە بریتین لە: Value Data Type, Reference Data Type, و Pointer Data Type."
+        explanation: "شێوازی ڕاست بریتین لە: int x; و int _x; و int k20; (بەڵام int 4; و int x y; و int double; هەڵەن)."
       },
       {
-        q: "٢١. قەبارەی (char) لە میمۆریدا چەندە و مەوداکەی (Range) چەندە؟",
+        q: "١٥. لە زمانی C# سێ جۆر داتاتایپمان هەیە، کام لەم بەراوردانە بە تەواوی ڕاستە؟",
         options: [
-          "1 byte (-128 to 127)",
-          "2 bytes (-32,768 to 32,767)",
-          "4 bytes",
-          "8 bytes"
+          "Value Data Type → int, char  |  Reference Data Type → string, class  |  Pointer Data Type → pointers",
+          "Value Data Type → string, class  |  Reference Data Type → int, char  |  Pointer Data Type → double",
+          "Value Data Type → pointers  |  Reference Data Type → float  |  Pointer Data Type → string",
+          "هیچ کام لەمانە"
         ],
         answer: 0,
-        explanation: "بەپێی خشتەی مەلزەمەکە (لاپەڕە ٢٠)، قەبارەی char یەک بایتە (1 byte) و مەوداکەی -128 بۆ 127 ـە."
+        explanation: "بەپێی دەفتەرەکە: Value Data Type → int, char | Reference Data Type → string, class | Pointer Data Type → pointers."
       },
       {
-        q: "٢٢. قەبارەی هەریەکە لە (long) و (double) لە میمۆریدا چەندە؟",
+        q: "١٦. قەبارەی هەریەکە لەم داتاتایپانە لە میمۆریدا چەندە؟ (char , int , long , float , double)",
         options: [
-          "2 bytes",
-          "4 bytes",
-          "8 bytes",
-          "16 bytes"
+          "char: 1 byte | int: 4 byte | long: 8 byte | float: 4 byte | double: 8 byte",
+          "char: 2 byte | int: 2 byte | long: 4 byte | float: 8 byte | double: 16 byte",
+          "char: 1 byte | int: 8 byte | long: 4 byte | float: 2 byte | double: 4 byte",
+          "هەموویان 4 byte ـن"
         ],
-        answer: 2,
-        explanation: "هەریەکە لە long و double قەبارەیان 8 bytes ـە لە میمۆریدا."
+        answer: 0,
+        explanation: "قەبارەکان لە دەفتەرەکەدا: char → 1 byte، int → 4 byte، long → 8 byte، float → 4 byte، double → 8 byte."
       },
       {
-        q: "٢٣. کام داتاتایپ گەورەترین قەبارەی هەیە (16 bytes) لە ناو Value Data Types؟",
-        options: [
-          "double",
-          "long",
-          "decimal",
-          "float"
-        ],
-        answer: 2,
-        explanation: "داتاتایپی decimal قەبارەکەی 16 byte ـە و وردییەکەی دەگاتە ٢٨ ژمارە."
-      },
-      {
-        q: "٢٤. کام لەمانە سەر بە (Reference Data Type) ـە؟",
-        options: [
-          "int و short",
-          "String, Class, Object, Interface",
-          "float و double",
-          "char و bool"
-        ],
-        answer: 1,
-        explanation: "String, Class, Object و Interface سەر بە Reference Data Types ـن."
-      },
-      {
-        q: "٢٥. پۆینتەر (Pointer) چی هەڵدەگرێت لە میمۆریدا؟",
-        options: [
-          "تەنها ژمارەی دەیی",
-          "ناونیشانی (Address) خانەیەکی میمۆری هەڵدەگرێت کە بەهای گۆڕاوێکی تێدایە",
-          "تەنها پیت و نووسین",
-          "ناوی کلاسەکان"
-        ],
-        answer: 1,
-        explanation: "پۆینتەر وەک ئاماژەدەرێک کار دەکات کە ناونیشانی (Address) بەهایەک لە میمۆری دیاری دەکات."
-      },
-
-      // Section 11: Pointers & Operators
-      {
-        section: "بەشی یازدەیەم: پۆینتەر و کارپێکەرەکان (Operators)",
-        q: "٢٦. لە پۆینتەردا، هێمای (&) چی پێ دەوترێت و کاری چییە؟",
-        options: [
-          "Indirection operator - بۆ گەیشتن بە بەها",
-          "Address operator - بۆ هێنانی ناونیشانی گۆڕاو",
-          "Logical AND - بۆ بەراوردکردن",
-          "Assignment operator - بۆ پێدانی نرخ"
-        ],
-        answer: 1,
-        explanation: "هێمای & پێی دەوترێت Address operator و ناونیشانی گۆڕاوەکە دەهێنێت، بەڵام * پێی دەوترێت Indirection operator."
-      },
-      {
-        q: "٢٧. کارپێکەرەکانی (<, <=, >, >=, ==, !=) سەر بە کام جۆرن؟",
+        q: "١٧. ئۆپەرەیتەرەکانی (+ , - , * , / , %) سەر بە کام جۆرن؟",
         options: [
           "Arithmetic Operators",
-          "Relational Operators",
-          "Logical Operators",
-          "Bitwise Operators"
-        ],
-        answer: 1,
-        explanation: "ئەمانە کارپێکەری پەیوەندی و بەراوردن (Relational Operators)."
-      },
-      {
-        q: "٢٨. کام کارپێکەر سەر بە (Unary Operator) ـە؟",
-        options: [
-          "+=, -=",
-          "++, --",
-          "?:",
-          "&&, ||"
-        ],
-        answer: 1,
-        explanation: "++ و -- کارپێکەری یەک لایەنەن (Unary Operators)، بەڵام ?: کارپێکەری مەرجییە (Ternary Operator)."
-      },
-      {
-        q: "٢٩. کارپێکەرەکانی (=, +=, -=, *=, /=, %=) کام جۆرن؟",
-        options: [
           "Assignment Operators",
-          "Bitwise Operators",
-          "Relational Operators",
-          "Unary Operators"
+          "Logical Operators",
+          "Relational Operators"
         ],
         answer: 0,
-        explanation: "ئەمانە کارپێکەری پێدانی نرخن (Assignment Operators)."
+        explanation: "هێماکانی (+, -, *, /, %) سەر بە Arithmetic Operators ـن."
       },
       {
-        q: "٣٠. بەپێی یاسای پێشینەی کارپێکەرەکان (Precedence)، ئەنجامی ئەم کۆدە چەند دەبێت؟ int data = 10 + 5 * 5;",
+        q: "١٨. ئۆپەرەیتەرەکانی (= , += , -= , *= , /= , %=) سەر بە کام جۆرن؟",
         options: [
-          "75",
-          "35",
-          "25",
-          "15"
+          "Unary Operator",
+          "Assignment Operators",
+          "Misc Operators",
+          "Logical Operators"
         ],
         answer: 1,
-        explanation: "چونکە لێکدان (*) پێشینەی بەرزترە لە کۆکردنەوە (+)، سەرەتا 5 * 5 = 25 ئەنجام دەدرێت، پاشان 10 + 25 = 35."
+        explanation: "ئەمانە Assignment Operators ـن."
+      },
+      {
+        q: "١٩. هێماکانی (&& , || , !) سەر بە کام جۆر ئۆپەرەیتەرن؟",
+        options: [
+          "Logical Operators",
+          "Relational Operators",
+          "Arithmetic Operators",
+          "Unary Operator"
+        ],
+        answer: 0,
+        explanation: "هێماکانی (&&, ||, !) سەر بە Logical Operators ـن."
+      },
+      {
+        q: "٢٠. هێماکانی (< , <= , > , >= , == , !=) و (++, --) سەر بە کام جۆرن بە دوای یەکدا؟",
+        options: [
+          "Relational Operators و Unary Operator",
+          "Assignment Operators و Misc Operators",
+          "Logical Operators و Arithmetic Operators",
+          "Unary Operator و Relational Operators"
+        ],
+        answer: 0,
+        explanation: "(<, <=, >, >=, ==, !=) بریتین لە Relational Operators، و (++, --) بریتین لە Unary Operator."
+      },
+
+      // Page 4 (10641_2.jpg)
+      {
+        section: "لاپەڕەی چوارەمی دەفتەر: کورتکراوەکان",
+        q: "٢١. کورتکراوەی (OOP) و (CLR) چین؟",
+        options: [
+          "OOP: Object-Oriented Programming  |  CLR: Common Language Runtime",
+          "OOP: Open Object Program  |  CLR: Code Language Reader",
+          "OOP: Output Oriented Process  |  CLR: Central Logic Runtime",
+          "OOP: Object Operation Pointer  |  CLR: Common Level Runtime"
+        ],
+        answer: 0,
+        explanation: "OOP = Object-Oriented Programming و CLR = Common Language Runtime."
+      },
+      {
+        q: "٢٢. کورتکراوەی (IL) چییە؟",
+        options: [
+          "Intermediate Language",
+          "Internal Logic",
+          "Internet Link",
+          "Integer Level"
+        ],
+        answer: 0,
+        explanation: "IL کورتکراوەی Intermediate Language ـە."
       }
     ];
 
@@ -510,11 +408,11 @@
       resultTitle.textContent = `ئەنجامی کۆتایی: ${score} لە ${questions.length}`;
       
       if (score === questions.length) {
-        resultDesc.textContent = 'نایابە! هەموو ٣٠ پرسیارەکەت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
-      } else if (score >= 22) {
-        resultDesc.textContent = 'زۆر باشە! بە تەواوی ئامادەیت بۆ تاقیکردنەوەکەت.';
+        resultDesc.textContent = 'نایابە! هەموو ٢٢ پرسیارەکەی ناو دەفتەرەکەت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
+      } else if (score >= 16) {
+        resultDesc.textContent = 'زۆر باشە! بە تەواوی شارەزای تێبینییەکانی دەفتەرەکەتیت.';
       } else {
-        resultDesc.textContent = 'پێداچوونەوەیەک بەو بەشانەدا بکەرەوە کە هەڵەت تێدا کردووە و دووبارە تاقی بکەرەوە.';
+        resultDesc.textContent = 'پێداچوونەوەیەک بەو خاڵانەدا بکەرەوە کە هەڵەت تێدا کردووە و دووبارە تاقی بکەرەوە.';
       }
 
       resultBox.scrollIntoView({ behavior: 'smooth' });
