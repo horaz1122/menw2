@@ -3,21 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مەلزەمەی کوردۆلۆجی (وەرزی یەک - تەواوکراو)</title>
+  <title>مەلزەمەی C# (پڕۆگرامسازی سی شارپ - تەواو)</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans Arabic', sans-serif;
     }
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    .en {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
     @media print {
       body {
         background-color: white !important;
+        padding: 0 !important;
       }
       .page-card {
         box-shadow: none !important;
         border: 1px solid #cbd5e1 !important;
         break-inside: avoid;
+        margin-bottom: 2rem !important;
       }
       .no-print {
         display: none !important;
@@ -27,208 +38,401 @@
 </head>
 <body class="bg-slate-100 text-slate-800 antialiased py-8 px-4 sm:px-6 lg:px-8">
 
-  <div class="max-w-4xl mx-auto space-y-6">
+  <div class="max-w-4xl mx-auto space-y-8">
     
     <!-- Header -->
-    <header class="bg-gradient-to-l from-emerald-700 to-teal-600 text-white rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
+    <header class="bg-gradient-to-l from-indigo-800 via-blue-700 to-indigo-900 text-white rounded-2xl p-6 sm:p-8 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">مەلزەمەی کوردۆلۆجی (وەرزی یەک)</h1>
-        <p class="text-emerald-100 mt-1 text-sm sm:text-base">کۆکراوەی هەموو لاپەڕەکانی هەردوو دەفتەرەکە بە تەواوی وردەکارییەکانەوە</p>
+        <div class="flex items-center gap-2">
+          <span class="bg-indigo-500 text-xs font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">مەلزەمەی زانکۆیی / پەیمانگا</span>
+          <span class="bg-emerald-500 text-xs font-bold px-2.5 py-1 rounded-full">تەواو و ڕوونکرایەوە</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2 tracking-tight">مەلزەمەی زمانی <span class="code-font">C#</span></h1>
+        <p class="text-blue-100 mt-1 text-sm sm:text-base">کۆکراوەی هەموو لاپەڕەکان (٤ تا ٢٣) لەگەڵ تێبینی و ڕوونکردنەوەی کوردی</p>
       </div>
-      <button onclick="window.print()" class="no-print bg-white text-emerald-700 hover:bg-emerald-50 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer">
+      <button onclick="window.print()" class="no-print bg-white text-indigo-800 hover:bg-blue-50 font-bold py-2.5 px-5 rounded-xl shadow-lg transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
         </svg>
-        چاپکردن / PDF
+        چاپکردن / داگرتنی PDF
       </button>
     </header>
 
-    <!-- Section 1: Definitions & Writing Systems -->
+    <!-- Page 4-5: Introduction -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-emerald-50 border-b border-emerald-100 px-6 py-4 flex items-center justify-between">
-        <h2 class="text-lg sm:text-xl font-bold text-emerald-900">بەشی یەکەم: پێناسە و سیستەمەکانی نووسین</h2>
-        <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">پێناسە و هەڵبژاردن</span>
+      <div class="bg-indigo-50 border-b border-indigo-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-indigo-900">بەشی یەکەم: ناساندنی زمانی C# (Introduction)</h2>
+        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٤</span>
       </div>
-      <div class="p-6 space-y-3 text-sm sm:text-base">
-        
-        <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-4">
-          <span class="font-bold text-amber-900">١- پێناسەی پیتی ستاندارد:</span>
-          <span class="text-slate-700">ئەو پیتانەن کە لە زمانێکدا دانیان پێدانراوە و نووسینیان پێ دەکرێت و هەموو خوێندەوارێکی زمانەکە تێیان دەگات و دەمان ناسێتەوە.</span>
+      <div class="p-6 space-y-5">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-950 text-sm sm:text-base">
+          <div class="font-bold mb-1">💡 پێناسەی سەرەکی (دەستنووس):</div>
+          زمانێکی پڕۆگرامسازیی هاوچەرخ، پێشکەوتوو و کائینخوازە (Object-Oriented) کە لەلایەن کۆمپانیای مایکرۆسۆفتەوە دروستکراوە.
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٢-</span> لە سیستەمی <span class="font-bold text-indigo-700">لۆگۆگرافیدا</span> هەر هێمایەک (وشەیەک)، (مۆرفیمێک) یان (یەکەیەکی واتایی) دەنوێنێت.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base border-r-4 border-indigo-500 pr-2">خاڵە سەرەکییەکانی ناساندنی C#:</h3>
+          <ul class="space-y-2 text-sm sm:text-base text-slate-700 list-disc list-inside">
+            <li><strong class="text-slate-950">ناوی زمانەکە:</strong> دەخوێندرێتەوە <span class="code-font font-bold text-indigo-700">"C sharp"</span>.</li>
+            <li><strong class="text-slate-950">دروستکەر:</strong> لەلایەن <span class="font-semibold">Anders Hejlsberg</span> لە مایکرۆسۆفت لە ساڵی ٢٠٠٠ ناسێنرا.</li>
+            <li><strong class="text-slate-950">هاوشێوەیی:</strong> لە ڕووی ڕێزمانەوە (Syntax) زۆر لە زمانەکانی <span class="code-font">C</span>, <span class="code-font">C++</span>, و <span class="code-font">Java</span> دەچێت.</li>
+            <li><strong class="text-slate-950">پلاتفۆرم:</strong> فرە-پلاتفۆرمە (Multi-platform) و لەسەر Windows, Linux, macOS و مۆبایل کار دەکات.</li>
+          </ul>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٣-</span> بە سیستەمێکی <span class="font-bold text-indigo-700">بڕگەیی</span> ناسراوە، کە هەر هێمایەک (بڕگەیەک) دەنوێنێت.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <h4 class="font-bold text-slate-900 text-sm">بۆچی C# بەکاردێنین؟ (Why use C#?):</h4>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            چونکە زمانێکی پارێزراو (Type-safe)، بەهێز (Robust)، کائینخواز (Object-Oriented) و پێکهاتەخوازە (Component-oriented) کە بە ئاسانی دەتوانرێت بۆ دروستکردنی نەرمەکاڵای گەورە بەکاربهێنرێت.
+          </p>
         </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٤-</span> لە کۆندا سیستەمی نووسین زیاتر چی بووە؟</div>
-          <div class="flex items-center gap-2 self-start sm:self-center">
-            <span class="bg-emerald-100 text-emerald-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm">وەڵام: وێنەیی و بیرۆکەیی</span>
-            <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded text-xs">هەڵبژاردن</span>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٥-</span> مێژووی نووسینی لۆگۆگرافی لە ئەلفابێتی <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded">کۆنترە</span>.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٦-</span> ئەو خەتانەی لە ناو کۆمەڵگای کوردی بەر لە هاتنی ئیسلام هەبوون هەموو زیاتر <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded">{لۆگۆگرافی}</span> بوون نەک ئەلفابێتیکی.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-emerald-800">٧-</span> سیستەمی نووسین لە زمانی کوردی چ بە شێوەی کوردی بێت یان لاتینی <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded">{سیستەمێکی ئەلفبێیە}</span>.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-          <span class="font-bold text-emerald-800">٨-</span> زمانی چینی لە سەردەمی ئێستادا یەکێکە لەو زمانانەی کە بە سیستەمی <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded">{لۆگۆگرافی}</span> دەنووسرێت.
-        </div>
-
       </div>
     </section>
 
-    <!-- Section 2: History of Alphabets & Ancient Scripts -->
+    <!-- Page 6: Applications & Uses -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-teal-50 border-b border-teal-100 px-6 py-4">
-        <h2 class="text-lg sm:text-xl font-bold text-teal-900">بەشی دووەم: مێژووی ئەلفبێ و خەتە کۆنەکان</h2>
-      </div>
-      <div class="p-6 space-y-3 text-sm sm:text-base">
-        
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">١-</span> ئینگلیزی - لاتینی - یۆنانی لە چییەوە پەیدا بوون (وەرگیراون)؟</div>
-          <div class="flex items-center gap-2 self-start sm:self-center">
-            <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm">وەڵام: فینیقییەوە</span>
-            <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-1 rounded text-xs">هەڵبژاردن</span>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٢-</span> دەوڵەتی میدیا لە سەردەمی ڕێبەری ئەستیاگس (<span class="font-bold text-indigo-700">کەیخەسرەو</span>) سەرەتای دەرکەوتنی سیستەمی دیموکراتی بوو لە ڕۆژهەڵاتدا.</div>
-          <span class="bg-amber-100 text-amber-900 font-bold px-2.5 py-0.5 rounded text-xs shrink-0 self-start sm:self-center">هەڵبژاردن</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٣-</span> ئاڤێستا بە چ خەتێک دابەزیوە (نووسراوە)؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: بە خەتی مێخی</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٤-</span> ئاڤێستا بە خەتی مێخی بۆ کێ دابەزیوە؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: بۆ زەردەشت</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٥-</span> خەتی ئاریا هی کێیە؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: کورش</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٦-</span> خەتی ئاریا لە چەند هێمایەک پێکدێت؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: ٣٦ هێما</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٧-</span> کێ ئەلفبێیەکی کوردی لەسەر شێوازی ئەلفبێی پەهلەوی داهێناوە؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: ئازەربورد</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">٨-</span> خەتی ئێزیدییان لە چەند پیت پێکهاتووە؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: ٣١ پیت</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-1.5">
-          <div><span class="font-bold text-teal-800">٩-</span> خەتی ماسی سۆرانی دەگەڕێتەوە بۆ <span class="bg-indigo-100 text-indigo-900 font-bold px-2 py-0.5 rounded">{٨٠٠ پ.ز}</span> (لە کتێبی شەوقی مێژووی نووسینی ئەم خەتە دەگەڕێتەوە بۆ <span class="font-bold text-indigo-700">٢٨٠٠ ساڵ بەر لە زاین</span>).</div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">١٠-</span> ژمارەی پیتەکانی خەتی ماسی سۆرانی چەندە؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: ٣٧ پیت لە خۆ دەگرێت</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-teal-800">١١-</span> ٧ پیت لە ناو ئەم خەتەدا هەیە کە لە ناو هیچ ئەلفبێیەکی زمانی تردا نە پیتی هەیە نە دەنگ (کام خەتەیە)؟</div>
-          <span class="bg-teal-100 text-teal-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center shrink-0">وەڵام: خەتی ماسی سۆرانی</span>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Section 3: Questions & Answers -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-indigo-50 border-b border-indigo-100 px-6 py-4">
-        <h2 class="text-lg sm:text-xl font-bold text-indigo-900">بەشی سێیەم: پرسیار و وەڵامە گرنگەکان</h2>
-      </div>
-      <div class="p-6 space-y-5 text-sm sm:text-base">
-        
-        <!-- Q1 -->
-        <div class="border border-indigo-100 bg-indigo-50/30 rounded-xl p-4 space-y-3">
-          <div class="font-bold text-indigo-950">
-            <span class="bg-indigo-600 text-white text-xs px-2.5 py-0.5 rounded-md ml-1.5">پرسیار</span>
-            بۆچی گومان دەکرێت کە کتێبی (جلیوە و مەسحەفا ڕەش) بە خەتی ئێزیدی نووسرابێت؟
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg p-3.5 space-y-2">
-            <div class="font-bold text-emerald-700 text-xs sm:text-sm">وەڵام:</div>
-            <ol class="list-decimal list-inside space-y-1.5 text-slate-700">
-              <li>تەمەنی ئەم دوو کتێبە لە ڕووی مێژووەوە هێندە کۆن نییە.</li>
-              <li>ئێزیدییەکان زۆربەیان کرمانجین بەڵام نووسینی ئەم دوو کتێبە لە سۆرانی نزیکترە.</li>
-            </ol>
-          </div>
-        </div>
-
-        <!-- Q2 -->
-        <div class="border border-teal-100 bg-teal-50/30 rounded-xl p-4 space-y-3">
-          <div class="font-bold text-teal-950">
-            <span class="bg-teal-600 text-white text-xs px-2.5 py-0.5 rounded-md ml-1.5">پرسیار</span>
-            تایبەتمەندی خەتی مێخی چییە؟
-          </div>
-          <div class="bg-white border border-slate-200 rounded-lg p-3.5">
-            <ol class="list-decimal list-inside space-y-1.5 text-slate-700 font-medium">
-              <li>لە ڕاستەوە بۆ چەپ دەست پێ دەکات.</li>
-              <li>ژمارەی پیتەکانی ٤٤ پیتە.</li>
-              <li>سەر و ژێری بە پیت دەنووسرێت نەک بە هێما.</li>
-            </ol>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Section 4: Comparison Table -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-purple-50 border-b border-purple-100 px-6 py-4">
-        <h2 class="text-lg sm:text-xl font-bold text-purple-900">بەشی چوارەم: جیاوازی نێوان دەنگ و فۆنیم</h2>
+      <div class="bg-blue-50 border-b border-blue-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-900">بەشی دووەم: بەکارهێنانەکانی C# (Applications & Uses)</h2>
+        <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٦</span>
       </div>
       <div class="p-6">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4 text-amber-950 text-sm">
+          <div class="font-bold mb-1">💡 تێبینی دەستنووس:</div>
+          زمانەکەی بەهێزترینە بۆ سیستەمی مایکرۆسۆفت و بەکارهێنانی فرە-جۆرە.
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">١. Desktop Applications</span>
+            <p class="text-slate-600 mt-0.5">بۆ دروستکردنی بەرنامەی کۆمپیوتەر بە بەکارهێنانی <span class="code-font text-xs">WPF</span> و <span class="code-font text-xs">WinForms</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">٢. Web Applications</span>
+            <p class="text-slate-600 mt-0.5">بۆ پەرەپێدانی وێبسایت و سێرڤەر بە بەکارهێنانی <span class="code-font text-xs">ASP.NET / ASP.NET Core</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">٣. Mobile Applications</span>
+            <p class="text-slate-600 mt-0.5">بۆ دروستکردنی ئەپی مۆبایل (iOS و Android) بە بەکارهێنانی <span class="code-font text-xs">Xamarin</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">٤. Game Development</span>
+            <p class="text-slate-600 mt-0.5">پەرەپێدانی کایە (یارییەکان) بە بەکارهێنانی بزوێنەری بەناوبانگی <span class="font-bold text-indigo-700">Unity</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">٥. Enterprise Software</span>
+            <p class="text-slate-600 mt-0.5">بۆ سیستەمە گەورەکانی بازرگانی وەک <span class="code-font text-xs">CRM</span> و <span class="code-font text-xs">ERP</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl">
+            <span class="font-bold text-blue-800">٦. Cloud Services</span>
+            <p class="text-slate-600 mt-0.5">خزمەتگوزارییەکانی هەور لەسەر پلاتفۆرمی <span class="font-bold text-indigo-700">Microsoft Azure</span>.</p>
+          </div>
+          <div class="border border-slate-100 bg-slate-50/50 p-3.5 rounded-xl col-span-1 md:col-span-2">
+            <span class="font-bold text-blue-800">٧. بوارەکانی تر:</span>
+            <p class="text-slate-600 mt-0.5">ئینتەرنێتی شتەکان (IoT)، فێربوونی ئامێر (Machine Learning)، ئامرازەکانی پەرەپێدان (Tools & Utilities) و سیستەمە داراییەکان (Financial Apps).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 7-8: Prerequisites & Features -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-teal-50 border-b border-teal-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-teal-900">بەشی سێیەم: مەرجەکانی فێربوون و تایبەتمەندییەکان</h2>
+        <span class="bg-teal-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٧</span>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="bg-teal-50/50 border border-teal-200 rounded-xl p-4">
+          <div class="font-bold text-teal-950 mb-1">🔑 مەرجەکانی فێربوون (Prerequisite):</div>
+          <p class="text-sm text-slate-700 leading-relaxed">
+            هیچ مەرجێکی توند نییە بۆ فێربوونی C#، چونکە زمانێکی ئاست بەرزە (High-level)، بەڵام ئەگەر پێشینەت لە زمانەکانی <span class="code-font">C</span> یان <span class="code-font">C++</span> هەبێت، زۆر ئاسانتر دەبێت بۆت.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base border-r-4 border-teal-500 pr-2">تایبەتمەندییە سەرەکییەکانی C# (Features):</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Simple (سادە):</span> زمانێکی ڕوون و ئاسانە بۆ تێگەیشتن.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Modern (هاوچەرخ):</span> تایبەتمەندییە نوێیەکانی پڕۆگرامسازی لەخۆدەگرێت.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Object-Oriented (کائینخواز):</span> کار لەسەر OOP دەکات (Encapsulation, Inheritance, Polymorphism).
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Type-Safe (سەلامەتی جۆری):</span> ڕێگە نادات دەستکاری میمۆری نایاسایی بکرێت.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Interoperability (هاوکار):</span> بە ئاسانی لەگەڵ کۆدەکانی C++ کار دەکات.
+            </div>
+            <div class="p-3 bg-slate-50 rounded-lg">
+              <span class="font-bold text-teal-900">Fast Speed:</span> خێراییەکی بەرزی هەیە لە وەرگێڕان و جێبەجێکردندا.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 9: Key Advanced Features -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-cyan-50 border-b border-cyan-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-cyan-900">بەشی چوارەم: تایبەتمەندییە گرنگەکانی C# لە مەلزەمەکەدا</h2>
+        <span class="bg-cyan-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٨-٩</span>
+      </div>
+      <div class="p-6 space-y-4">
+        
+        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-cyan-600 text-white text-xs font-bold px-2 py-0.5 rounded">١</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Syntax (ڕێزمانی کۆد):</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            ڕێزمانی C# زۆر لە C-style (C, C++, Java) دەچێت، بۆیە فێربوونی بۆ ئەوانەی پێشینەیان هەیە زۆر ئاسانە.
+          </p>
+        </div>
+
+        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-cyan-600 text-white text-xs font-bold px-2 py-0.5 rounded">٢</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Compiled into IL (وەرگێڕان بۆ زمانی ناوەند):</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            کۆدی C# سەرەتا وەردەگێڕدرێتە سەر زمانی ناوەندی <span class="code-font font-bold">IL (Intermediate Language)</span>، پاشان لەلایەن <span class="code-font font-bold">CLR (Common Language Runtime)</span>ەوە جێبەجێ دەکرێت کە دڵنیایی دەدات لە ئاسایش و بەڕێوەبردنی میمۆری خۆکار (<span class="code-font">Garbage Collection</span>).
+          </p>
+          <div class="bg-amber-50 border border-amber-200 rounded-lg p-2.5 text-xs text-amber-950 font-medium">
+            💡 تێبینی دەستنووس: کۆدی C# دەکرێت بە IL و پاشان CLR جێبەجێی دەکات.
+          </div>
+        </div>
+
+        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-cyan-600 text-white text-xs font-bold px-2 py-0.5 rounded">٣</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Language Integrated Query (LINQ):</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            ڕێگە بە گەڕان و هێنانی زانیاری بە شێوازێکی سەلامەت لە داتابەیس، XML و کۆمەڵەکان دەدات ڕاستەوخۆ لە ناو کۆددا.
+          </p>
+        </div>
+
+        <div class="border border-slate-100 bg-slate-50 p-4 rounded-xl space-y-2">
+          <div class="flex items-center gap-2">
+            <span class="bg-cyan-600 text-white text-xs font-bold px-2 py-0.5 rounded">٤</span>
+            <h3 class="font-bold text-slate-900 text-sm sm:text-base">Asynchronous Programming:</h3>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-600">
+            بە بەکارهێنانی کلیلە وشەکانی <span class="code-font text-cyan-700 font-bold">async</span> و <span class="code-font text-cyan-700 font-bold">await</span> ڕێگە بە جێبەجێکردنی فرە-کاری و نا-بلۆککەر دەدات بە ئاسانی.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Page 10: .NET Framework -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-purple-50 border-b border-purple-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-purple-900">بەشی پێنجەم: چییە .NET Framework؟</h2>
+        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ١٠</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-purple-50 border border-purple-200 rounded-xl p-4">
+          <div class="font-bold text-purple-950 mb-1">💡 تێبینی دەستنووس:</div>
+          <p class="text-sm text-slate-800 leading-relaxed">
+            فڕەیمۆرکێکی بەهێزە کە لە لایەن مایکرۆسۆفتەوە دروستکراوە (لە ساڵی ٢٠٠٢ دەرچووە بە وەشانی 1.0)، ژینگەیەکی جێبەجێکردن (Runtime) و کتێبخانەیەک لە کۆد دابین دەکات بۆ دروستکردنی نەرمەکاڵا.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-slate-900 text-sm">دوو پێکهاتە سەرەکییەکەی .NET Framework:</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+            <div class="border border-slate-200 p-3 rounded-xl bg-slate-50">
+              <span class="font-bold text-purple-800 code-font block mb-1">CLR (Common Language Runtime)</span>
+              بەرپرسە لە جێبەجێکردنی کۆد، پاراستنی ئاسایش، بەڕێوەبردنی میمۆری و کۆنترۆڵکردنی هەڵەکان.
+            </div>
+            <div class="border border-slate-200 p-3 rounded-xl bg-slate-50">
+              <span class="font-bold text-purple-800 code-font block mb-1">FCL (.NET Framework Class Library)</span>
+              کۆمەڵەیەکی گەورە لە کۆدی ئامادەکراو بۆ کارکردن لەگەڵ داتابەیس، پەڕگەکان (I/O)، تۆڕ و گرافیک.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 12: Visual Studio IDE & Program Structure -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-amber-50 border-b border-amber-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-amber-900">بەشی شەشەم: ژینگەی Visual Studio و پێکهاتەی پڕۆگرام</h2>
+        <span class="bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ١٢</span>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="border border-amber-200 bg-amber-50/40 rounded-xl p-4 space-y-1.5 text-sm">
+          <span class="font-bold text-amber-950">Visual Studio IDE چییە؟</span>
+          <p class="text-slate-700">
+            ژینگەیەکی پەرەپێدانی تەواوکاری بەهێزە (IDE) کە گشت ئامرازەکانی نووسین، چاککردنی هەڵە (Debugging)، وەرگێڕان (Compiling) و جێبەجێکردن لەخۆدەگرێت.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-2 border-r-4 border-amber-500 pr-2">پێکهاتە سەرەکییەکانی پڕۆگرامی C# (Program Structure):</h3>
+          <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-slate-800">
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">١. Namespace declaration:</span> کۆکردنەوەی کلاسە پەیوەندیدارەکان بەیەکەوە.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٢. Class:</span> چوارچێوەی سەرەکی پڕۆگرامەکە.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٣. Class methods:</span> کردارەکان و فەنکشنەکان.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٤. Class attributes:</span> گۆڕاوەکان و تایبەتمەندییەکان.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٥. Main method:</span> خاڵی سەرەتایی جێبەجێکردنی پڕۆگرامەکە.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٦. Statements & Expressions:</span> فەرمانەکانی کۆدەکە.</li>
+            <li class="bg-slate-50 p-2.5 rounded-lg border border-slate-100"><span class="font-bold text-indigo-700">٧. Comments:</span> تێبینییەکان (کۆمێنت).</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 15: Code Example Analysis -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-slate-800 border-b border-slate-700 px-6 py-4 flex items-center justify-between text-white">
+        <h2 class="text-lg sm:text-xl font-bold">بەشی حەوتەم: شیکردنەوەی نموونەی کۆد (Rectangle Application)</h2>
+        <span class="bg-slate-700 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ١٥</span>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-slate-900 rounded-xl p-4 text-slate-100 code-font text-xs sm:text-sm overflow-x-auto space-y-3">
+          <div>
+            <span class="text-emerald-400">// 1. Namespace Declaration</span><br>
+            <span class="text-blue-400">namespace</span> <span class="text-indigo-300">RectangleApplication</span> {
+          </div>
+          <div class="pl-4">
+            <span class="text-emerald-400">// 2. Class Definition</span><br>
+            <span class="text-blue-400">class</span> <span class="text-indigo-300">Rectangle</span> {
+          </div>
+          <div class="pl-8">
+            <span class="text-emerald-400">// 3. Member Variables (گۆڕاوەکان)</span><br>
+            <span class="text-blue-400">double</span> length, width;<br><br>
+            <span class="text-emerald-400">// 4. Method to Accept Details</span><br>
+            <span class="text-blue-400">public void</span> <span class="text-yellow-300">Acceptdetails</span>() {<br>
+            <span class="pl-4">length = 4.5;</span><br>
+            <span class="pl-4">width = 3.5;</span><br>
+            }<br><br>
+            <span class="text-emerald-400">// 5. Method to Calculate Area</span><br>
+            <span class="text-blue-400">public double</span> <span class="text-yellow-300">GetArea</span>() {<br>
+            <span class="pl-4"><span class="text-blue-400">return</span> length * width;</span><br>
+            }
+          </div>
+          <div class="pl-4">}</div>
+          <div>}</div>
+        </div>
+
+        <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-xs sm:text-sm space-y-2">
+          <div class="font-bold text-indigo-950">🔍 شیکردنەوەی پێکهاتەکان (بەپێی دەستنووس):</div>
+          <ul class="space-y-1 text-slate-700 list-disc list-inside">
+            <li><strong class="text-indigo-900">Namespace:</strong> بۆ کۆکردنەوە و ڕێکخستنی کلاسەکان لەژێر یەک ناودا.</li>
+            <li><strong class="text-indigo-900">Rectangle Class:</strong> کلاسی سەرەکییە کە تایبەتمەندی لاکێشە دیاری دەکات.</li>
+            <li><strong class="text-indigo-900">Member variables:</strong> درێژی (length) و پانی (width) هەڵدەگرێت.</li>
+            <li><strong class="text-indigo-900">Acceptdetails:</strong> بەهای جێگیر (4.5 و 3.5) دەدات بە گۆڕاوەکان.</li>
+            <li><strong class="text-indigo-900">GetArea:</strong> ڕووبەری لاکێشە دەژمێرێت بە لێکدانی درێژی و پانی.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 17-18: Variables & Naming Rules -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-rose-50 border-b border-rose-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-rose-900">بەشی هەشتەم: گۆڕاوەکان و یاساکانی ناونانیان (Variables)</h2>
+        <span class="bg-rose-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ١٧-١٨</span>
+      </div>
+      <div class="p-6 space-y-5">
+        <div class="bg-rose-50/50 border border-rose-200 rounded-xl p-4 text-sm">
+          <span class="font-bold text-rose-950">گۆڕاو (Variable) چییە؟</span>
+          <p class="text-slate-700 mt-1">
+            ناوێکە بۆ شوێنێک لە میمۆری کۆمپیوتەر کە زانیاری تێدا پاشەکەوت دەکرێت و بەهاکەی دەکرێت بگۆڕێت.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h3 class="font-bold text-slate-900 text-sm">یاساکانی ناونانی گۆڕاو (Rules for Defining Variables):</h3>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 list-disc list-inside bg-slate-50 p-3 rounded-xl">
+            <li>نابێت بە ژمارە دەست پێبکات (دەبێت بە پیت یان هێمای <span class="code-font">_</span> دەست پێ بکات).</li>
+            <li>تەنها پیت، ژمارە و هێمای ژێرخەت (<span class="code-font">_</span>) ڕێگەپێدراون.</li>
+            <li>نابێت بۆشایی (White space) لە نێواندا بێت.</li>
+            <li>کلیلە وشەکانی زمانەکە (Keywords وەک int, double) نابێت بەکاربێن بۆ ناوی گۆڕاو.</li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="border border-emerald-200 bg-emerald-50/50 p-4 rounded-xl">
+            <span class="font-bold text-emerald-800">✅ ناوی ڕاست (Valid):</span>
+            <ul class="code-font mt-1.5 space-y-1 text-emerald-900">
+              <li>int x;</li>
+              <li>int _x;</li>
+              <li>int k20;</li>
+            </ul>
+          </div>
+          <div class="border border-rose-200 bg-rose-50/50 p-4 rounded-xl">
+            <span class="font-bold text-rose-800">❌ ناوی هەڵە (Invalid):</span>
+            <ul class="code-font mt-1.5 space-y-1 text-rose-900">
+              <li>int 4; <span class="text-xs text-rose-600 font-sans">(بە ژمارە دەستی پێکردووە)</span></li>
+              <li>int x y; <span class="text-xs text-rose-600 font-sans">(بۆشایی تێدایە)</span></li>
+              <li>int double; <span class="text-xs text-rose-600 font-sans">(کلیلە وشەیە)</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 19: Data Types Hierarchy -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+      <div class="bg-indigo-50 border-b border-indigo-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-indigo-900">بەشی نۆیەم: جۆرەکانی داتا لە C# (Data Types)</h2>
+        <span class="bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ١٩</span>
+      </div>
+      <div class="p-6 space-y-6">
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-amber-950 text-sm">
+          <div class="font-bold mb-1">💡 تێبینی دەستنووس:</div>
+          سێ جۆری سەرەکی داتا هەیە لە زمانی C#، پێویستە جۆر و نموونەکانیان بزانیت.
+        </div>
+
+        <!-- Tree Diagram representation -->
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50/50">
+          <div class="text-center font-bold text-indigo-900 mb-4 bg-indigo-100 py-1.5 rounded-lg">C# Data Types</div>
+          <div class="grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+            <div class="bg-white border border-slate-200 p-2.5 rounded-lg">
+              <span class="font-bold text-slate-900 block">1. Value Data Types</span>
+              <span class="text-xs text-slate-500 mt-1 block">short, int, char, float, double...</span>
+            </div>
+            <div class="bg-white border border-slate-200 p-2.5 rounded-lg">
+              <span class="font-bold text-slate-900 block">2. Pointer Data Type</span>
+              <span class="text-xs text-slate-500 mt-1 block">Pointers (*a, *c)</span>
+            </div>
+            <div class="bg-white border border-slate-200 p-2.5 rounded-lg">
+              <span class="font-bold text-slate-900 block">3. Reference Data Types</span>
+              <span class="text-xs text-slate-500 mt-1 block">String, Class, Object, Interface</span>
+            </div>
+          </div>
+        </div>
+
         <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-sm sm:text-base text-right">
-            <thead class="bg-purple-100/70 text-purple-950 font-bold">
+          <table class="w-full text-sm text-right">
+            <thead class="bg-indigo-50 text-indigo-950 font-bold">
               <tr>
-                <th class="py-3.5 px-5 border-b border-l border-slate-200 w-1/2 text-center">دەنگ</th>
-                <th class="py-3.5 px-5 border-b border-slate-200 w-1/2 text-center">فۆنیم</th>
+                <th class="py-3 px-4 border-b">جۆری داتا</th>
+                <th class="py-3 px-4 border-b">نموونەکان</th>
+                <th class="py-3 px-4 border-b">پێناسە</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-3.5 px-5 border-l border-slate-200"><span class="font-bold text-rose-600">١-</span> توانای گۆڕینی مانای (دەنگی) نییە.</td>
-                <td class="py-3.5 px-5"><span class="font-bold text-emerald-600">١-</span> توانای گۆڕینی مانای هەیە.</td>
+              <tr>
+                <td class="py-3 px-4 font-bold text-indigo-800">Value Data Types</td>
+                <td class="py-3 px-4 code-font text-xs">int, char, float, double, bool</td>
+                <td class="py-3 px-4 text-slate-600">بەهاکە ڕاستەوخۆ لە میمۆری هەڵدەگرێت.</td>
               </tr>
-              <tr class="hover:bg-slate-50/80">
-                <td class="py-3.5 px-5 border-l border-slate-200"><span class="font-bold text-rose-600">٢-</span> ناچێتە بواری دەنگسازییەوە.</td>
-                <td class="py-3.5 px-5"><span class="font-bold text-emerald-600">٢-</span> دەچێتە بواری دەنگسازییەوە.</td>
+              <tr>
+                <td class="py-3 px-4 font-bold text-indigo-800">Reference Data Types</td>
+                <td class="py-3 px-4 code-font text-xs">String, Class, Object, Interface</td>
+                <td class="py-3 px-4 text-slate-600">ناونیشانی داتاکە لە میمۆری هەڵدەگرێت.</td>
               </tr>
-              <tr class="bg-slate-50/50">
-                <td class="py-3.5 px-5 border-l border-slate-200"><span class="font-bold text-slate-700">٣- نموونە:</span> سەگ - هەگ ، سەوز - هەوز</td>
-                <td class="py-3.5 px-5"><span class="font-bold text-slate-700">٣- نموونە:</span> شار - بار ، شاخ - داخ</td>
+              <tr>
+                <td class="py-3 px-4 font-bold text-indigo-800">Pointer Data Type</td>
+                <td class="py-3 px-4 code-font text-xs">Pointers (*int, *char)</td>
+                <td class="py-3 px-4 text-slate-600">ناونیشانی خانەیەکی میمۆری دیاری دەکات.</td>
               </tr>
             </tbody>
           </table>
@@ -236,63 +440,173 @@
       </div>
     </section>
 
-    <!-- Section 5: Punctuation Marks -->
+    <!-- Page 20-21: Memory Sizes & Reference Types -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-amber-50 border-b border-amber-100 px-6 py-4">
-        <h2 class="text-lg sm:text-xl font-bold text-amber-900">بەشی پێنجەم: نیشانەکانی خاڵبەندی</h2>
+      <div class="bg-blue-50 border-b border-blue-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-blue-900">بەشی دەیەم: قەبارەی میمۆری و مەودای جۆرەکانی داتا</h2>
+        <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٢٠-٢١</span>
       </div>
-      <div class="p-6 space-y-3 text-sm sm:text-base">
-        
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
-          <div>
-            <span class="font-bold text-amber-800">١- خاڵ ( . ):</span>
-            <span class="text-slate-700">بەکاردێت بۆ کورتکردنەوەی ناوێکی تایبەتی بوارێک یان نازناوێک.</span>
+      <div class="p-6 space-y-5">
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-xs sm:text-sm text-right">
+            <thead class="bg-blue-50 text-blue-950 font-bold">
+              <tr>
+                <th class="py-2.5 px-4 border-b">Data Type</th>
+                <th class="py-2.5 px-4 border-b">Memory Size</th>
+                <th class="py-2.5 px-4 border-b">Range (مەودا)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 code-font text-slate-700">
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">char / signed char</td>
+                <td class="py-2 px-4">1 byte</td>
+                <td class="py-2 px-4">-128 to 127</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">unsigned char</td>
+                <td class="py-2 px-4">1 byte</td>
+                <td class="py-2 px-4">0 to 127</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">short / signed short</td>
+                <td class="py-2 px-4">2 bytes</td>
+                <td class="py-2 px-4">-32,768 to 32,767</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">unsigned short</td>
+                <td class="py-2 px-4">2 bytes</td>
+                <td class="py-2 px-4">0 to 65,535</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">int / signed int</td>
+                <td class="py-2 px-4">4 bytes</td>
+                <td class="py-2 px-4">-2,147,483,648 to 2,147,483,647</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">unsigned int</td>
+                <td class="py-2 px-4">4 bytes</td>
+                <td class="py-2 px-4">0 to 4,294,967,295</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">long / signed long</td>
+                <td class="py-2 px-4">8 bytes</td>
+                <td class="py-2 px-4">-9.22 × 10¹⁸ to 9.22 × 10¹⁸</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">float</td>
+                <td class="py-2 px-4">4 bytes</td>
+                <td class="py-2 px-4">1.5 × 10⁻⁴⁵ to 3.4 × 10³⁸ (7 digits)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">double</td>
+                <td class="py-2 px-4">8 bytes</td>
+                <td class="py-2 px-4">5.0 × 10⁻³²⁴ to 1.7 × 10³⁰⁸ (15 digits)</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold text-blue-800">decimal</td>
+                <td class="py-2 px-4">16 bytes</td>
+                <td class="py-2 px-4">±7.9 × 10²⁸ (28 digits)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="border border-slate-200 rounded-xl p-4 bg-slate-50 text-xs sm:text-sm">
+          <span class="font-bold text-slate-900 block mb-1">Pointer Data Type (بەپێی لاپەڕە ٢١):</span>
+          <p class="text-slate-600">
+            پۆینتەر گۆڕاوێکە کە ناونیشانی خانەیەکی میمۆری (<span class="code-font font-bold">Address</span>) هەڵدەگرێت نەک بەهای داتاکە خۆی.
+          </p>
+          <div class="flex items-center gap-2 mt-3 bg-white p-2.5 rounded-lg border border-slate-200 w-fit">
+            <span class="bg-indigo-100 text-indigo-900 px-2 py-1 rounded code-font font-bold">Pointer (address)</span>
+            <span class="text-slate-400">→</span>
+            <span class="bg-emerald-100 text-emerald-900 px-2 py-1 rounded code-font font-bold">Variable (value)</span>
           </div>
-          <div class="text-xs sm:text-sm text-slate-600 bg-white border border-slate-200 rounded-lg p-2.5">
-            <span class="font-bold text-amber-900">نموونە:</span> پ.د - ک.د.ک <span class="mx-2 text-slate-300">|</span> نەوڕۆز یەکەم مانگی کوردییە.
-          </div>
         </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <span class="font-bold text-amber-800">٢- جووت کەوانەی بچووک (« »):</span>
-          <span class="text-slate-700">لە کاتی گێڕانەوەی وتەیەک کە هی خۆمان نییە بەکاری دەهێنین، هەروەها کاتێک بمانەوێت زیاتر جەخت لەسەر وشەیەک بکەینەوە و گرنگی پێ بدەین بۆ سەرنج ڕاکێشانی خوێنەر.</span>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-          <span class="font-bold text-amber-800">٣- جووت کەوانەی گەورە ( — ):</span>
-          <span class="text-slate-700">لە کاتی بوونی دەستەواژەیەک کە مانا هەڵگر بێت.</span>
-        </div>
-
       </div>
     </section>
 
-    <!-- Section 6: Literature & Folklore -->
+    <!-- Page 22-23: Pointers & Operators -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-      <div class="bg-rose-50 border-b border-rose-100 px-6 py-4">
-        <h2 class="text-lg sm:text-xl font-bold text-rose-900">بەشی شەشەم: ئەدەب و فۆلکلۆر</h2>
+      <div class="bg-emerald-50 border-b border-emerald-100 px-6 py-4 flex items-center justify-between">
+        <h2 class="text-lg sm:text-xl font-bold text-emerald-900">بەشی یازدەیەم: پۆینتەر و کارپێکەرەکان (Operators)</h2>
+        <span class="bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full">لاپەڕە ٢٢-٢٣</span>
       </div>
-      <div class="p-6 space-y-4 text-sm sm:text-base">
-        
-        <div class="bg-rose-50/60 border border-rose-200 rounded-xl p-4">
-          <span class="font-bold text-rose-900">پێناسەی ئەدەب:</span>
-          <span class="text-slate-800 font-medium">داڕشتنێکی هونەرییە بۆ ئەزموونێکی سیمبولی.</span>
+      <div class="p-6 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+          <div class="border border-slate-200 p-4 rounded-xl bg-slate-50/50 space-y-2">
+            <span class="font-bold text-emerald-900">هێماکانی پۆینتەر (Symbols in Pointer):</span>
+            <ul class="space-y-1.5 text-slate-700">
+              <li><span class="code-font font-bold text-indigo-700">&</span> (Address operator): هێنانی ناونیشانی گۆڕاو.</li>
+              <li><span class="code-font font-bold text-indigo-700">*</span> (Indirection operator): گەیشتن بە بەهای ناو ناونیشانەکە.</li>
+            </ul>
+          </div>
+          <div class="border border-slate-200 p-4 rounded-xl bg-slate-50/50 space-y-2">
+            <span class="font-bold text-emerald-900">ڕاگەیاندنی پۆینتەر:</span>
+            <ul class="code-font text-slate-800 space-y-1 font-semibold">
+              <li>int *a; <span class="font-sans text-xs text-slate-500">(پۆینتەر بۆ int)</span></li>
+              <li>char *c; <span class="font-sans text-xs text-slate-500">(پۆینتەر بۆ char)</span></li>
+            </ul>
+          </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-rose-800">پ/</span> کەرەستەی ئەدەب چییە؟</div>
-          <span class="bg-rose-100 text-rose-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: وشەیە</span>
+        <div>
+          <h3 class="font-bold text-slate-900 text-sm sm:text-base mb-2 border-r-4 border-emerald-500 pr-2">کارپێکەرەکان لە C# (C# Operators):</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-xs sm:text-sm text-right">
+              <thead class="bg-emerald-50 text-emerald-950 font-bold">
+                <tr>
+                  <th class="py-2.5 px-4 border-b">پۆلێنکردن</th>
+                  <th class="py-2.5 px-4 border-b">کارپێکەرەکان (Operators)</th>
+                  <th class="py-2.5 px-4 border-b">جۆری کارپێکەر (Type)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 text-slate-700">
+                <tr>
+                  <td class="py-2 px-4 font-bold text-indigo-800" rowspan="5">Binary Operators</td>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">+, -, *, /, %</td>
+                  <td class="py-2 px-4 font-medium">Arithmetic (بیرکاری)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">&lt;, &lt;=, &gt;, &gt;=, ==, !=</td>
+                  <td class="py-2 px-4 font-medium">Relational (پەیوەندی)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">&amp;&amp;, ||, !</td>
+                  <td class="py-2 px-4 font-medium">Logical (لۆژیکی)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">&amp;, |, ^, &lt;&lt;, &gt;&gt;, ~</td>
+                  <td class="py-2 px-4 font-medium">Bitwise</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">=, +=, -=, *=, /=, %=</td>
+                  <td class="py-2 px-4 font-medium">Assignment (دانان)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold text-indigo-800">Unary Operator</td>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">++, --</td>
+                  <td class="py-2 px-4 font-medium">Unary (یەک لایەنە)</td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold text-indigo-800">Ternary Operator</td>
+                  <td class="py-2 px-4 code-font font-bold text-emerald-700">?:</td>
+                  <td class="py-2 px-4 font-medium">Ternary / Conditional (مەرجی)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-rose-800">پ/</span> مێژووی سەرهەڵدانی ئەدەب دەگەڕێتەوە بۆ کەی؟</div>
-          <span class="bg-rose-100 text-rose-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: دەگەڕێتەوە بۆ پێش نووسین</span>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-4">
+          <div class="font-bold text-amber-950 text-xs sm:text-sm mb-1">⭐ پێشینەی کارپێکەرەکان (Precedence of Operators):</div>
+          <p class="text-xs text-slate-700 mb-2 leading-relaxed">
+            لەکاتی هەبوونی چەند کارپێکەرێک، ئەو کارپێکەرەی پێشینەی بەرزتر بێت پێشتر جێبەجێ دەکرێت (بۆ نموونە لێکدان بەر لە کۆکردنەوە).
+          </p>
+          <div class="bg-white border border-slate-200 p-2.5 rounded-lg code-font text-xs sm:text-sm">
+            <span class="text-blue-700 font-bold">int</span> data = 10 + 5 * 5;<br>
+            <span class="text-slate-500">// Output: data = 35 (چونکە 5 * 5 پێشتر جێبەجێ دەبێت پاشان + 10)</span>
+          </div>
         </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div><span class="font-bold text-rose-800">پ/</span> یەکەم کەس کێ بوو زاراوەی فۆلکلۆری بەکارهێنا؟</div>
-          <span class="bg-rose-100 text-rose-900 font-bold px-3 py-1 rounded-lg text-xs sm:text-sm self-start sm:self-center">وەڵام: ولیەم جۆن تۆمس</span>
-        </div>
-
       </div>
     </section>
 
