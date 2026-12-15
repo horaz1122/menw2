@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مەلزەمەی پڕۆگرامسازی C# - پوختەی دەفتەر</title>
+  <title>مەلزەمەی Oracle SQL - پوختەی دەفتەر</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -40,8 +40,8 @@
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی پڕۆگرامسازی <span class="code-font">C#</span> (سی شارپ)</h1>
-        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین و تێبینییەکانی ناو دەفتەرەکەت</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Oracle SQL</span></h1>
+        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە و تێبینییەکانی ناو دەفتەرەکەت</p>
       </div>
       <button onclick="window.print()" class="no-print bg-white text-[#233E44] hover:bg-slate-100 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -51,239 +51,253 @@
       </button>
     </header>
 
-    <!-- Section 1: Introduction to C# -->
+    <!-- Section 1: Introduction to SQL -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2 flex items-center justify-between">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندنی زمانی C#</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندنی SQL (Structured Query Language)</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm sm:text-base">
-        <p class="leading-relaxed">
-          <strong class="code-font text-[#233E44]">C#</strong> زمانێکی پڕۆگرامسازی گشتی هاوچەرخە، هەروەها ئۆبجێکت ئۆریێنتدە (Object-Oriented) کە بە <span class="code-font font-bold">(C Sharp)</span> دەخوێندرێتەوە.
-        </p>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-[#ECEEEB] rounded-xl p-4 space-y-2 border border-slate-200">
-            <h3 class="font-bold text-[#233E44]">تایبەتمەندییەکانی C# (٤ خاڵ):</h3>
-            <ol class="list-decimal list-inside space-y-1 text-sm">
-              <li><span class="code-font font-semibold">Simple</span> (سادە و ئاسان)</li>
-              <li><span class="code-font font-semibold">Object-Oriented</span> (کائینخواز)</li>
-              <li><span class="code-font font-semibold">Type Safe</span> (سەلامەتی جۆر)</li>
-              <li><span class="code-font font-semibold">Fast Speed</span> (خێرا لە جێبەجێکردندا)</li>
-            </ol>
-          </div>
-
-          <div class="bg-[#ECEEEB] rounded-xl p-4 space-y-2 border border-slate-200">
-            <h3 class="font-bold text-[#233E44]">بۆچی C# بەکاردێنین؟ (٥ خاڵ):</h3>
-            <ul class="list-disc list-inside space-y-1 text-sm">
-              <li><span class="code-font font-semibold">Desktop Applications</span> (بەرنامەی سەر کۆمپیوتەر)</li>
-              <li><span class="code-font font-semibold">Web Applications</span> (بەرنامەی وێب)</li>
-              <li><span class="code-font font-semibold">Mobile Applications</span> (بەرنامەی مۆبایل)</li>
-              <li><span class="code-font font-semibold">Game Development</span> (پەرەپێدانی یاری)</li>
-              <li><span class="code-font font-semibold">Cloud Services</span> (خزمەتگوزارییەکانی هەور)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
-          <div><strong class="text-[#233E44]">سینتاکسەکانی C# چین؟</strong> وەک زمانەکانی <span class="code-font font-semibold">(C, C++, Java)</span> وایە، و لە بواری <span class="code-font font-semibold">OOP</span> کار دەکات.</div>
-          <div><strong class="text-[#233E44]">شێوازی کارکردن:</strong> ئەو کۆدەی لە C# نووسراوە لە ڕێگەی کۆمپایلەرەوە وەردەگێڕدرێت بۆ زمانی ناوەند <span class="code-font font-bold">(IL)</span> و لەسەر <span class="code-font font-bold">CLR</span> کار دەکات.</div>
-          <div><strong class="text-[#233E44]">ئەو پلاتفۆرمانەی C# لەگەڵی کار دەکات:</strong> <span class="code-font font-semibold">Windows, Linux, macOS</span>.</div>
-          <div class="pt-1 text-emerald-800 font-semibold">✓ تێبینی (True / False): زمانی C# زۆر ئاسانە بۆ فێربوون هەرچەندە زمانێکی ئاست بەرزە. <span class="code-font bg-emerald-100 px-2 py-0.5 rounded text-xs">(True)</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Abbreviations & .NET Framework -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. کورتکراوەکان و .NET Framework</span>
-      </div>
-      <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <span class="code-font font-bold text-[#233E44] text-base block">(OOP)</span>
-            <span class="code-font text-xs text-slate-700">Object-Oriented Programming</span>
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <span class="code-font font-bold text-[#233E44] text-base block">(CLR)</span>
-            <span class="code-font text-xs text-slate-700">Common Language Runtime</span>
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <span class="code-font font-bold text-[#233E44] text-base block">(IL)</span>
-            <span class="code-font text-xs text-slate-700">Intermediate Language</span>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
-          <div class="font-bold text-[#233E44] text-base"><span class="code-font">.NET Framework</span> چییە؟</div>
-          <p class="leading-relaxed">
-            فرەیمۆرکێکی گەشەپێدانی سۆفتوێرە لە لایەن کۆمپانیای مایکرۆسۆفتەوە پەرەی پێدراوە، ژینگەیەکی جێبەجێکردنە <span class="code-font font-semibold">(CLR & FCL)</span>.
+        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-[#233E44]">کورتکراوە و پێناسە:</div>
+          <p class="code-font text-xs sm:text-sm font-semibold text-slate-800">
+            Structured Query Language (SQL): is the language used to interact with a database management system.
+          </p>
+          <p class="text-slate-700 text-sm">
+            بریتییە لەو زمانەی کە بەکاردێت بۆ کارلێککردن لەگەڵ سیستەمەکانی داتابەیس.
           </p>
         </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Program Structure -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. پێکهاتە سەرەکییەکانی کۆدی C#</span>
-      </div>
-      <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200 font-semibold"><span class="text-[#233E44] ml-1">١.</span> <span class="code-font">A Class</span> (کلاس)</div>
-          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200 font-semibold"><span class="text-[#233E44] ml-1">٢.</span> <span class="code-font">Class Methods</span> (فەنکشن و کردارەکان)</div>
-          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200 font-semibold"><span class="text-[#233E44] ml-1">٣.</span> <span class="code-font">Class Attributes</span> (تایبەتمەندی و گۆڕاوەکان)</div>
-          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200 font-semibold"><span class="text-[#233E44] ml-1">٤.</span> <span class="code-font">Comments</span> (تێبینییەکان)</div>
-        </div>
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-          <strong class="code-font text-[#233E44]">Namespace Declaration:</strong> وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان.
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Variables & Naming Rules -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. گۆڕاوەکان و یاساکانی ناونان (C# Variables)</span>
-      </div>
-      <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="space-y-1.5">
-          <p><strong class="code-font text-[#233E44]">C# Variable:</strong> بەکاردێت بۆ هەڵگرتنی کاڵا یان داتا بە ناوێک لە ناو میمۆری.</p>
-          <p class="text-slate-700"><strong>تێبینی (N.B):</strong> دەتوانین نرخی ناو ڤاریابڵەکە بگۆڕین هەر کاتێک بمانەوێت.</p>
-          <p class="text-slate-700"><strong>جۆری داتاتایپەکانی ڤاریابڵ:</strong> <span class="code-font bg-[#ECEEEB] px-2 py-0.5 rounded font-semibold">(int, float, double, string, char)</span></p>
-        </div>
-
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
-          <div class="font-bold text-[#233E44]">پێناسەکردن و پێدانی نرخی سەرەتایی (Declaring):</div>
-          <p class="text-xs text-slate-700"><strong>تێبینی (N.B):</strong> دەتوانین بە یەک داتاتایپ چەند ڤاریابڵێک تعریف بکەین و نرخی پێبدەین. <span class="code-font font-bold text-emerald-700">(True)</span></p>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 code-font text-xs">
-            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-sans font-bold text-slate-500 text-[11px] mb-1">تەنها پێناسەکردن:</div>
-              <div>int i, j;</div>
-              <div>double d;</div>
-              <div>float f;</div>
-              <div>char ch;</div>
-            </div>
-            <div class="bg-white p-3 rounded-lg border border-slate-200 space-y-1">
-              <div class="font-sans font-bold text-slate-500 text-[11px] mb-1">پێناسەکردن لەگەڵ نرخ:</div>
-              <div>int i = 2, j = 4;</div>
-              <div>float f = 40.2f;</div>
-              <div>char ch = 'B';</div>
-            </div>
-          </div>
-        </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
-            <h4 class="font-bold text-[#233E44]">یاساکانی ناونانی ڤاریابڵ:</h4>
-            <ul class="list-disc list-inside space-y-1 text-xs sm:text-sm">
-              <li>ئەگەر ئەندەرسکۆر (<span class="code-font font-bold">_</span>) لە پێشییەوە بێت کێشەی نییە.</li>
-              <li>ناتوانێت بە ژمارە دەست پێ بکات.</li>
-              <li>نابێت بۆشایی (سەپەیس) بەکاربهێنرێت.</li>
-              <li>نابێت ناوێکی تایبەت بە زمانەکە (Keyword) بێت.</li>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+            <h3 class="font-bold text-[#233E44]">SQL بەکاردێت بۆ (بۆشایی):</h3>
+            <ul class="list-disc list-inside space-y-1 code-font text-xs sm:text-sm font-semibold text-slate-800">
+              <li>Retrieving data <span class="font-sans font-normal text-slate-600">(هێنانەوەی داتا)</span></li>
+              <li>Inserting data <span class="font-sans font-normal text-slate-600">(تێکردنی داتا)</span></li>
+              <li>Updating data <span class="font-sans font-normal text-slate-600">(نوێکردنەوەی داتا)</span></li>
             </ul>
           </div>
 
-          <div class="grid grid-cols-2 gap-3 code-font text-xs">
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-sans font-bold text-emerald-900 text-sm">✓ شێوازی ڕاست:</div>
-              <div class="text-emerald-950 font-semibold">int x;</div>
-              <div class="text-emerald-950 font-semibold">int _x;</div>
-              <div class="text-emerald-950 font-semibold">int k20;</div>
-            </div>
-            <div class="bg-rose-50/70 border border-rose-200 rounded-xl p-3.5 space-y-1.5">
-              <div class="font-sans font-bold text-rose-900 text-sm">✗ شێوازی هەڵە:</div>
-              <div class="text-rose-950 font-semibold">int 4;</div>
-              <div class="text-rose-950 font-semibold">int x y;</div>
-              <div class="text-rose-950 font-semibold">int double;</div>
-            </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
+            <h3 class="font-bold text-[#233E44]">SQL پشتگیری کۆمەڵە ئەرکێک دەکات کە ئەمانەن:</h3>
+            <ul class="list-disc list-inside space-y-1 code-font text-xs sm:text-sm font-semibold text-slate-800">
+              <li>Query data</li>
+              <li>Inserting</li>
+              <li>Updating</li>
+              <li>Deleting</li>
+              <li>Creating</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-[#233E44] text-sm sm:text-base mb-2">فەرمانەکانی SQL و ئەرکەکانیان (هەڵبژاردن):</h3>
+          <div class="overflow-x-auto rounded-xl border border-slate-200">
+            <table class="w-full text-right text-xs sm:text-sm">
+              <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
+                <tr>
+                  <th class="py-2.5 px-4 border-b border-slate-200">SQL Statement</th>
+                  <th class="py-2.5 px-4 border-b border-slate-200">Function of the Statement (ئەرکەکەی)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Select</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Retrieves data from database <span class="font-sans text-slate-500">(هێنانەوەی داتا)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Insert</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Insert data <span class="font-sans text-slate-500">(زیادکردنی داتا)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Update</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Updates data <span class="font-sans text-slate-500">(نوێکردنەوەی داتا)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Delete</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Deletes data in database <span class="font-sans text-slate-500">(سڕینەوەی داتا)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Create</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Create new tables in database <span class="font-sans text-slate-500">(دروستکردنی خشتەی نوێ)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Alter</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Alters existing tables <span class="font-sans text-slate-500">(گۆڕانکاری لە خشتەی هەبوو)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Drop</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Deletes tables from database <span class="font-sans text-slate-500">(سڕینەوەی خشتە)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Commit</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Saves data permanently in database <span class="font-sans text-slate-500">(پاشەکەوتکردنی هەمیشەیی)</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Rollback</td>
+                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Erases changes done from database <span class="font-sans text-slate-500">(گەڕاندنەوەی گۆڕانکارییەکان)</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 5: Data Types & Memory Sizes -->
+    <!-- Section 2: DDL & Naming Rules -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٥. جۆرەکانی داتا و قەبارەیان لە میمۆری</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. کورتکراوەی DDL، فەرمانەکان و یاساکانی ناونان</span>
       </div>
-      <div class="p-6 pt-3 grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+      <div class="p-6 pt-3 space-y-4 text-sm">
         <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
-          <div class="font-bold text-[#233E44]">لە زمانی C# سێ جۆر داتاتایپمان هەیە:</div>
+          <div>
+            <span class="font-bold text-[#233E44]">کورتکراوە:</span>
+            <span class="code-font font-bold text-slate-900 mr-1">Data Definition Language (DDL)</span>
+          </div>
+          <div class="border-t border-slate-300 pt-2">
+            <span class="font-bold text-[#233E44] code-font">CREATE TABLE:</span>
+            <span class="code-font text-xs sm:text-sm"> Statement is used to create new tables in database</span>
+            <span class="block text-slate-700 mt-0.5">(بۆشایی: بۆ دروستکردنی تەیبڵ لە ناو داتابەیس).</span>
+          </div>
+          <div class="border-t border-slate-300 pt-2">
+            <span class="font-bold text-[#233E44] code-font">DROP TABLE:</span>
+            <span class="text-slate-700"> بۆ سڕینەوەی تەیبڵ لە ناو داتابەیس <span class="text-xs font-bold text-amber-800">(H + B)</span>.</span>
+          </div>
+          <div class="border-t border-slate-300 pt-2">
+            <span class="font-bold text-[#233E44]">تێبینی (H + B):</span>
+            <span class="text-slate-700"> کۆمەڵێک لەو مەرجانەی دادەنرێن لە ناو تەیبڵەکان بریتین لە:</span>
+            <div class="code-font text-xs sm:text-sm font-bold text-[#233E44] mt-1 bg-white p-2 rounded-lg border border-slate-200">
+              (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK)
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-[#233E44]">یاساکانی ناونانی خشتە و ستوون (ژماردن):</h3>
           <ul class="space-y-2 text-xs sm:text-sm">
-            <li class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="code-font font-bold text-[#233E44]">1. Value Data Type</span> ← <span class="code-font">int, char</span>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
+              <span class="code-font font-bold text-[#233E44]">1. Must begin with a letter.</span>
+              <span class="text-slate-700">ناوەکە دەبێت بە پیت دەست پێ بکات.</span>
             </li>
-            <li class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="code-font font-bold text-[#233E44]">2. Reference Data Type</span> ← <span class="code-font">string, class</span>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
+              <span class="code-font font-bold text-[#233E44]">2. Must be 1–30 characters long.</span>
+              <span class="text-slate-700">ژمارەی پیتەکانی ١ تا ٣٠ بێت.</span>
             </li>
-            <li class="bg-white p-2.5 rounded-lg border border-slate-200">
-              <span class="code-font font-bold text-[#233E44]">3. Pointer Data Type</span> ← <span class="code-font">pointers</span>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
+              <span class="code-font font-bold text-[#233E44]">3. Must contain only A-Z, a-z, 0-9, _, $, and #.</span>
+              <span class="text-slate-700">ئەمانە بێت کێشەی نییە.</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
+              <span class="code-font font-bold text-[#233E44]">4. Must not be an Oracle keyword.</span>
+              <span class="text-slate-700">ئەو وشانەی لە ناو ئۆراکل بەکاردێن نابێت.</span>
             </li>
           </ul>
         </div>
+      </div>
+    </section>
 
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
-          <div class="font-bold text-[#233E44]">قەبارەیان لە میمۆری (Memory Size):</div>
-          <div class="grid grid-cols-2 gap-2 code-font text-xs sm:text-sm">
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold">char → 1 byte</div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold">int → 4 bytes</div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold">long → 8 bytes</div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold">float → 4 bytes</div>
-            <div class="bg-white p-2.5 rounded-lg border border-slate-200 font-semibold col-span-2">double → 8 bytes</div>
+    <!-- Section 3: Oracle Data Types -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. جۆرەکانی داتا لە Oracle (هەڵبژاردن)</span>
+      </div>
+      <div class="p-6 pt-3 space-y-3 text-sm">
+        <div class="grid grid-cols-1 gap-3">
+          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="code-font font-bold text-[#233E44] text-base">VARCHAR2(size)</span>
+              <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای نووسینی گۆڕاو.</span>
+            </div>
+            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-white p-2.5 rounded-lg border border-slate-200">
+              <div><span class="code-font font-bold text-emerald-800">Minimum size is (1):</span> کەمترین وەرگرتن</div>
+              <div><span class="code-font font-bold text-indigo-800">Maximum size is (4000):</span> زۆرترین وەرگرتن</div>
+            </div>
+          </div>
+
+          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="code-font font-bold text-[#233E44] text-base">CHAR(size)</span>
+            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای جێگیر (سایزەکەی ١ بۆ ٢٠٠٠).</span>
+          </div>
+
+          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="code-font font-bold text-[#233E44] text-base">NUMBER(p, s)</span>
+            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی ژمارە.</span>
+          </div>
+
+          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="code-font font-bold text-[#233E44] text-base">DATE</span>
+            <span class="text-slate-800 font-semibold">بۆ هەڵگرتنی بەروار.</span>
+          </div>
+
+          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <span class="code-font font-bold text-[#233E44] text-base">BLOB</span>
+            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای باینەری (Binary Data).</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: C# Operators -->
+    <!-- Section 4: Constraints & DROP PURGE -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٦. کارپێکەرەکانی C# (C# Operators)</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. مەرجەکان (Constraints) و سڕینەوەی تەواوەتی</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-right text-xs sm:text-sm">
-            <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
-              <tr>
-                <th class="py-3 px-4 border-b border-slate-200">ناوی کارپێکەر (Operator Type)</th>
-                <th class="py-3 px-4 border-b border-slate-200">هێماکان (Symbols)</th>
-                <th class="py-3 px-4 border-b border-slate-200">تێبینی</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Arithmetic Operators</td>
-                <td class="py-2.5 px-4 code-font font-semibold">+, -, *, /, %</td>
-                <td class="py-2.5 px-4 text-xs text-emerald-700 font-semibold">★ گرنگە</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Assignment Operators</td>
-                <td class="py-2.5 px-4 code-font font-semibold">=, +=, -=, *=, /=, %=</td>
-                <td class="py-2.5 px-4 text-xs text-emerald-700 font-semibold">★ گرنگە</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Logical Operators</td>
-                <td class="py-2.5 px-4 code-font font-semibold">&amp;&amp;, ||, !</td>
-                <td class="py-2.5 px-4 text-xs text-emerald-700 font-semibold">★ گرنگە</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Misc Operators</td>
-                <td class="py-2.5 px-4 text-slate-600">کارپێکەرە جۆراوجۆرەکان</td>
-                <td class="py-2.5 px-4 text-xs text-emerald-700 font-semibold">★ گرنگە</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Relational Operators</td>
-                <td class="py-2.5 px-4 code-font font-semibold">&lt;, &lt;=, &gt;, &gt;=, ==, !=</td>
-                <td class="py-2.5 px-4 text-xs text-slate-500">پەیوەندی و بەراورد</td>
-              </tr>
-              <tr>
-                <td class="py-2.5 px-4 font-bold code-font text-[#233E44]">Unary Operator</td>
-                <td class="py-2.5 px-4 code-font font-semibold">++, --</td>
-                <td class="py-2.5 px-4 text-xs text-slate-500">زیادکردن و کەمکردن</td>
-              </tr>
-            </tbody>
-          </table>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <div class="font-bold text-[#233E44]"><span class="code-font">Constraints</span> (مەرجەکان) <span class="text-xs text-amber-800">(H + B)</span>:</div>
+          <p class="leading-relaxed text-slate-700">
+            مەرجەکان لە پێناسەی خشتەکاندا بەکاردێن بۆ دیاریکردنی یاساکان تاوەکو داتای هەڵە نەچێتە ناو داتابەیسەوە.
+          </p>
+          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
+            <li>یاساکان بەسەر داتاکاندا دەسەپێنن.</li>
+            <li>مەرجەکان ڕێگری لە سڕینەوەی ڕیزە گرنگەکان دەکەن لە خشتەیەکدا.</li>
+          </ul>
+        </div>
+
+        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-1.5">
+          <div class="font-bold text-[#233E44]">پێناسە (Defining Constraints):</div>
+          <p class="code-font text-xs sm:text-sm font-semibold text-slate-800">
+            Constraints can be defined in column-level and table-level.
+          </p>
+          <p class="text-slate-700 text-xs sm:text-sm">
+            پێناسە دەکرێن بەپێی ئاستی کۆڵۆمەکان وە بەپێی ئاستی تەیبڵەکان.
+          </p>
+        </div>
+
+        <div class="space-y-2.5">
+          <h3 class="font-bold text-[#233E44]">جۆرەکانی مەرج (Constraints Types):</h3>
+          
+          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="code-font font-bold text-[#233E44]">NOT NULL</span>
+            <span class="text-slate-700">نابێت کۆڵۆمەکەمان بەتاڵ بێت.</span>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="code-font font-bold text-[#233E44]">UNIQUE</span>
+            <span class="text-slate-700">نرخەکان دەبێت جیاواز بن و دووبارە نەبن.</span>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="code-font font-bold text-[#233E44]">PRIMARY KEY</span>
+            <span class="text-slate-700">ئەم مەرجە بەکاردێت بۆ کۆڵۆمەکان کە بە شێوازێکی تایبەت هەر ڕیزێک دەناسێت لە ناو تەیبڵەکە.</span>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="code-font font-bold text-[#233E44]">FOREIGN KEY <span class="font-sans text-xs text-slate-500">(بۆشایی)</span></span>
+            <span class="text-slate-700">بریتییە لە دروستکردنی پەیوەندی لە نێوان کۆڵۆمێک لە تەیبڵێکدا لەگەڵ کۆڵۆمێکی تر لە تەیبڵێکی تر.</span>
+          </div>
+
+          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+            <span class="code-font font-bold text-[#233E44]">CHECK Constraints</span>
+            <span class="text-slate-700">ئەم مەرجە بەکاردێت کاتێک هەر مەرجێک ڕاست بێت لە ناو هەموو ڕۆڵەکان؛ مەرجێک یان چەند مەرجێک دیاری دەکات کە دەبێت لە لایەن بەهای ستوونەکانی خشتەکەوە دیاری بکرێن.</span>
+          </div>
+        </div>
+
+        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-1.5">
+          <div class="font-bold text-rose-950"><span class="code-font">DROP</span> (بۆشایی):</div>
+          <p class="text-slate-800 text-xs sm:text-sm">
+            بەکاردێت بۆ سڕینەوەی تەیبڵ لە ناو داتابەیس. بۆ سڕینەوەی تەواوەتی لە ناو ڕەمدا (Trash / Recycle Bin) وشەی <span class="code-font font-bold bg-white px-2 py-0.5 rounded border border-rose-300">(PURGE)</span> بەکاردێت.
+          </p>
         </div>
       </div>
     </section>
