@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تاقیکردنەوەی گشتی تێبینییەکانی دەفتەر - C#</title>
+  <title>تاقیکردنەوەی گشتی فلاتەر (Flutter & Dart)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -25,9 +25,9 @@
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md sticky top-2 z-10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی تایبەت بە ٤ لاپەڕەکەی دەفتەر</span>
-          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">پرسیار و وەڵامی تەواوی تێبینییەکانی دەفتەر (<span class="code-font">C#</span>)</h1>
-          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">هەموو خاڵ، پێناسە، کورتکراوە، و یاساکانی ناو ئەم ٤ لاپەڕەیەت کراون بە پرسیار (٢٢ پرسیار)</p>
+          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی تایبەت بە ٥ لاپەڕەکەی دەفتەر</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">پرسیار و وەڵامی <span class="code-font">Flutter & Dart</span></h1>
+          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">٢٥ پرسیاری هەڵبژاردن و پێناسە لەسەر تەواوی تێبینییەکانی ناو دەفتەرەکەت</p>
         </div>
         <div id="score-badge" class="bg-white text-[#233E44] px-4 py-2 rounded-xl font-bold text-sm shadow">
           نمرە: <span id="score">0</span> / <span id="total">0</span>
@@ -58,254 +58,291 @@
 
   <script>
     const questions = [
-      // Page 1 (10635_2.jpg)
+      // Section 1: Introduction, Features, Pros/Cons
       {
-        section: "لاپەڕەی یەکەمی دەفتەر: ناساندن و تایبەتمەندییەکانی C#",
-        q: "١. پێناسەی (C#) چییە بەپێی نووسینی دەفتەرەکەت و چۆن دەخوێندرێتەوە؟",
+        section: "بەشی یەکەم: ناساندن، تایبەتمەندییەکان و سوود و زیانەکانی فلاتەر",
+        q: "١. فلاتەر (Flutter) لەسەر ئەساسی کام زمانی پڕۆگرامسازی ئیش دەکات؟",
         options: [
-          "زمانێکی پڕۆگرامسازی گشتی هاوچەرخ و ئۆبجێکت ئۆریێنتدە، بە (C Sharp) دەخوێندرێتەوە",
-          "تەنها زمانێکی دیزاینی وێبە، بە (C Hash) دەخوێندرێتەوە",
-          "سیستەمێکی کارپێکردنە، بە (C Star) دەخوێندرێتەوە",
-          "زمانێکی داتابەیسە، بە (C Plus) دەخوێندرێتەوە"
-        ],
-        answer: 0,
-        explanation: "لە سەرەتای لاپەڕەی یەکەمدا نووسراوە: C# زمانێکی پڕۆگرامسازی گشتی هاوچەرخە، هەروەها ئۆبجێکت ئۆریێنتدە کە بە (C Sharp) دەخوێندرێتەوە."
-      },
-      {
-        q: "٢. پ/ سینتاکسەکانی C# چین؟",
-        options: [
-          "وەک زمانەکانی HTML و CSS وایە",
-          "وەک زمانەکانی (C, C++, Java) وایە و لە بواری OOP کار دەکات",
-          "وەک زمانی Python و PHP وایە",
-          "وەک زمانی SQL و Oracle وایە"
+          "Java",
+          "Dart",
+          "C#",
+          "Python"
         ],
         answer: 1,
-        explanation: "بەپێی دەفتەرەکە: سینتاکسەکانی وەک (C, C++, Java) وایە و لە بواری OOP کار دەکات."
+        explanation: "ئەندرۆید لەسەر ئەساسی Java کار دەکات، بەڵام فلاتەر لەسەر ئەساسی زمانی Dart ئیش دەکات."
       },
       {
-        q: "٣. ئەو کۆدەی لە C# نووسراوە لە ڕێگەی کۆمپایلەرەوە وەردەگێڕدرێت بۆ چ زمانێک و لەسەر چی کار دەکات؟",
+        q: "٢. کام لەمانە لە تایبەتمەندییەکانی فلاتەر نییە (٤ خاڵەکە)؟",
         options: [
-          "وەردەگێڕدرێت بۆ زمانی (IL) و لەسەر CLR کار دەکات",
-          "وەردەگێڕدرێت بۆ زمانی (FCL) و لەسەر OOP کار دەکات",
-          "وەردەگێڕدرێت بۆ زمانی (C++) و لەسەر Windows کار دەکات",
-          "وەردەگێڕدرێت بۆ زمانی ئامێر و لەسەر BIOS کار دەکات"
+          "Modern and reactive framework",
+          "Uses Dart programming language and it is very easy to learn",
+          "Fast development & High performance application",
+          "Slow performance and hard to learn"
         ],
-        answer: 0,
-        explanation: "ئەو کۆدەی لە C# نووسراوە لە ڕێگەی کۆمپایلەرەوە وەردەگێڕدرێت بۆ زمانی (IL) و لەسەر CLR کار دەکات."
+        answer: 3,
+        explanation: "٤ تایبەتمەندییەکە بریتین لە: Modern and reactive، بەکارهێنانی Dart، Fast development، و High performance."
       },
       {
-        q: "٤. پ/ ئەو پلاتفۆرمانە بڵێ کە C# لەگەڵی کار دەکات؟",
+        q: "٣. سوودەکەی فلاتەر چییە بەپێی نووسینی دەفتەرەکەت؟",
         options: [
-          "تەنها Windows",
-          "Windows, Linux, macOS",
-          "Android و iOS تەنها",
-          "Linux و Unix تەنها"
-        ],
-        answer: 1,
-        explanation: "سێ پلاتفۆرمەکەی ناو دەفتەرەکە بریتین لە: Windows, Linux, macOS."
-      },
-      {
-        q: "٥. پ/ C# بۆچی بەکاردێت؟ (٥ خاڵەکەی ناو دەفتەر کامانەن؟)",
-        options: [
-          "Desktop Applications, Web Applications, Mobile Applications, Game Development, Cloud Services",
-          "Video Editing, Photo Design, Audio Mixing, 3D Printing, Networking",
-          "Database only, Hardware repair, BIOS setup, Antivirus, OS Kernel",
+          "Flutter needs lesser testing (پێویستی بە تێستکردن نییە)",
+          "Flutter is yet another framework to create mobile application",
+          "تەنها بۆ سیستەمی iOS کار دەکات",
           "هیچ کام لەمانە"
         ],
         answer: 0,
-        explanation: "٥ خاڵەکە بریتین لە: Desktop Applications, Web Applications, Mobile Applications, Game Development, Cloud Services."
+        explanation: "سوودەکانی فلاتەر: Flutter needs lesser testing."
       },
       {
-        q: "٦. ڕاست یان هەڵە (T / F): C# زۆر ئاسانە بۆ فێربوون هەرچەندە زمانێکی ئاست بەرزە.",
+        q: "٤. زیانەکەی فلاتەر چییە بەپێی نووسینی دەفتەرەکەت؟",
         options: [
-          "True (ڕاستە)",
-          "False (هەڵەیە)"
-        ],
-        answer: 0,
-        explanation: "لە دەفتەرەکەدا بە (T.F) دیاریکراوە و ڕاستە (True)."
-      },
-      {
-        q: "٧. تایبەتمەندییەکانی C# کامانەن؟ (٤ خاڵەکەی ناو دەفتەر)",
-        options: [
-          "Simple, Object-Oriented, Type Safe, Fast Speed",
-          "Hard, Slow, Unsafe, Old",
-          "Complex, Procedural, Untyped, Heavy",
-          "Simple, Web-only, Low-level, Manual Memory"
-        ],
-        answer: 0,
-        explanation: "٤ تایبەتمەندییەکە بریتین لە: Simple, Object-Oriented, Type Safe, Fast Speed."
-      },
-
-      // Page 2 (10636_2.jpg)
-      {
-        section: "لاپەڕەی دووەمی دەفتەر: .NET Framework، پێکهاتەی کۆد، و ڤاریابڵ",
-        q: "٨. (.NET Framework) چییە؟",
-        options: [
-          "فرەیمۆرکێکی گەشەپێدانی سۆفتوێرە لە لایەن کۆمپانیای مایکرۆسۆفتەوە پەرەی پێدراوە، ژینگەیەکی جێبەجێکردنە",
-          "زمانێکی پڕۆگرامسازییە لە لایەن کۆمپانیای ئەپڵەوە دروستکراوە",
-          "بەرنامەیەکە تەنها بۆ نووسینی دەق بەکاردێت",
-          "جۆرێکە لە داتاتایپەکانی زمانی C#"
-        ],
-        answer: 0,
-        explanation: "پێناسەی دەفتەر: فرەیمۆرکێکی گەشەپێدانی سۆفتوێرە لە لایەن کۆمپانیای مایکرۆسۆفتەوە پەرەی پێدراوە، ژینگەیەکی جێبەجێکردنە (H & T.F)."
-      },
-      {
-        q: "٩. پێکهاتە سەرەکییەکانی پڕۆگرامی C# کامانەن؟ (٤ خاڵەکە)",
-        options: [
-          "A class, Class methods, Class attributes, Comments",
-          "int, float, double, char",
-          "Windows, Linux, macOS, Android",
-          "OOP, CLR, IL, FCL"
-        ],
-        answer: 0,
-        explanation: "٤ پێکهاتە سەرەکییەکە بریتین لە: A class, Class methods, Class attributes, Comments."
-      },
-      {
-        q: "١٠. (Namespace Declaration) کاری چییە؟",
-        options: [
-          "وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان",
-          "بۆ سڕینەوەی کۆمێنتەکان بەکاردێت",
-          "بۆ گۆڕینی نرخی ڤاریابڵ بەکاردێت",
-          "بۆ ئەنجامدانی کرداری بیرکاری بەکاردێت"
-        ],
-        answer: 0,
-        explanation: "لە دەفتەرەکەدا نووسراوە: Namespace Declaration وەک بەسەرێک بەکاردێت بۆ گرووپکردن و سەرپەرشتیکردنی کلاسەکان."
-      },
-      {
-        q: "١١. (C# Variable) بۆچی بەکاردێت و تێبینی (N.B) یەکەمی چییە؟",
-        options: [
-          "بەکاردێت بۆ هەڵگرتنی کاڵا یان داتا بە ناوێک لە ناو میمۆری؛ و دەتوانین نرخی ناو ڤاریابڵەکە بگۆڕین هەر کاتێک بمانەوێت",
-          "بەکاردێت بۆ سڕینەوەی میمۆری؛ و ناتوانین نرخەکەی بگۆڕین",
-          "بەکاردێت بۆ گرووپکردنی کلاسەکان",
-          "تەنها بۆ هەڵگرتنی پیت بەکاردێت"
-        ],
-        answer: 0,
-        explanation: "بەکاردێت بۆ هەڵگرتنی کاڵا یان داتا بە ناوێک لە ناو میمۆری، و دەتوانین نرخی ناو ڤاریابڵەکە بگۆڕین هەر کاتێک بمانەوێت."
-      },
-      {
-        q: "١٢. ڕاست یان هەڵە (T / F): دەتوانین بە یەک داتاتایپ چەند ڤاریابڵێک تعریف بکەین و نرخی پێبدەین (وەک: int i = 2, j = 4;).",
-        options: [
-          "True (ڕاستە)",
-          "False (هەڵەیە)"
-        ],
-        answer: 0,
-        explanation: "لە تێبینی دووەمدا (N.B) بە ڕوونی نووسراوە کە (True) ڕاستە."
-      },
-      {
-        q: "١٣. کام لەمانە یاسایەکی ڕاستە بۆ ناونانی ڤاریابڵ بەپێی نووسینی دەفتەرەکەت؟",
-        options: [
-          "دەتوانێت بە ژمارە دەست پێ بکات",
-          "ئەگەر ئەندەرسکۆر (_) لە پێشییەوە بێت کێشەی نییە",
-          "دەتوانێت سپەیس (بۆشایی) بەکاربهێنرێت",
-          "دەکرێت ناوێکی تایبەت بە زمانەکە بێت"
+          "Flutter needs lesser testing",
+          "Flutter is yet another framework to create mobile application",
+          "زمانی Dart زۆر قورسە",
+          "فلاتەر پشتگیری ویجێت ناکات"
         ],
         answer: 1,
-        explanation: "یاساکانی ناونانی ڤاریابڵ: ئەگەر ئەندەرسکۆر (_) لە پێشییەوە بێت کێشەی نییە، ناتوانێت بە ژمارە دەست پێ بکات، نابێت سپەیس بەکاربێت، و نابێت ناوێکی تایبەت بە زمانەکە بێت."
+        explanation: "زیانەکەی فلاتەر: Flutter is yet another framework to create mobile application."
       },
-
-      // Page 3 (10637_2.jpg)
       {
-        section: "لاپەڕەی سێیەمی دەفتەر: شێوازی ڕاست و هەڵە، داتاتایپەکان، و ئۆپەرەیتەرەکان",
-        q: "١٤. کام کۆمەڵە لەمانە هەموویان شێوازی ڕاستن بۆ ناونانی ڤاریابڵ؟",
+        q: "٥. زمانی Dart پشتگیری کام لەم جۆرە داتاتایپانە دەکات؟",
         options: [
-          "int x;  |  int _x;  |  int k20;",
-          "int 4;  |  int x y;  |  int double;",
-          "int 4;  |  int _x;  |  int k20;",
-          "int x;  |  int x y;  |  int double;"
+          "Numbers, Strings, Booleans, Lists and Maps",
+          "Int, Float, Double, Char only",
+          "SQL, XML, HTML, CSS",
+          "Classes and Pointers only"
         ],
         answer: 0,
-        explanation: "شێوازی ڕاست بریتین لە: int x; و int _x; و int k20; (بەڵام int 4; و int x y; و int double; هەڵەن)."
+        explanation: "زمانی Dart پشتگیری ٤ جۆر داتاتایپ دەکات: Numbers, Strings, Booleans, Lists and Maps."
+      },
+
+      // Section 2: Files & Folders
+      {
+        section: "بەشی دووەم: فایڵ و فۆڵدەرەکانی پڕۆژەی Flutter",
+        q: "٦. کام فۆڵدەرە کۆدی سەرچاوەی خۆکاری دروستکراوی تێدایە بۆ دروستکردنی ئەپی ئەندرۆید؟",
+        options: [
+          "ios",
+          "android",
+          "lib",
+          "test"
+        ],
+        answer: 1,
+        explanation: "فۆڵدەری android تایبەتە بە کۆدی سەرچاوە بۆ دروستکردنی ئەپی ئەندرۆید."
       },
       {
-        q: "١٥. لە زمانی C# سێ جۆر داتاتایپمان هەیە، کام لەم بەراوردانە بە تەواوی ڕاستە؟",
+        q: "٧. فۆڵدەری سەرەکییە کە کۆدی پڕۆگرامسازی فلاتەری تێدا نووسراوە، کامەیە؟",
         options: [
-          "Value Data Type → int, char  |  Reference Data Type → string, class  |  Pointer Data Type → pointers",
-          "Value Data Type → string, class  |  Reference Data Type → int, char  |  Pointer Data Type → double",
-          "Value Data Type → pointers  |  Reference Data Type → float  |  Pointer Data Type → string",
+          "lib",
+          "test",
+          ".gitignore",
+          ".packages"
+        ],
+        answer: 0,
+        explanation: "فۆڵدەری lib فۆڵدەری سەرەکی کۆدەکانی پڕۆژەی فلاتەرە."
+      },
+      {
+        q: "٨. خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەر کام فایڵەیە؟",
+        options: [
+          "test/widget_test.dart",
+          "lib/main.dart",
+          "pubspec.yaml",
+          "README.md"
+        ],
+        answer: 1,
+        explanation: "lib/main.dart خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەرە."
+      },
+      {
+        q: "٩. کام فۆڵدەرە کۆدی Dartـی تێدایە و بۆ تاقیکردنەوەی ئەپەکە بەکاردێت؟",
+        options: [
+          "lib",
+          "test",
+          "ios",
+          ".metadata"
+        ],
+        answer: 1,
+        explanation: "فۆڵدەری test بۆ تاقیکردنەوەی ئەپەکە بەکاردێت."
+      },
+      {
+        q: "١٠. کام فایڵەیە کە بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت؟",
+        options: [
+          ".packages",
+          ".gitignore",
+          ".iml",
+          "README.md"
+        ],
+        answer: 0,
+        explanation: ".packages بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت."
+      },
+      {
+        q: "١١. کام فایڵەیە کە پڕۆژە فایڵێکە و لە لایەن Android Studio بەکاردێت؟",
+        options: [
+          ".iml",
+          "pubspec.yaml",
+          ".metadata",
+          "pubspec.lock"
+        ],
+        answer: 0,
+        explanation: "فایڵی .iml لە لایەن Android Studio ـەوە بەکاردێت."
+      },
+      {
+        q: "١٢. کام فایڵەیە لە لایەن (pub) بەکاردێت؟",
+        options: [
+          "pubspec.yaml",
+          "pubspec.lock",
+          "README.md",
+          "lib/main.dart"
+        ],
+        answer: 0,
+        explanation: "pubspec.yaml لە لایەن pub بەکاردێت، و pubspec.lock بە ئۆتۆماتیکی دروست دەکرێت."
+      },
+      {
+        q: "١٣. پێناسەی (README.md) چییە؟",
+        options: [
+          "بەشی چاودێری و کۆنترۆڵە",
+          "بریتییە لە پێناسەی پڕۆژەکەت لە ناو فایڵی پڕۆژەکەتدا",
+          "کۆدی سادە و ئاسای نموونەییە",
+          "خاڵی دەستپێکی ئەپەکەیە"
+        ],
+        answer: 1,
+        explanation: "README.md بریتییە لە پێناسەی پڕۆژەکەت لە ناو فایڵی پڕۆژەکەتدا."
+      },
+
+      // Section 3: Widgets & Layers
+      {
+        section: "بەشی سێیەم: ویجێتەکان و چینەکانی فلاتەر (Widgets & Layers)",
+        q: "١٤. سێکۆفۆڵد (Scaffold) دوو تایبەتمەندی هەیە، کامانەن؟",
+        options: [
+          "body و appBar",
+          "int و string",
+          "android و ios",
+          "Loops و Functions"
+        ],
+        answer: 0,
+        explanation: "Scaffold دوو تایبەتمەندی هەیە: body و appBar."
+      },
+      {
+        q: "١٥. لە فلاتەردا، بە هەموو پێکهاتەکانی ڕووکاری بەکارهێنەر چی دەوترێت؟",
+        options: [
+          "Widgets",
+          "Variables",
+          "Packages",
+          "Layers"
+        ],
+        answer: 0,
+        explanation: "لە فلاتەردا هەموو شتێک پێی دەوترێت ویجێت (Widget)."
+      },
+      {
+        q: "١٦. کام لەمانە بریتییە لە ڕووکاری سەرەکی بەرنامەکە؟",
+        options: [
+          "body",
+          "appBar",
+          "Gestures",
+          ".gitignore"
+        ],
+        answer: 0,
+        explanation: "body بریتییە لە ڕووکاری سەرەکی بەرنامەکە."
+      },
+      {
+        q: "١٧. ڕیزبەندی ڕاستی چینەکانی فلاتەر (Layers) کامەیە؟",
+        options: [
+          "Platform Specific Widgets → Widgets → Rendering → Animation/Painting/Gestures → Foundation → C/C++ Engine",
+          "C/C++ Engine → Foundation → Rendering → Widgets → Animation",
+          "Widgets → Dart → Java → Android",
           "هیچ کام لەمانە"
         ],
         answer: 0,
-        explanation: "بەپێی دەفتەرەکە: Value Data Type → int, char | Reference Data Type → string, class | Pointer Data Type → pointers."
-      },
-      {
-        q: "١٦. قەبارەی هەریەکە لەم داتاتایپانە لە میمۆریدا چەندە؟ (char , int , long , float , double)",
-        options: [
-          "char: 1 byte | int: 4 byte | long: 8 byte | float: 4 byte | double: 8 byte",
-          "char: 2 byte | int: 2 byte | long: 4 byte | float: 8 byte | double: 16 byte",
-          "char: 1 byte | int: 8 byte | long: 4 byte | float: 2 byte | double: 4 byte",
-          "هەموویان 4 byte ـن"
-        ],
-        answer: 0,
-        explanation: "قەبارەکان لە دەفتەرەکەدا: char → 1 byte، int → 4 byte، long → 8 byte، float → 4 byte، double → 8 byte."
-      },
-      {
-        q: "١٧. ئۆپەرەیتەرەکانی (+ , - , * , / , %) سەر بە کام جۆرن؟",
-        options: [
-          "Arithmetic Operators",
-          "Assignment Operators",
-          "Logical Operators",
-          "Relational Operators"
-        ],
-        answer: 0,
-        explanation: "هێماکانی (+, -, *, /, %) سەر بە Arithmetic Operators ـن."
-      },
-      {
-        q: "١٨. ئۆپەرەیتەرەکانی (= , += , -= , *= , /= , %=) سەر بە کام جۆرن؟",
-        options: [
-          "Unary Operator",
-          "Assignment Operators",
-          "Misc Operators",
-          "Logical Operators"
-        ],
-        answer: 1,
-        explanation: "ئەمانە Assignment Operators ـن."
-      },
-      {
-        q: "١٩. هێماکانی (&& , || , !) سەر بە کام جۆر ئۆپەرەیتەرن؟",
-        options: [
-          "Logical Operators",
-          "Relational Operators",
-          "Arithmetic Operators",
-          "Unary Operator"
-        ],
-        answer: 0,
-        explanation: "هێماکانی (&&, ||, !) سەر بە Logical Operators ـن."
-      },
-      {
-        q: "٢٠. هێماکانی (< , <= , > , >= , == , !=) و (++, --) سەر بە کام جۆرن بە دوای یەکدا؟",
-        options: [
-          "Relational Operators و Unary Operator",
-          "Assignment Operators و Misc Operators",
-          "Logical Operators و Arithmetic Operators",
-          "Unary Operator و Relational Operators"
-        ],
-        answer: 0,
-        explanation: "(<, <=, >, >=, ==, !=) بریتین لە Relational Operators، و (++, --) بریتین لە Unary Operator."
+        explanation: "چینەکان بە دوای یەکدا: 1. Platform Specific Widgets, 2. Widgets, 3. Rendering, 4. Animation/Painting/Gestures, 5. Foundation, 6. C/C++ Engine."
       },
 
-      // Page 4 (10641_2.jpg)
+      // Section 4: Dart Basics & Definitions
       {
-        section: "لاپەڕەی چوارەمی دەفتەر: کورتکراوەکان",
-        q: "٢١. کورتکراوەی (OOP) و (CLR) چین؟",
+        section: "بەشی چوارەم: بنەماکانی Dart و پێناسە ئینگلیزییەکان",
+        q: "١٨. کام داتاتایپەی Dart ئاماژە دەکات بە ڕاست و هەڵە؟",
         options: [
-          "OOP: Object-Oriented Programming  |  CLR: Common Language Runtime",
-          "OOP: Open Object Program  |  CLR: Code Language Reader",
-          "OOP: Output Oriented Process  |  CLR: Central Logic Runtime",
-          "OOP: Object Operation Pointer  |  CLR: Common Level Runtime"
+          "Numbers",
+          "Strings",
+          "Booleans",
+          "Lists and Maps"
         ],
-        answer: 0,
-        explanation: "OOP = Object-Oriented Programming و CLR = Common Language Runtime."
+        answer: 2,
+        explanation: "Booleans ئاماژە دەکات بە ڕاست و هەڵە (true / false)."
       },
       {
-        q: "٢٢. کورتکراوەی (IL) چییە؟",
+        q: "١٩. کام لەمانە بەکاردێن بۆ نواندنی کۆمەڵە لە زانیارییەکان؟",
         options: [
-          "Intermediate Language",
-          "Internal Logic",
-          "Internet Link",
-          "Integer Level"
+          "Lists and Maps",
+          "Numbers",
+          "Strings",
+          "Booleans"
         ],
         answer: 0,
-        explanation: "IL کورتکراوەی Intermediate Language ـە."
+        explanation: "Lists and Maps بەکاردێن بۆ نواندنی کۆمەڵە لە زانیارییەکان."
+      },
+      {
+        q: "٢٠. پێناسەی (Loops) چییە بە ئینگلیزی؟",
+        options: [
+          "are used to repeat a block of code",
+          "is named storage location",
+          "is used to specify its main user interface",
+          "is built using Flutter native widget"
+        ],
+        answer: 0,
+        explanation: "Loops are used to repeat a block of code."
+      },
+      {
+        q: "٢١. پێناسەی (Dart) چییە بە ئینگلیزی؟",
+        options: [
+          "is an open source general purpose programming language",
+          "is a group of statements that together performs a specific task",
+          "are used to repeat a block of code",
+          "is named storage location"
+        ],
+        answer: 0,
+        explanation: "Dart is an open source general purpose programming language."
+      },
+      {
+        q: "٢٢. پێناسەی (Variable) چییە بە ئینگلیزی؟",
+        options: [
+          "is named storage location",
+          "is used to specify its main user interface",
+          "is built using Flutter native widget",
+          "are used to repeat a block of code"
+        ],
+        answer: 0,
+        explanation: "Variable is named storage location."
+      },
+      {
+        q: "٢٣. پێناسەی (body) چییە بە ئینگلیزی؟",
+        options: [
+          "is used to specify its main user interface",
+          "is built using Flutter native widget",
+          "is named storage location",
+          "is an open source general purpose programming language"
+        ],
+        answer: 0,
+        explanation: "body is used to specify its main user interface."
+      },
+      {
+        q: "٢٤. پێناسەی (Header UI) چییە بە ئینگلیزی؟",
+        options: [
+          "is built using Flutter native widget",
+          "is used to specify its main user interface",
+          "is a group of statements that together performs a specific task",
+          "is named storage location"
+        ],
+        answer: 0,
+        explanation: "Header UI is built using Flutter native widget."
+      },
+      {
+        q: "٢٥. پێناسەی (Function) چییە بە ئینگلیزی؟",
+        options: [
+          "is a group of statements that together performs a specific task",
+          "are used to repeat a block of code",
+          "is named storage location",
+          "is built using Flutter native widget"
+        ],
+        answer: 0,
+        explanation: "Function is a group of statements that together performs a specific task."
       }
     ];
 
@@ -408,8 +445,8 @@
       resultTitle.textContent = `ئەنجامی کۆتایی: ${score} لە ${questions.length}`;
       
       if (score === questions.length) {
-        resultDesc.textContent = 'نایابە! هەموو ٢٢ پرسیارەکەی ناو دەفتەرەکەت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
-      } else if (score >= 16) {
+        resultDesc.textContent = 'نایابە! هەموو ٢٥ پرسیارەکەی فلاتەر و دارتت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
+      } else if (score >= 18) {
         resultDesc.textContent = 'زۆر باشە! بە تەواوی شارەزای تێبینییەکانی دەفتەرەکەتیت.';
       } else {
         resultDesc.textContent = 'پێداچوونەوەیەک بەو خاڵانەدا بکەرەوە کە هەڵەت تێدا کردووە و دووبارە تاقی بکەرەوە.';
