@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مەلزەمەی Oracle SQL - پوختەی دەفتەر</title>
+  <title>مەلزەمەی فلاتەر (Flutter) - پوختەی دەفتەر</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
@@ -40,7 +40,7 @@
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
         <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Oracle SQL</span></h1>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Flutter</span> (فلاتەر و دارت)</h1>
         <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە و تێبینییەکانی ناو دەفتەرەکەت</p>
       </div>
       <button onclick="window.print()" class="no-print bg-white text-[#233E44] hover:bg-slate-100 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
@@ -51,253 +51,244 @@
       </button>
     </header>
 
-    <!-- Section 1: Introduction to SQL -->
+    <!-- Section 1: Introduction to Flutter -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2 flex items-center justify-between">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندنی SQL (Structured Query Language)</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندنی فلاتەر (Flutter)</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm sm:text-base">
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-[#233E44]">کورتکراوە و پێناسە:</div>
-          <p class="code-font text-xs sm:text-sm font-semibold text-slate-800">
-            Structured Query Language (SQL): is the language used to interact with a database management system.
-          </p>
-          <p class="text-slate-700 text-sm">
-            بریتییە لەو زمانەی کە بەکاردێت بۆ کارلێککردن لەگەڵ سیستەمەکانی داتابەیس.
-          </p>
-        </div>
+        <ul class="space-y-2.5">
+          <li class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">١. فرەیمۆرک:</strong> ئەندرۆید پشتگیری فرەیمۆرکێک دەکات کە لەسەر ئەساسی زمانی <span class="code-font font-bold">Java</span> کار دەکات.
+          </li>
+          <li class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">٢. فلاتەر (Flutter):</strong> بریتییە لە فرەیمۆرکێکی ئاست بەرز کە لەسەر ئەساسی زمانی <span class="code-font font-bold">Dart</span> ئیش دەکات.
+          </li>
+          <li class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">٣. فلاتەر:</strong> فرەیمۆرکێکی تر بەکاردەهێنێت بۆ دروستکردنی ئەپڵیکەیشنی مۆبایل.
+          </li>
+        </ul>
+      </div>
+    </section>
 
+    <!-- Section 2: Features, Advantages, Disadvantages & Dart Data Types -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. تایبەتمەندییەکان، سوود و زیانەکانی فلاتەر و داتاتایپەکان</span>
+      </div>
+      <div class="p-6 pt-3 space-y-4 text-sm">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
-            <h3 class="font-bold text-[#233E44]">SQL بەکاردێت بۆ (بۆشایی):</h3>
-            <ul class="list-disc list-inside space-y-1 code-font text-xs sm:text-sm font-semibold text-slate-800">
-              <li>Retrieving data <span class="font-sans font-normal text-slate-600">(هێنانەوەی داتا)</span></li>
-              <li>Inserting data <span class="font-sans font-normal text-slate-600">(تێکردنی داتا)</span></li>
-              <li>Updating data <span class="font-sans font-normal text-slate-600">(نوێکردنەوەی داتا)</span></li>
-            </ul>
+          <div class="bg-[#ECEEEB] rounded-xl p-4 space-y-2 border border-slate-200">
+            <h3 class="font-bold text-[#233E44]">تایبەتمەندییەکانی فلاتەر (٤ خاڵ):</h3>
+            <ol class="list-decimal list-inside space-y-1.5 code-font text-xs sm:text-sm font-semibold text-slate-800">
+              <li>Modern and reactive framework.</li>
+              <li>Uses Dart programming language and it is very easy to learn.</li>
+              <li>Fast development.</li>
+              <li>High performance application.</li>
+            </ol>
           </div>
 
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-sm">
-            <h3 class="font-bold text-[#233E44]">SQL پشتگیری کۆمەڵە ئەرکێک دەکات کە ئەمانەن:</h3>
-            <ul class="list-disc list-inside space-y-1 code-font text-xs sm:text-sm font-semibold text-slate-800">
-              <li>Query data</li>
-              <li>Inserting</li>
-              <li>Updating</li>
-              <li>Deleting</li>
-              <li>Creating</li>
-            </ul>
+          <div class="space-y-4">
+            <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-1.5">
+              <h3 class="font-bold text-emerald-900">سوودەکانی فلاتەر:</h3>
+              <p class="code-font text-xs sm:text-sm font-semibold text-emerald-950">1. Flutter needs lesser testing.</p>
+              <p class="text-xs text-emerald-800">(پێویستی بە تێستکردن نییە)</p>
+            </div>
+
+            <div class="bg-rose-50/70 rounded-xl p-4 border border-rose-200 space-y-1.5">
+              <h3 class="font-bold text-rose-900">زیانەکانی فلاتەر:</h3>
+              <p class="code-font text-xs sm:text-sm font-semibold text-rose-950">1. Flutter is yet another framework to create mobile application.</p>
+            </div>
           </div>
         </div>
 
-        <div>
-          <h3 class="font-bold text-[#233E44] text-sm sm:text-base mb-2">فەرمانەکانی SQL و ئەرکەکانیان (هەڵبژاردن):</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-right text-xs sm:text-sm">
-              <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
-                <tr>
-                  <th class="py-2.5 px-4 border-b border-slate-200">SQL Statement</th>
-                  <th class="py-2.5 px-4 border-b border-slate-200">Function of the Statement (ئەرکەکەی)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Select</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Retrieves data from database <span class="font-sans text-slate-500">(هێنانەوەی داتا)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Insert</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Insert data <span class="font-sans text-slate-500">(زیادکردنی داتا)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Update</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Updates data <span class="font-sans text-slate-500">(نوێکردنەوەی داتا)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Delete</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Deletes data in database <span class="font-sans text-slate-500">(سڕینەوەی داتا)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Create</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Create new tables in database <span class="font-sans text-slate-500">(دروستکردنی خشتەی نوێ)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Alter</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Alters existing tables <span class="font-sans text-slate-500">(گۆڕانکاری لە خشتەی هەبوو)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Drop</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Deletes tables from database <span class="font-sans text-slate-500">(سڕینەوەی خشتە)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Commit</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Saves data permanently in database <span class="font-sans text-slate-500">(پاشەکەوتکردنی هەمیشەیی)</span></td>
-                </tr>
-                <tr>
-                  <td class="py-2 px-4 font-bold code-font text-[#233E44]">Rollback</td>
-                  <td class="py-2 px-4 code-font text-xs sm:text-sm">Erases changes done from database <span class="font-sans text-slate-500">(گەڕاندنەوەی گۆڕانکارییەکان)</span></td>
-                </tr>
-              </tbody>
-            </table>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-[#233E44]">زمانی Dart پشتگیری ئەم جۆرە داتاتایپانە دەکات:</h3>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 code-font text-xs sm:text-sm font-semibold text-center">
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">1. Numbers</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">2. Strings</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">3. Booleans</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">4. Lists and Maps</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 2: DDL & Naming Rules -->
+    <!-- Section 3: Project Structure (Files & Folders) -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. کورتکراوەی DDL، فەرمانەکان و یاساکانی ناونان</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. پێکهاتەی فایڵ و فۆڵدەرەکانی پڕۆژەی Flutter</span>
+      </div>
+      <div class="p-6 pt-3">
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
+              <tr>
+                <th class="py-2.5 px-4 border-b border-slate-200">ژ</th>
+                <th class="py-2.5 px-4 border-b border-slate-200">ناوی فایڵ / فۆڵدەر</th>
+                <th class="py-2.5 px-4 border-b border-slate-200">پێناسە و ئەرکەکەی</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2 px-4 font-bold">٤</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">android</td>
+                <td class="py-2 px-4">کۆدی سەرچاوەی خۆکاری دروستکراوە بۆ دروستکردنی ئەپی ئەندرۆید.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">٥</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">ios</td>
+                <td class="py-2 px-4">فۆڵدەرێکە بە شێوازێکی ئۆتۆماتیکی دروست دەکرێت بۆ ئەپی iOS.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">٦</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib</td>
+                <td class="py-2 px-4">فۆڵدەری سەرەکییە کە کۆدی پڕۆگرامسازی تێدایە کە بە فرەیمۆرکی فلاتەر نووسراوە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">٧</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib/main.dart</td>
+                <td class="py-2 px-4">خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەرە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">٨</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test</td>
+                <td class="py-2 px-4">ئەو فۆڵدەرەیە کە کۆدی Dartـی تێدایە بۆ تاقیکردنەوەی ئەپەکە بەکاردێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">٩</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test/widget_test.dart</td>
+                <td class="py-2 px-4">کۆدی سادە و ئاسای نموونەییە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٠</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.gitignore</td>
+                <td class="py-2 px-4">بەشی چاودێری و کۆنترۆڵە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١١</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.metadata</td>
+                <td class="py-2 px-4">بە شێوازێکی ئۆتۆماتیکی لە لایەن ئامرازی فلاتەرەوە دروست دەکرێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٢</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.packages</td>
+                <td class="py-2 px-4">بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٣</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.iml</td>
+                <td class="py-2 px-4">پڕۆژە فایڵێکە لە لایەن Android Studio بەکاردێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٤</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.yaml</td>
+                <td class="py-2 px-4">لە لایەن pub بەکاردێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٥</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.lock</td>
+                <td class="py-2 px-4">بە شێوەیەکی ئۆتۆماتیکی دروست دەکرێت لە لایەن بەشی ڕێکخستنەکانی فلاتەرەوە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 font-bold">١٦</td>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">README.md</td>
+                <td class="py-2 px-4">بریتییە لە پێناسەی پڕۆژەکەت لە ناو فایڵی پڕۆژەکەتدا.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Widgets, Layers & Architecture -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. ویجێتەکان (Widgets) و چینەکانی فلاتەر (Layers)</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">17. Widgets:</strong>
+            <p class="mt-1 text-slate-700">لە فلاتەردا هەموو شتێک پێی دەوترێت ویجێت. ویجێتەکان پێکهاتەی ڕووکاری بەکارهێنەرن کە لە دروستکردنی ڕووکاری بەرنامەدا بەکاردێن.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">18. Scaffold:</strong>
+            <p class="mt-1 text-slate-700">سێکۆفۆڵد دوو تایبەتمەندی هەیە: <span class="code-font font-bold">(body, appBar)</span>.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">19. body:</strong>
+            <p class="mt-1 text-slate-700">بریتییە لە ڕووکاری سەرەکی بەرنامەکە.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">20. Header UI:</strong>
+            <p class="mt-1 text-slate-700">هێدەر دروست دەکرێت بە بەکارهێنانی ویجێتەکانی فلاتەر.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">21. Gestures:</strong>
+            <p class="mt-1 text-slate-700">گێسچەر بریتییە لە ویجێتێکی ناو فلاتەر کە پەیوەندی هەیە لەگەڵ سپەیس و ویجێت.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">22. Concept of State:</strong>
+            <p class="mt-1 text-slate-700">ویجێتەکانی فلاتەر پشتگیری ستەیت دەمێنێت بەهۆی پشتگیریکردنی ویجێتە تایبەتەکانەوە.</p>
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
           <div>
-            <span class="font-bold text-[#233E44]">کورتکراوە:</span>
-            <span class="code-font font-bold text-slate-900 mr-1">Data Definition Language (DDL)</span>
+            <strong class="code-font text-[#233E44]">23. Layers (چینەکان):</strong>
+            <span class="text-slate-700"> بریتییە لە بنەمایەکی سەرەکی لە ناو فلاتەر وەک چۆن:</span>
+            <p class="text-xs text-slate-600 mt-1">تیڕوانینی سەرەکی لایەر لە ناو فلاتەردا بەهۆی ئامرازانەوە دەبێت، ئەمانە بە دوای یەکدا بنووسرێن (خاڵبەندییەکان):</p>
           </div>
-          <div class="border-t border-slate-300 pt-2">
-            <span class="font-bold text-[#233E44] code-font">CREATE TABLE:</span>
-            <span class="code-font text-xs sm:text-sm"> Statement is used to create new tables in database</span>
-            <span class="block text-slate-700 mt-0.5">(بۆشایی: بۆ دروستکردنی تەیبڵ لە ناو داتابەیس).</span>
-          </div>
-          <div class="border-t border-slate-300 pt-2">
-            <span class="font-bold text-[#233E44] code-font">DROP TABLE:</span>
-            <span class="text-slate-700"> بۆ سڕینەوەی تەیبڵ لە ناو داتابەیس <span class="text-xs font-bold text-amber-800">(H + B)</span>.</span>
-          </div>
-          <div class="border-t border-slate-300 pt-2">
-            <span class="font-bold text-[#233E44]">تێبینی (H + B):</span>
-            <span class="text-slate-700"> کۆمەڵێک لەو مەرجانەی دادەنرێن لە ناو تەیبڵەکان بریتین لە:</span>
-            <div class="code-font text-xs sm:text-sm font-bold text-[#233E44] mt-1 bg-white p-2 rounded-lg border border-slate-200">
-              (NOT NULL, UNIQUE, PRIMARY KEY, FOREIGN KEY, CHECK)
-            </div>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-          <h3 class="font-bold text-[#233E44]">یاساکانی ناونانی خشتە و ستوون (ژماردن):</h3>
-          <ul class="space-y-2 text-xs sm:text-sm">
-            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
-              <span class="code-font font-bold text-[#233E44]">1. Must begin with a letter.</span>
-              <span class="text-slate-700">ناوەکە دەبێت بە پیت دەست پێ بکات.</span>
-            </li>
-            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
-              <span class="code-font font-bold text-[#233E44]">2. Must be 1–30 characters long.</span>
-              <span class="text-slate-700">ژمارەی پیتەکانی ١ تا ٣٠ بێت.</span>
-            </li>
-            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
-              <span class="code-font font-bold text-[#233E44]">3. Must contain only A-Z, a-z, 0-9, _, $, and #.</span>
-              <span class="text-slate-700">ئەمانە بێت کێشەی نییە.</span>
-            </li>
-            <li class="flex flex-col sm:flex-row sm:items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200 gap-1">
-              <span class="code-font font-bold text-[#233E44]">4. Must not be an Oracle keyword.</span>
-              <span class="text-slate-700">ئەو وشانەی لە ناو ئۆراکل بەکاردێن نابێت.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Oracle Data Types -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. جۆرەکانی داتا لە Oracle (هەڵبژاردن)</span>
-      </div>
-      <div class="p-6 pt-3 space-y-3 text-sm">
-        <div class="grid grid-cols-1 gap-3">
-          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="code-font font-bold text-[#233E44] text-base">VARCHAR2(size)</span>
-              <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای نووسینی گۆڕاو.</span>
-            </div>
-            <div class="mt-2 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs bg-white p-2.5 rounded-lg border border-slate-200">
-              <div><span class="code-font font-bold text-emerald-800">Minimum size is (1):</span> کەمترین وەرگرتن</div>
-              <div><span class="code-font font-bold text-indigo-800">Maximum size is (4000):</span> زۆرترین وەرگرتن</div>
-            </div>
-          </div>
-
-          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="code-font font-bold text-[#233E44] text-base">CHAR(size)</span>
-            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای جێگیر (سایزەکەی ١ بۆ ٢٠٠٠).</span>
-          </div>
-
-          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="code-font font-bold text-[#233E44] text-base">NUMBER(p, s)</span>
-            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی ژمارە.</span>
-          </div>
-
-          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="code-font font-bold text-[#233E44] text-base">DATE</span>
-            <span class="text-slate-800 font-semibold">بۆ هەڵگرتنی بەروار.</span>
-          </div>
-
-          <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span class="code-font font-bold text-[#233E44] text-base">BLOB</span>
-            <span class="text-slate-800 font-semibold">بەکاردێت بۆ هەڵگرتنی داتای باینەری (Binary Data).</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 code-font text-xs sm:text-sm font-semibold">
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">1. Platform Specific Widgets</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">2. Widgets</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">3. Rendering</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">4. Animation / Painting / Gestures</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">5. Foundation</div>
+            <div class="bg-white p-2.5 rounded-lg border border-slate-200">6. C/C++ Engine</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Constraints & DROP PURGE -->
+    <!-- Section 5: Dart Basics & Definitions -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. مەرجەکان (Constraints) و سڕینەوەی تەواوەتی</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٥. بنەماکانی زمانی Dart و پێناسە ئینگلیزییەکان</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-          <div class="font-bold text-[#233E44]"><span class="code-font">Constraints</span> (مەرجەکان) <span class="text-xs text-amber-800">(H + B)</span>:</div>
-          <p class="leading-relaxed text-slate-700">
-            مەرجەکان لە پێناسەی خشتەکاندا بەکاردێن بۆ دیاریکردنی یاساکان تاوەکو داتای هەڵە نەچێتە ناو داتابەیسەوە.
-          </p>
-          <ul class="list-disc list-inside text-xs sm:text-sm text-slate-700 space-y-1">
-            <li>یاساکان بەسەر داتاکاندا دەسەپێنن.</li>
-            <li>مەرجەکان ڕێگری لە سڕینەوەی ڕیزە گرنگەکان دەکەن لە خشتەیەکدا.</li>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">24. Variables and Data Types:</strong> شوێنێکە بۆ هەڵگرتنی داتا.
+          </div>
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">25. Numbers:</strong> بەکاردێت بۆ نیشاندانی ژمارە.
+          </div>
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">26. Strings:</strong> بەکاردێت بۆ وەرگرتنی پیت.
+          </div>
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">27. Booleans:</strong> ئاماژە دەکات بە ڕاست و هەڵە.
+          </div>
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">28. Lists and Maps:</strong> بەکاردێن بۆ نواندنی کۆمەڵە لە زانیارییەکان.
+          </div>
+          <div class="bg-[#ECEEEB] p-3 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">29. Functions:</strong> دابەشکردن و دروستکردنی کۆدێک لە ئاستێک بۆ ئاستێکی تر.
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-bold text-[#233E44] border-b border-slate-200 pb-1.5">پێناسە ئینگلیزییەکان (Definitions):</h3>
+          <ul class="space-y-2 code-font text-xs sm:text-sm text-slate-800">
+            <li><strong class="text-[#233E44]">1. Loops:</strong> are used to repeat a block of code.</li>
+            <li><strong class="text-[#233E44]">2. Dart:</strong> is an open source general purpose programming language.</li>
+            <li><strong class="text-[#233E44]">3. Variable:</strong> is named storage location.</li>
+            <li><strong class="text-[#233E44]">4. body:</strong> is used to specify its main user interface.</li>
+            <li><strong class="text-[#233E44]">5. Header UI:</strong> is built using Flutter native widget.</li>
+            <li><strong class="text-[#233E44]">6. Function:</strong> is a group of statements that together performs a specific task.</li>
           </ul>
-        </div>
-
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-1.5">
-          <div class="font-bold text-[#233E44]">پێناسە (Defining Constraints):</div>
-          <p class="code-font text-xs sm:text-sm font-semibold text-slate-800">
-            Constraints can be defined in column-level and table-level.
-          </p>
-          <p class="text-slate-700 text-xs sm:text-sm">
-            پێناسە دەکرێن بەپێی ئاستی کۆڵۆمەکان وە بەپێی ئاستی تەیبڵەکان.
-          </p>
-        </div>
-
-        <div class="space-y-2.5">
-          <h3 class="font-bold text-[#233E44]">جۆرەکانی مەرج (Constraints Types):</h3>
-          
-          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="code-font font-bold text-[#233E44]">NOT NULL</span>
-            <span class="text-slate-700">نابێت کۆڵۆمەکەمان بەتاڵ بێت.</span>
-          </div>
-
-          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="code-font font-bold text-[#233E44]">UNIQUE</span>
-            <span class="text-slate-700">نرخەکان دەبێت جیاواز بن و دووبارە نەبن.</span>
-          </div>
-
-          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="code-font font-bold text-[#233E44]">PRIMARY KEY</span>
-            <span class="text-slate-700">ئەم مەرجە بەکاردێت بۆ کۆڵۆمەکان کە بە شێوازێکی تایبەت هەر ڕیزێک دەناسێت لە ناو تەیبڵەکە.</span>
-          </div>
-
-          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="code-font font-bold text-[#233E44]">FOREIGN KEY <span class="font-sans text-xs text-slate-500">(بۆشایی)</span></span>
-            <span class="text-slate-700">بریتییە لە دروستکردنی پەیوەندی لە نێوان کۆڵۆمێک لە تەیبڵێکدا لەگەڵ کۆڵۆمێکی تر لە تەیبڵێکی تر.</span>
-          </div>
-
-          <div class="bg-white border border-slate-200 p-3.5 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-            <span class="code-font font-bold text-[#233E44]">CHECK Constraints</span>
-            <span class="text-slate-700">ئەم مەرجە بەکاردێت کاتێک هەر مەرجێک ڕاست بێت لە ناو هەموو ڕۆڵەکان؛ مەرجێک یان چەند مەرجێک دیاری دەکات کە دەبێت لە لایەن بەهای ستوونەکانی خشتەکەوە دیاری بکرێن.</span>
-          </div>
-        </div>
-
-        <div class="bg-rose-50 border border-rose-200 rounded-xl p-4 space-y-1.5">
-          <div class="font-bold text-rose-950"><span class="code-font">DROP</span> (بۆشایی):</div>
-          <p class="text-slate-800 text-xs sm:text-sm">
-            بەکاردێت بۆ سڕینەوەی تەیبڵ لە ناو داتابەیس. بۆ سڕینەوەی تەواوەتی لە ناو ڕەمدا (Trash / Recycle Bin) وشەی <span class="code-font font-bold bg-white px-2 py-0.5 rounded border border-rose-300">(PURGE)</span> بەکاردێت.
-          </p>
         </div>
       </div>
     </section>
