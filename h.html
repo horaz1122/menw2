@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>مەلزەمەی فلاتەر (Flutter & Dart) - تەواوی دەفتەر</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Noto Sans Arabic', sans-serif;
+    }
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    @media print {
+      body {
+        background-color: white !important;
+        padding: 0 !important;
+      }
+      .page-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+        margin-bottom: 1.5rem !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-[#F8F8F5] text-[#1F2426] antialiased py-8 px-4 sm:px-6 lg:px-8">
+
+  <div class="max-w-4xl mx-auto space-y-6">
+    
+    <!-- Header -->
+    <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div>
+        <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر (٥ لاپەڕە)</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Flutter & Dart</span></h1>
+        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە، بۆشایی و نیشانەکانی (H+B، هەڵبژاردن، ژماردن)</p>
+      </div>
+      <button onclick="window.print()" class="no-print bg-white text-[#233E44] hover:bg-slate-100 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+        </svg>
+        چاپکردن / PDF
+      </button>
+    </header>
+
+    <!-- Section 1: Introduction, Features, Pros & Cons -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندن، تایبەتمەندییەکان، سوود و زیانەکانی Flutter</span>
+      </div>
+      <div class="p-6 pt-3 space-y-4 text-sm sm:text-base">
+        <div class="space-y-2.5">
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">• ئەندرۆید:</strong> پشتگیری فرەیمۆرکێک دەکات لەسەر ئەساسی جاڤا کار دەکات.
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">• iOS <span class="text-xs text-amber-800 font-bold">(H+B)</span>:</strong> پشتگیری فرەیمۆرکێک دەکات لەسەر ئەساسی <span class="code-font font-bold">Objective-C / Swift Language</span>.
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="text-[#233E44]">• فلاتەر (Flutter) <span class="text-xs text-amber-800 font-bold">(بۆشایی)</span>:</strong> بریتییە لە فرەیمۆرکێکی ئاست بەرز کە لەسەر زمانی <span class="code-font font-bold">Dart</span> کار دەکات.
+          </div>
+        </div>
+
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
+          <h3 class="font-bold text-[#233E44]">تایبەتمەندییەکانی فلاتەر (ژماردن):</h3>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="code-font font-bold text-[#233E44]">1. Modern and reactive framework.</span>
+              <span class="text-slate-700">زمانێکی مۆدێرن و بەکارهێنەری زۆرە.</span>
+            </li>
+            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="code-font font-bold text-[#233E44]">2. Uses Dart programming language.</span>
+              <span class="text-slate-700">زمانی پڕۆگرامسازی Dart بەکاردەهێنێت.</span>
+            </li>
+            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="code-font font-bold text-[#233E44]">3. Fast development.</span>
+              <span class="text-slate-700">پەرەپێدانی خێرایە.</span>
+            </li>
+            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <span class="code-font font-bold text-[#233E44]">4. High performance application.</span>
+              <span class="text-slate-700">بەرنامەکانی ئاستێکی بەرزی هەیە.</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-1.5">
+            <h3 class="font-bold text-emerald-900">سوودەکانی فلاتەر (Advantages of Flutter - ژماردن):</h3>
+            <p class="code-font text-xs sm:text-sm font-bold text-emerald-950">Flutter needs lesser testing.</p>
+            <p class="text-xs text-emerald-800">پێویستی بە تێستکردنی کەمە.</p>
+          </div>
+
+          <div class="bg-rose-50/70 rounded-xl p-4 border border-rose-200 space-y-1.5">
+            <h3 class="font-bold text-rose-900">زیانەکانی فلاتەر (Disadvantages of Flutter - ژماردن):</h3>
+            <p class="code-font text-xs sm:text-sm font-bold text-rose-950">Flutter is yet another framework to create mobile application.</p>
+            <p class="text-xs text-rose-800">فرەیمۆرکێکی تر بەکاردەهێنێت بۆ دروستکردنی مۆبایل ئەپڵیکەیشن.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Project Structure (All items - Selection) -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. پێکهاتەی فایڵ و فۆڵدەرەکانی پڕۆژەی Flutter (هەمووی هەڵبژاردن)</span>
+      </div>
+      <div class="p-6 pt-3 space-y-3">
+        <p class="text-xs sm:text-sm font-semibold text-slate-600">بۆ دروستکردنی پڕۆژەیەک دەبێت هەموو ئەمانەمان هەبێت:</p>
+        <div class="overflow-x-auto rounded-xl border border-slate-200">
+          <table class="w-full text-right text-xs sm:text-sm">
+            <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
+              <tr>
+                <th class="py-2.5 px-4 border-b border-slate-200">ناوی فایڵ / فۆڵدەر</th>
+                <th class="py-2.5 px-4 border-b border-slate-200">پێناسە و ئەرکەکەی</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">android</td>
+                <td class="py-2 px-4">کۆدی سەرچاوەی خۆکاری دروستکراوە بۆ دروستکردنی ئەپی ئەندرۆید.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">ios</td>
+                <td class="py-2 px-4">فۆڵدەرێکە بە شێوازی ئۆتۆماتیکی دروست دەکرێت بۆ ئەپی iOS.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib</td>
+                <td class="py-2 px-4">فۆڵدەرێکی سەرەکییە کۆدی پڕۆگرامسازی تێدایە کە بە فرەیمۆرکی فلاتەر نووسراوە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib/main.dart</td>
+                <td class="py-2 px-4">خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەرە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test</td>
+                <td class="py-2 px-4">ئەو فۆڵدەرەیە کە کۆدی Dartـی تێدایە بۆ تاقیکردنەوەی ئەپەکان.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test/widget_test.dart</td>
+                <td class="py-2 px-4">کۆدی سادە و نموونەییە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.gitignore</td>
+                <td class="py-2 px-4">بەشی چاودێری و کۆنترۆڵە.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.metadata</td>
+                <td class="py-2 px-4">بە شێوازی ئۆتۆماتیکی لە لایەن ئامرازی فلاتەرەوە دروست دەکرێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.packages</td>
+                <td class="py-2 px-4">بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.iml</td>
+                <td class="py-2 px-4">پڕۆژە فایڵێکە لە لایەن Android Studio بەکاردەهێنرێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.yaml</td>
+                <td class="py-2 px-4">لە لایەن pub بەکاردەهێنرێت.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.lock</td>
+                <td class="py-2 px-4">بە شێوەیەکی ئۆتۆماتیکی دروست دەکرێت لە لایەن بەشی ڕێکخستنەکانی فلاتەر.</td>
+              </tr>
+              <tr>
+                <td class="py-2 px-4 code-font font-bold text-[#233E44]">README.md</td>
+                <td class="py-2 px-4">بریتییە لە پێناسەی پڕۆژەکەت.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Widgets, Scaffold, Gestures, Concept of State & Layers -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. ویجێتەکان (Widgets)، Scaffold و چینەکان (Layers)</span>
+      </div>
+      <div class="p-6 pt-3 space-y-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">Widgets <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
+            <p class="mt-1 text-slate-700">پێکهاتەی ڕووکاری بەکارهێنەرە کە لە دروستکردنی ڕووکاری بەرنامە بەکاردێت. لە فلاتەردا هەموو شتێک پێی دەوترێت <span class="code-font font-bold">Widgets</span>.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">Scaffold <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
+            <p class="mt-1 text-slate-700">دوو تایبەتمەندی هەیە: <span class="code-font font-bold">body and appBar</span>.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">body <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
+            <p class="mt-1 text-slate-700">بریتییە لە ڕووکاری سەرەکی بەرنامە.</p>
+          </div>
+          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+            <strong class="code-font text-[#233E44]">Header <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
+            <p class="mt-1 text-slate-700">دروست دەکرێت بە بەکارهێنانی <span class="code-font font-bold">Widget</span>ـی فلاتەر.</p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
+            <strong class="code-font text-[#233E44]">Gestures <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
+            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">Flutter widgets support interaction through a special widget.</p>
+            <p class="text-slate-700 text-xs mt-1">پێناسەیە بۆ ویجێتێکی فلاتەر کە پەیوەندی هەیە لەگەڵ ویجێتە تایبەتەکان.</p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
+            <strong class="code-font text-[#233E44]">Concept of State <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
+            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">Flutter widgets support state maintenance by providing a special widget.</p>
+            <p class="text-slate-700 text-xs mt-1">پشتگیری دەکات بە هۆی پشتگیریکردنی ویجێتە تایبەتەکان.</p>
+          </div>
+          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
+            <strong class="code-font text-[#233E44]">Layers <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
+            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">The most important concept of Flutter framework is that the framework.</p>
+            <p class="text-slate-700 text-xs mt-1">بریتییە لە بنەمایەکی سەرەکی لە ناو فرەیمۆرکی فلاتەر.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Flutter Architecture Diagram & Dart Basics -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. دایەگرامی چینەکانی Flutter (هەڵبژاردن) و بنەماکانی Dart</span>
+      </div>
+      <div class="p-6 pt-3 space-y-5 text-sm">
+        <div class="bg-[#ECEEEB] border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="font-bold text-[#233E44]">تیڕوانینی سەرەکی لایەر لە ناو فلاتەردا بەهۆی ئەم دایەگرامەوە:</div>
+          <div class="flex flex-col items-center space-y-2 max-w-md mx-auto">
+            <div class="w-full bg-indigo-100 border border-indigo-300 text-indigo-950 font-bold code-font text-center py-2.5 rounded-xl text-xs sm:text-sm">
+              Platform Specific Widgets
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between px-4">
+              <span>Widgets</span>
+              <span class="font-sans text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">نووسین</span>
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
+              Rendering
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-indigo-50 border border-indigo-200 text-indigo-950 font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
+              Animation / Painting / Gestures
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between px-4">
+              <span>Foundation</span>
+              <span class="font-sans text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">نووسین</span>
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
+              C / C++ Engine
+            </div>
+            <span class="text-slate-500 font-bold">↓</span>
+            <div class="w-full bg-purple-100 border border-purple-300 text-purple-950 font-bold code-font text-center py-2.5 rounded-xl text-xs sm:text-sm">
+              Platform Specific Embedder
+            </div>
+          </div>
+          <p class="text-xs text-slate-600 text-center">تێبینی: ئەوانەی بە نیشانەی (نووسین) دیاریکراون لە دەفتەرەکەدا، پێویستە بۆشایی یان ناوەکانیان بنووسرێنەوە.</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+            <strong class="code-font text-[#233E44]">Variable:</strong>
+            <span> شوێنێکە بۆ هەڵگرتنی داتا. </span>
+            <span class="code-font text-xs font-semibold text-slate-700">(is named storage location.)</span>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+            <h3 class="font-bold text-[#233E44]">زمانی Dart پشتگیری ئەم جۆرە داتاتایپانە دەکات (ژماردن):</h3>
+            <ul class="space-y-1.5 text-xs sm:text-sm">
+              <li><strong class="code-font text-[#233E44]">Numbers:</strong> بەکاردێت بۆ نیشاندانی ژمارە.</li>
+              <li><strong class="code-font text-[#233E44]">Strings:</strong> بەکاردێت بۆ وەرگرتنی پیت.</li>
+              <li><strong class="code-font text-[#233E44]">Booleans:</strong> ئاماژە دەکات بە نرخی ترۆ و فۆڵس.</li>
+              <li><strong class="code-font text-[#233E44]">Lists and Maps:</strong> بەکاردێت بۆ کۆکردنەوەی کۆمەڵە ئۆبجێکتێک.</li>
+            </ul>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <strong class="code-font text-[#233E44]">Loops <span class="font-sans text-xs text-amber-800">(پێناسە)</span>:</strong>
+            <span class="code-font text-xs sm:text-sm font-semibold"> are used to repeat a block of code.</span>
+            <p class="text-xs sm:text-sm text-slate-700">بەکاردێت بۆ دووبارەکردنەوەی بلۆکێک لە کۆد.</p>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <strong class="code-font text-[#233E44]">Function <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
+            <p class="text-xs sm:text-sm text-slate-700">بریتییە لە گروپێک لە کۆد کە بەیەکەوە کار دەکەن بۆ جێبەجێکردنی ئەرکێک.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: English Definitions (پێناسەی ئینگلیزی) -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٥. پێناسە ئینگلیزییەکان (English Definitions)</span>
+      </div>
+      <div class="p-6 pt-3">
+        <div class="bg-[#ECEEEB] border border-slate-200 rounded-xl p-4 space-y-3 code-font text-xs sm:text-sm text-slate-900">
+          <div class="border-b border-slate-300 pb-2">
+            <strong class="text-[#233E44]">Body:</strong> is used to specify its body and appBar.
+          </div>
+          <div class="border-b border-slate-300 pb-2">
+            <strong class="text-[#233E44]">Header UI:</strong> is build using Flutter native widget.
+          </div>
+          <div class="border-b border-slate-300 pb-2">
+            <strong class="text-[#233E44]">Dart:</strong> is an open source general-purpose programming language.
+          </div>
+          <div class="border-b border-slate-300 pb-2">
+            <strong class="text-[#233E44]">Variable:</strong> is named storage location.
+          </div>
+          <div class="border-b border-slate-300 pb-2">
+            <strong class="text-[#233E44]">Loops:</strong> are used to repeat a block of code.
+          </div>
+          <div>
+            <strong class="text-[#233E44]">Function:</strong> is a group of statements that together performs a specific task.
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</body>
+</html>
