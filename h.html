@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مەلزەمەی فلاتەر (Flutter & Dart) - تەواوی دەفتەر</title>
+  <title>مەلزەمەی پەروەردەی مەدەنی - تەواوی دەفتەر</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans Arabic', sans-serif;
-    }
-    .code-font {
-      font-family: 'Fira Code', monospace;
-      direction: ltr;
-      unicode-bidi: isolate;
     }
     @media print {
       body {
@@ -39,9 +34,9 @@
     <!-- Header -->
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر (٥ لاپەڕە)</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Flutter & Dart</span></h1>
-        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە، بۆشایی و نیشانەکانی (H+B، هەڵبژاردن، ژماردن)</p>
+        <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر (٤ لاپەڕە)</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی پەروەردەی مەدەنی</h1>
+        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە، پرسیار و نیشانەکانی (H، H+B، هەڵبژاردن، ژماردن، نووسین)</p>
       </div>
       <button onclick="window.print()" class="no-print bg-white text-[#233E44] hover:bg-slate-100 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -51,276 +46,198 @@
       </button>
     </header>
 
-    <!-- Section 1: Introduction, Features, Pros & Cons -->
+    <!-- Section 1: Page 1 (11259.jpg) - Concept, Definition & Q&A -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. ناساندن، تایبەتمەندییەکان، سوود و زیانەکانی Flutter</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. چەمک و پێناسەی پەروەردەی مەدەنی</span>
       </div>
-      <div class="p-6 pt-3 space-y-4 text-sm sm:text-base">
-        <div class="space-y-2.5">
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="text-[#233E44]">• ئەندرۆید:</strong> پشتگیری فرەیمۆرکێک دەکات لەسەر ئەساسی جاڤا کار دەکات.
+      <div class="p-6 pt-3 space-y-3.5 text-sm sm:text-base leading-relaxed">
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
+          <strong class="text-[#233E44]">• چەمکی پەروەردەی مەدەنی:</strong>
+          لە فەرهەنگی کوردیدا بە <span class="font-bold text-[#233E44]">(پەروەردەی شارستانی)</span> دێت.
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• پێناسەی پەروەردەی مەدەنی:</strong>
+            ئەو زانستەیە کە وا پەیوەندی هاوڵاتی بە ژینگەی کۆمەڵایەتی گرێ دەدات، کە ئەمەش دەبێتە هۆی دروستبوونی سیستەم و ڕێسا و ئەرک و ماف لە نێوان خودی تاکەکانی کۆمەڵگا.
           </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="text-[#233E44]">• iOS <span class="text-xs text-amber-800 font-bold">(H+B)</span>:</strong> پشتگیری فرەیمۆرکێک دەکات لەسەر ئەساسی <span class="code-font font-bold">Objective-C / Swift Language</span>.
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="text-[#233E44]">• فلاتەر (Flutter) <span class="text-xs text-amber-800 font-bold">(بۆشایی)</span>:</strong> بریتییە لە فرەیمۆرکێکی ئاست بەرز کە لەسەر زمانی <span class="code-font font-bold">Dart</span> کار دەکات.
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین</span>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div><strong class="text-[#233E44]">پ/</strong> پەروەردەی مەدەنی خەڵکانێک ئامادە دەکات بۆ ئەوەی ڕۆڵێکی کاریگەریان هەبێت لە؟</div>
+          <div class="flex items-center justify-between">
+            <div><strong class="text-emerald-800">و/</strong> لە <span class="font-bold underline decoration-amber-600">ژیانی سیاسی</span> وڵاتەکەی.</div>
+            <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2 py-0.5 rounded-full">H</span>
           </div>
         </div>
 
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
-          <h3 class="font-bold text-[#233E44]">تایبەتمەندییەکانی فلاتەر (ژماردن):</h3>
-          <ul class="space-y-2 text-xs sm:text-sm">
-            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span class="code-font font-bold text-[#233E44]">1. Modern and reactive framework.</span>
-              <span class="text-slate-700">زمانێکی مۆدێرن و بەکارهێنەری زۆرە.</span>
-            </li>
-            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span class="code-font font-bold text-[#233E44]">2. Uses Dart programming language.</span>
-              <span class="text-slate-700">زمانی پڕۆگرامسازی Dart بەکاردەهێنێت.</span>
-            </li>
-            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span class="code-font font-bold text-[#233E44]">3. Fast development.</span>
-              <span class="text-slate-700">پەرەپێدانی خێرایە.</span>
-            </li>
-            <li class="bg-white p-3 rounded-lg border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-              <span class="code-font font-bold text-[#233E44]">4. High performance application.</span>
-              <span class="text-slate-700">بەرنامەکانی ئاستێکی بەرزی هەیە.</span>
-            </li>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div><strong class="text-[#233E44]">پ/</strong> «ئەگەر ئازادی و یەکسانی شێوەیەکی بنەڕەتی لە دیموکراسیدا هەبێت ئەو کاتەی هەموو کەس بە یەکسانی بەشداری حوکم دەکات» وتەی کێیە؟</div>
+          <div><strong class="text-emerald-800">و/</strong> <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-300">ئەرستۆ</span></div>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            پەروەردەی مەدەنی لە کۆمەڵگای دیموکراسی بایەخ دەدات بە بڵاوکردنەوەی چەمکی ڕێساکانی <span class="font-bold underline decoration-amber-600">دیموکراسی</span>.
+          </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">هەڵبژاردن</span>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            لە هەموو بوارەکاندا نابێت بە هیچ شێوەیەک پەروەردەی مەدەنی <span class="font-bold text-rose-800 underline decoration-rose-500">خەیاڵی</span> بێت.
+          </div>
+          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H</span>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div><strong class="text-[#233E44]">پ/</strong> پەروەردەی مەدەنی پشت بە چی دەبەستێت؟</div>
+          <div><strong class="text-emerald-800">و/</strong> پشت بە <span class="font-bold text-emerald-900">واقیعیەتی ڕۆژانە</span> دەبەستێت.</div>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            هاوبەشیکردن لە <span class="font-bold underline decoration-amber-600">ژیانی سیاسی</span> گرنگە بۆ کاری دیموکراتیزەکردنی کۆمەڵگا.
+          </div>
+          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Page 2 (11260.jpg) - Rights, Responsibilities & Research -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. ماف و بەرپرسیارێتییەکان و توێژینەوەکەی ستیانفۆرد</span>
+      </div>
+      <div class="p-6 pt-3 space-y-3 text-sm sm:text-base leading-relaxed">
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
+          <div class="text-xs font-bold text-amber-800 bg-amber-100 inline-block px-2.5 py-0.5 rounded-full">هەڵبژاردن:</div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <strong class="text-[#233E44]">• مافی کەسی:</strong>
+            ئازادی بیرکردنەوە و ویژدان و دەربڕین و ئینتیماکردن و لەگەڵ بوونی ئازادی هەڵبژاردنی نیشتەجێبوون و جوڵانەوە و سەفەرکردن.
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <strong class="text-[#233E44]">• مافی سیاسی:</strong>
+            ئازادی بیروڕا دەربڕین و کۆبوونەوە و ئینتیمای سیاسی و ڕێکخراوی و سەندیکایی و لەگەڵ بوونی مافی هەڵبژاردن و دەنگدان.
+          </div>
+          <div class="bg-white p-3 rounded-lg border border-slate-200">
+            <strong class="text-[#233E44]">• مافی ئابووری:</strong>
+            مافی موڵکایەتی گواستراوە و جێگیر و هەڵبژاردنی پیشە و گۆڕینی شوێنی کارکردن و کاری گونجاو.
+          </div>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• بەرپرسیارێتی مەدەنی:</strong>
+            وەک پابەندبوون بە یاسایەکان و زانینی پرسە گشتییەکان، باجدان و هەڵبژاردن.
+          </div>
+          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• بەرپرسیارێتی تایبەتی:</strong>
+            وەک بایەخدان بە خودی خۆت و گرنگیدان بە خێزان و بایەخی تایبەتی بە پەروەردە و فێرکردنی منداڵان.
+          </div>
+          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• بەرنامەی نافەرمی:</strong>
+            جۆرێکە لە فێربوون لە ڕێگەی چالاکییەوە خوێندکاران فێری دەبن.
+          </div>
+          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div><strong class="text-[#233E44]">پ/</strong> ئامرازێکە مهارەتی گەورەیە بۆ بەدەستهێنانی پلەیەکی بەرزی خوێندن و باوەڕبەخۆبوون؟</div>
+          <div><strong class="text-emerald-800">و/</strong> بەرنامەی نافەرمی</div>
+        </div>
+
+        <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-emerald-950">دەرئەنجامی توێژینەوەی ڕیتشارد پرۆدی لە زانکۆی ستانفۆرد:</h3>
+            <span class="bg-emerald-200 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">هەڵبژاردن</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1 text-emerald-950">
+            <li>بە شێوەیەکی گشتی ئەو قوتابیانەی پەروەردەی مەدەنی دەخوێنن گیانی لێبوردەیی سیاسیان زیاترە.</li>
+            <li>دەکرێت بەهای لێبوردەیی فێربین لە ڕێگەی ئەزموونەکان.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Page 3 (11261.jpg) - Goals & Formal Learning -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. ئامانجەکانی پەروەردەی مەدەنی و فێربوونی فەرمی</span>
+      </div>
+      <div class="p-6 pt-3 space-y-4 text-sm sm:text-base leading-relaxed">
+        
+        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-[#233E44]">ئامانجی پەروەردەی مەدەنی لە قۆناغی سەرەتایی بریتییە لە چەند خاڵێکی سەرەکی وەک:</h3>
+            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">ژماردن</span>
+          </div>
+          <ol class="list-decimal list-inside space-y-1.5 text-slate-800">
+            <li>گەشەکردنی هەستی منداڵ بە کەسایەتی خۆی و ناسینی خۆی وەک قۆناغی منداڵێتی، ڕێزگرتنی خودی خۆی.</li>
+            <li>گەشەکردنی مەیل و هەستی ئینتیماکردن بۆ خێزان و بەرزڕاگرتنی ڕۆڵی کەسانی دەوروبەر.</li>
+            <li>چاندنی بەها مرۆڤایەتییەکان وەک: ڕاستگۆیی و دەستپاکی و بەرپرسیارێتی.</li>
+            <li>ڕێزگرتنی کەسانی دەوروبەر و قبوڵکردنی ڕای جیاوازی بەرامبەر.</li>
+          </ol>
+        </div>
+
+        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h3 class="font-bold text-[#233E44]">ئامانجەکانی پەروەردەی مەدەنی لە قۆناغەکانی ناوەندی و دواناوەندی:</h3>
+            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">٤ خاڵ</span>
+          </div>
+          <ul class="list-disc list-inside space-y-1.5 text-slate-800">
+            <li>نەمانی ڕەگەزپەرستی لە نێوان مرۆڤایەتیدا.</li>
+            <li>ناساندنی فێربوو بە دامودەزگاکانی دەوڵەت.</li>
+            <li>ناساندنی فێربوو بە گرنگی هۆیەکانی ڕاگەیاندن و پەیوەندیکردن بۆ بڵاوبوونەوەی مەعریفە.</li>
+            <li>دەوڵەمەندکردنی خزمەتی فێربوو بە بوارەکانی تەندروستی و ژینگە.</li>
           </ul>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-1.5">
-            <h3 class="font-bold text-emerald-900">سوودەکانی فلاتەر (Advantages of Flutter - ژماردن):</h3>
-            <p class="code-font text-xs sm:text-sm font-bold text-emerald-950">Flutter needs lesser testing.</p>
-            <p class="text-xs text-emerald-800">پێویستی بە تێستکردنی کەمە.</p>
-          </div>
-
-          <div class="bg-rose-50/70 rounded-xl p-4 border border-rose-200 space-y-1.5">
-            <h3 class="font-bold text-rose-900">زیانەکانی فلاتەر (Disadvantages of Flutter - ژماردن):</h3>
-            <p class="code-font text-xs sm:text-sm font-bold text-rose-950">Flutter is yet another framework to create mobile application.</p>
-            <p class="text-xs text-rose-800">فرەیمۆرکێکی تر بەکاردەهێنێت بۆ دروستکردنی مۆبایل ئەپڵیکەیشن.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Project Structure (All items - Selection) -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. پێکهاتەی فایڵ و فۆڵدەرەکانی پڕۆژەی Flutter (هەمووی هەڵبژاردن)</span>
-      </div>
-      <div class="p-6 pt-3 space-y-3">
-        <p class="text-xs sm:text-sm font-semibold text-slate-600">بۆ دروستکردنی پڕۆژەیەک دەبێت هەموو ئەمانەمان هەبێت:</p>
-        <div class="overflow-x-auto rounded-xl border border-slate-200">
-          <table class="w-full text-right text-xs sm:text-sm">
-            <thead class="bg-[#ECEEEB] text-[#233E44] font-bold">
-              <tr>
-                <th class="py-2.5 px-4 border-b border-slate-200">ناوی فایڵ / فۆڵدەر</th>
-                <th class="py-2.5 px-4 border-b border-slate-200">پێناسە و ئەرکەکەی</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-slate-200">
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">android</td>
-                <td class="py-2 px-4">کۆدی سەرچاوەی خۆکاری دروستکراوە بۆ دروستکردنی ئەپی ئەندرۆید.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">ios</td>
-                <td class="py-2 px-4">فۆڵدەرێکە بە شێوازی ئۆتۆماتیکی دروست دەکرێت بۆ ئەپی iOS.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib</td>
-                <td class="py-2 px-4">فۆڵدەرێکی سەرەکییە کۆدی پڕۆگرامسازی تێدایە کە بە فرەیمۆرکی فلاتەر نووسراوە.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">lib/main.dart</td>
-                <td class="py-2 px-4">خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەرە.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test</td>
-                <td class="py-2 px-4">ئەو فۆڵدەرەیە کە کۆدی Dartـی تێدایە بۆ تاقیکردنەوەی ئەپەکان.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">test/widget_test.dart</td>
-                <td class="py-2 px-4">کۆدی سادە و نموونەییە.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.gitignore</td>
-                <td class="py-2 px-4">بەشی چاودێری و کۆنترۆڵە.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.metadata</td>
-                <td class="py-2 px-4">بە شێوازی ئۆتۆماتیکی لە لایەن ئامرازی فلاتەرەوە دروست دەکرێت.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.packages</td>
-                <td class="py-2 px-4">بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">.iml</td>
-                <td class="py-2 px-4">پڕۆژە فایڵێکە لە لایەن Android Studio بەکاردەهێنرێت.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.yaml</td>
-                <td class="py-2 px-4">لە لایەن pub بەکاردەهێنرێت.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">pubspec.lock</td>
-                <td class="py-2 px-4">بە شێوەیەکی ئۆتۆماتیکی دروست دەکرێت لە لایەن بەشی ڕێکخستنەکانی فلاتەر.</td>
-              </tr>
-              <tr>
-                <td class="py-2 px-4 code-font font-bold text-[#233E44]">README.md</td>
-                <td class="py-2 px-4">بریتییە لە پێناسەی پڕۆژەکەت.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Widgets, Scaffold, Gestures, Concept of State & Layers -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. ویجێتەکان (Widgets)، Scaffold و چینەکان (Layers)</span>
-      </div>
-      <div class="p-6 pt-3 space-y-3 text-sm">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="code-font text-[#233E44]">Widgets <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
-            <p class="mt-1 text-slate-700">پێکهاتەی ڕووکاری بەکارهێنەرە کە لە دروستکردنی ڕووکاری بەرنامە بەکاردێت. لە فلاتەردا هەموو شتێک پێی دەوترێت <span class="code-font font-bold">Widgets</span>.</p>
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="code-font text-[#233E44]">Scaffold <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
-            <p class="mt-1 text-slate-700">دوو تایبەتمەندی هەیە: <span class="code-font font-bold">body and appBar</span>.</p>
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="code-font text-[#233E44]">body <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
-            <p class="mt-1 text-slate-700">بریتییە لە ڕووکاری سەرەکی بەرنامە.</p>
-          </div>
-          <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-            <strong class="code-font text-[#233E44]">Header <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
-            <p class="mt-1 text-slate-700">دروست دەکرێت بە بەکارهێنانی <span class="code-font font-bold">Widget</span>ـی فلاتەر.</p>
-          </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
-            <strong class="code-font text-[#233E44]">Gestures <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
-            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">Flutter widgets support interaction through a special widget.</p>
-            <p class="text-slate-700 text-xs mt-1">پێناسەیە بۆ ویجێتێکی فلاتەر کە پەیوەندی هەیە لەگەڵ ویجێتە تایبەتەکان.</p>
-          </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
-            <strong class="code-font text-[#233E44]">Concept of State <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
-            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">Flutter widgets support state maintenance by providing a special widget.</p>
-            <p class="text-slate-700 text-xs mt-1">پشتگیری دەکات بە هۆی پشتگیریکردنی ویجێتە تایبەتەکان.</p>
-          </div>
-          <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 sm:col-span-2">
-            <strong class="code-font text-[#233E44]">Layers <span class="font-sans text-xs text-amber-800">(هەڵبژاردن)</span>:</strong>
-            <p class="code-font text-xs sm:text-sm text-slate-800 mt-1">The most important concept of Flutter framework is that the framework.</p>
-            <p class="text-slate-700 text-xs mt-1">بریتییە لە بنەمایەکی سەرەکی لە ناو فرەیمۆرکی فلاتەر.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 4: Flutter Architecture Diagram & Dart Basics -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. دایەگرامی چینەکانی Flutter (هەڵبژاردن) و بنەماکانی Dart</span>
-      </div>
-      <div class="p-6 pt-3 space-y-5 text-sm">
-        <div class="bg-[#ECEEEB] border border-slate-200 rounded-xl p-4 space-y-3">
-          <div class="font-bold text-[#233E44]">تیڕوانینی سەرەکی لایەر لە ناو فلاتەردا بەهۆی ئەم دایەگرامەوە:</div>
-          <div class="flex flex-col items-center space-y-2 max-w-md mx-auto">
-            <div class="w-full bg-indigo-100 border border-indigo-300 text-indigo-950 font-bold code-font text-center py-2.5 rounded-xl text-xs sm:text-sm">
-              Platform Specific Widgets
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between px-4">
-              <span>Widgets</span>
-              <span class="font-sans text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">نووسین</span>
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
-              Rendering
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-indigo-50 border border-indigo-200 text-indigo-950 font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
-              Animation / Painting / Gestures
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm flex items-center justify-between px-4">
-              <span>Foundation</span>
-              <span class="font-sans text-[11px] bg-amber-100 text-amber-900 px-2 py-0.5 rounded-full">نووسین</span>
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-white border border-slate-300 text-[#233E44] font-bold code-font text-center py-2 rounded-xl text-xs sm:text-sm">
-              C / C++ Engine
-            </div>
-            <span class="text-slate-500 font-bold">↓</span>
-            <div class="w-full bg-purple-100 border border-purple-300 text-purple-950 font-bold code-font text-center py-2.5 rounded-xl text-xs sm:text-sm">
-              Platform Specific Embedder
-            </div>
-          </div>
-          <p class="text-xs text-slate-600 text-center">تێبینی: ئەوانەی بە نیشانەی (نووسین) دیاریکراون لە دەفتەرەکەدا، پێویستە بۆشایی یان ناوەکانیان بنووسرێنەوە.</p>
-        </div>
-
-        <div class="space-y-3">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <strong class="code-font text-[#233E44]">Variable:</strong>
-            <span> شوێنێکە بۆ هەڵگرتنی داتا. </span>
-            <span class="code-font text-xs font-semibold text-slate-700">(is named storage location.)</span>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
-            <h3 class="font-bold text-[#233E44]">زمانی Dart پشتگیری ئەم جۆرە داتاتایپانە دەکات (ژماردن):</h3>
-            <ul class="space-y-1.5 text-xs sm:text-sm">
-              <li><strong class="code-font text-[#233E44]">Numbers:</strong> بەکاردێت بۆ نیشاندانی ژمارە.</li>
-              <li><strong class="code-font text-[#233E44]">Strings:</strong> بەکاردێت بۆ وەرگرتنی پیت.</li>
-              <li><strong class="code-font text-[#233E44]">Booleans:</strong> ئاماژە دەکات بە نرخی ترۆ و فۆڵس.</li>
-              <li><strong class="code-font text-[#233E44]">Lists and Maps:</strong> بەکاردێت بۆ کۆکردنەوەی کۆمەڵە ئۆبجێکتێک.</li>
-            </ul>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
-            <strong class="code-font text-[#233E44]">Loops <span class="font-sans text-xs text-amber-800">(پێناسە)</span>:</strong>
-            <span class="code-font text-xs sm:text-sm font-semibold"> are used to repeat a block of code.</span>
-            <p class="text-xs sm:text-sm text-slate-700">بەکاردێت بۆ دووبارەکردنەوەی بلۆکێک لە کۆد.</p>
-          </div>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
-            <strong class="code-font text-[#233E44]">Function <span class="font-sans text-xs text-amber-800">(H+B)</span>:</strong>
-            <p class="text-xs sm:text-sm text-slate-700">بریتییە لە گروپێک لە کۆد کە بەیەکەوە کار دەکەن بۆ جێبەجێکردنی ئەرکێک.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 5: English Definitions (پێناسەی ئینگلیزی) -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٥. پێناسە ئینگلیزییەکان (English Definitions)</span>
-      </div>
-      <div class="p-6 pt-3">
-        <div class="bg-[#ECEEEB] border border-slate-200 rounded-xl p-4 space-y-3 code-font text-xs sm:text-sm text-slate-900">
-          <div class="border-b border-slate-300 pb-2">
-            <strong class="text-[#233E44]">Body:</strong> is used to specify its body and appBar.
-          </div>
-          <div class="border-b border-slate-300 pb-2">
-            <strong class="text-[#233E44]">Header UI:</strong> is build using Flutter native widget.
-          </div>
-          <div class="border-b border-slate-300 pb-2">
-            <strong class="text-[#233E44]">Dart:</strong> is an open source general-purpose programming language.
-          </div>
-          <div class="border-b border-slate-300 pb-2">
-            <strong class="text-[#233E44]">Variable:</strong> is named storage location.
-          </div>
-          <div class="border-b border-slate-300 pb-2">
-            <strong class="text-[#233E44]">Loops:</strong> are used to repeat a block of code.
-          </div>
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <strong class="text-[#233E44]">Function:</strong> is a group of statements that together performs a specific task.
+            <strong class="text-[#233E44]">• پێناسەی فێربوونی فەرمی:</strong>
+            فێربوونی فەرمی دەستبەری تێگەیشتنی سەرەکی و واقیعی دەکات بۆ ژیانی مەدەنی و سیاسی و حکومی.
           </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین</span>
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
+          <div><strong class="text-[#233E44]">پ/</strong> فێربوونی فەرمی تەرکیز لەسەر چی دەکات؟</div>
+          <div><strong class="text-emerald-800">و/</strong> <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-300">ماف و ئەرکەکانی هاوڵاتی</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Page 4 (11262.jpg) - Democratic Society & Responsibility -->
+    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
+      <div class="px-6 pt-5 pb-2">
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. کۆمەڵگای دیموکراسی و بەرپرسیارێتی</span>
+      </div>
+      <div class="p-6 pt-3 space-y-3 text-sm sm:text-base leading-relaxed">
+        <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• کۆڵەکەکانی کۆمەڵگای دیموکراسی:</strong>
+            ئەو کۆمەڵگەیە کە تێیدا دەسەڵات لە ئیرادەی گەلەوە سەرچاوە دەگرێت و هاوڵاتی مافی بڕیاری تێدا هەیە.
+          </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین یان هەڵبژاردن</span>
+        </div>
+
+        <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <strong class="text-[#233E44]">• بەرپرسیارێتی:</strong>
+            پابەندبوونی مرۆڤە لە جێبەجێکردنی ئەرکەکانی و پاراستنی مافی کەسانی تر.
+          </div>
+          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین یان هەڵبژاردن</span>
         </div>
       </div>
     </section>
