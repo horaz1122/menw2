@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>تاقیکردنەوەی گشتی فلاتەر (Flutter & Dart)</title>
+  <title>تاقیکردنەوەی پەروەردەی مەدەنی - وەرزی یەکەم</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans Arabic', sans-serif;
-    }
-    .code-font {
-      font-family: 'Fira Code', monospace;
-      direction: ltr;
-      unicode-bidi: isolate;
     }
   </style>
 </head>
@@ -25,9 +20,9 @@
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md sticky top-2 z-10">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی تایبەت بە ٥ لاپەڕەکەی دەفتەر</span>
-          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">پرسیار و وەڵامی <span class="code-font">Flutter & Dart</span></h1>
-          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">٢٥ پرسیاری هەڵبژاردن و پێناسە لەسەر تەواوی تێبینییەکانی ناو دەفتەرەکەت</p>
+          <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full">تاقیکردنەوەی تایبەت بە ٣ لاپەڕەکەی دەفتەر</span>
+          <h1 class="text-xl sm:text-2xl font-extrabold mt-2">پرسیار و وەڵامی پەروەردەی مەدەنی</h1>
+          <p class="text-slate-200 mt-0.5 text-xs sm:text-sm">٢٠ پرسیاری هەڵبژاردن و پێناسە لەسەر تەواوی وانەکانی وەرزی یەکەم</p>
         </div>
         <div id="score-badge" class="bg-white text-[#233E44] px-4 py-2 rounded-xl font-bold text-sm shadow">
           نمرە: <span id="score">0</span> / <span id="total">0</span>
@@ -58,291 +53,231 @@
 
   <script>
     const questions = [
-      // Section 1: Introduction, Features, Pros/Cons
+      // Section 1: Concepts & Basics
       {
-        section: "بەشی یەکەم: ناساندن، تایبەتمەندییەکان و سوود و زیانەکانی فلاتەر",
-        q: "١. فلاتەر (Flutter) لەسەر ئەساسی کام زمانی پڕۆگرامسازی ئیش دەکات؟",
+        section: "بەشی یەکەم: چەمک و بنەماکانی پەروەردەی مەدەنی",
+        q: "١. چەمکی پەروەردەی مەدەنی لە فەرهەنگی کوردیدا بە چی دێت؟",
         options: [
-          "Java",
-          "Dart",
-          "C#",
-          "Python"
+          "پەروەردەی شارستانی",
+          "پەروەردەی سیاسی",
+          "پەروەردەی خەیاڵی",
+          "پەروەردەی ئابووری"
         ],
-        answer: 1,
-        explanation: "ئەندرۆید لەسەر ئەساسی Java کار دەکات، بەڵام فلاتەر لەسەر ئەساسی زمانی Dart ئیش دەکات."
+        answer: 0,
+        explanation: "لە فەرهەنگی کوردیدا چەمکی پەروەردەی مەدەنی بە (پەروەردەی شارستانی) دێت."
       },
       {
-        q: "٢. کام لەمانە لە تایبەتمەندییەکانی فلاتەر نییە (٤ خاڵەکە)؟",
+        q: "٢. پەروەردەی مەدەنی خەڵکانێک ئامادە دەکات بۆ ئەوەی ڕۆڵێکی کاریگەریان هەبێت لە چ بوارێکی وڵاتەکەیاندا؟",
         options: [
-          "Modern and reactive framework",
-          "Uses Dart programming language and it is very easy to learn",
-          "Fast development & High performance application",
-          "Slow performance and hard to learn"
-        ],
-        answer: 3,
-        explanation: "٤ تایبەتمەندییەکە بریتین لە: Modern and reactive، بەکارهێنانی Dart، Fast development، و High performance."
-      },
-      {
-        q: "٣. سوودەکەی فلاتەر چییە بەپێی نووسینی دەفتەرەکەت؟",
-        options: [
-          "Flutter needs lesser testing (پێویستی بە تێستکردن نییە)",
-          "Flutter is yet another framework to create mobile application",
-          "تەنها بۆ سیستەمی iOS کار دەکات",
+          "ژیانی خەیاڵی",
+          "ژیانی سیاسی",
+          "تەنها ژیانی ئابووری",
           "هیچ کام لەمانە"
         ],
-        answer: 0,
-        explanation: "سوودەکانی فلاتەر: Flutter needs lesser testing."
+        answer: 1,
+        explanation: "پەروەردەی مەدەنی خەڵکانێک ئامادە دەکات بۆ ئەوەی ڕۆڵێکی کاریگەریان هەبێت لە ژیانی سیاسی وڵاتەکەی خۆیان و حکومەتی دیموکراسی."
       },
       {
-        q: "٤. زیانەکەی فلاتەر چییە بەپێی نووسینی دەفتەرەکەت؟",
+        q: "٣. ڕاست یان هەڵە: ئەگەر ئازادی و یەکسانی شێوەیەکی بنەڕەتی لە دیموکراسیدا هەبێت، ئەو کاتەی هەموو کەس بە یەکسانی بەشداری حوکم دەکات.",
         options: [
-          "Flutter needs lesser testing",
-          "Flutter is yet another framework to create mobile application",
-          "زمانی Dart زۆر قورسە",
-          "فلاتەر پشتگیری ویجێت ناکات"
+          "ڕاستە",
+          "هەڵەیە"
+        ],
+        answer: 0,
+        explanation: "ئەم وتەیە بە تەواوی ڕاستە."
+      },
+      {
+        q: "٤. پەروەردەی مەدەنی لە کۆمەڵگای دیموکراسیدا بایەخ دەدات بە بڵاوکردنەوەی چەمکی ڕێساکانی:",
+        options: [
+          "هەڵبژاردن",
+          "دیموکراسی",
+          "تاكڕەوی",
+          "ئابووری"
         ],
         answer: 1,
-        explanation: "زیانەکەی فلاتەر: Flutter is yet another framework to create mobile application."
+        explanation: "پەروەردەی مەدەنی بایەخ دەدات بە بڵاوکردنەوەی چەمکی ڕێساکانی (دیموکراسی)."
       },
       {
-        q: "٥. زمانی Dart پشتگیری کام لەم جۆرە داتاتایپانە دەکات؟",
+        q: "٥. نابێت بە هیچ شێوەیەک پەروەردەی مەدەنی ........... بێت.",
         options: [
-          "Numbers, Strings, Booleans, Lists and Maps",
-          "Int, Float, Double, Char only",
-          "SQL, XML, HTML, CSS",
-          "Classes and Pointers only"
+          "واقیعی",
+          "خەیاڵی",
+          "سیاسی",
+          "فەرمی"
+        ],
+        answer: 1,
+        explanation: "نابێت بە هیچ شێوەیەک پەروەردەی مەدەنی خەیاڵی بێت."
+      },
+      {
+        q: "٦. پەروەردەی مەدەنی پشت بە چی دەبەستێت؟",
+        options: [
+          "خەیاڵ و فەنتازیا",
+          "واقیعیەتی ڕۆژانە",
+          "تەنها مێژوو",
+          "چیرۆکی کۆن"
+        ],
+        answer: 1,
+        explanation: "پەروەردەی مەدەنی پشت بە واقیعیەتی ڕۆژانە دەبەستێت."
+      },
+      {
+        q: "٧. هاوبەشیکردن لە ........... گرنگە بۆ کاری دیموکراتیزەکردنی کۆمەڵگا.",
+        options: [
+          "ژیانی سیاسی",
+          "ژیانی تایبەتی",
+          "چالاکی خەیاڵی",
+          "ژیانی ڕۆژانە"
         ],
         answer: 0,
-        explanation: "زمانی Dart پشتگیری ٤ جۆر داتاتایپ دەکات: Numbers, Strings, Booleans, Lists and Maps."
+        explanation: "هاوبەشیکردن لە ژیانی سیاسی گرنگە بۆ کاری دیموکراتیزەکردنی کۆمەڵگا."
+      },
+      {
+        q: "٨. فێربوونی فەرمی تەرکیز لەسەر چی دەکات؟",
+        options: [
+          "ماف و ئەرکەکانی هاوڵاتی",
+          "تەنها مافی کەسی",
+          "تەنها ئەرکی حکومەت",
+          "ژیانی خێزانی"
+        ],
+        answer: 0,
+        explanation: "فێربوونی فەرمی تەرکیز لەسەر ماف و ئەرکەکانی هاوڵاتی دەکات."
       },
 
-      // Section 2: Files & Folders
+      // Section 2: Rights & Responsibilities
       {
-        section: "بەشی دووەم: فایڵ و فۆڵدەرەکانی پڕۆژەی Flutter",
-        q: "٦. کام فۆڵدەرە کۆدی سەرچاوەی خۆکاری دروستکراوی تێدایە بۆ دروستکردنی ئەپی ئەندرۆید؟",
+        section: "بەشی دووەم: ماف و بەرپرسیارێتییەکان",
+        q: "٩. ئازادی بیرکردنەوە، ویژدان، دەربڕین و هەڵبژاردنی نیشتەجێبوون و سەفەرکردن سەر بە کام جۆرە مافەن؟",
         options: [
-          "ios",
-          "android",
-          "lib",
-          "test"
-        ],
-        answer: 1,
-        explanation: "فۆڵدەری android تایبەتە بە کۆدی سەرچاوە بۆ دروستکردنی ئەپی ئەندرۆید."
-      },
-      {
-        q: "٧. فۆڵدەری سەرەکییە کە کۆدی پڕۆگرامسازی فلاتەری تێدا نووسراوە، کامەیە؟",
-        options: [
-          "lib",
-          "test",
-          ".gitignore",
-          ".packages"
+          "مافی کەسی",
+          "مافی سیاسی",
+          "مافی ئابووری",
+          "بەرپرسیارێتی مەدەنی"
         ],
         answer: 0,
-        explanation: "فۆڵدەری lib فۆڵدەری سەرەکی کۆدەکانی پڕۆژەی فلاتەرە."
+        explanation: "ئەمانە هەموویان بەشێکن لە مافی کەسی."
       },
       {
-        q: "٨. خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەر کام فایڵەیە؟",
+        q: "١٠. مافی کۆبوونەوە، ئینتیمای سیاسی و سەندیکایی، هەڵبژاردن و دەنگدان سەر بە کام جۆرە مافەن؟",
         options: [
-          "test/widget_test.dart",
-          "lib/main.dart",
-          "pubspec.yaml",
-          "README.md"
-        ],
-        answer: 1,
-        explanation: "lib/main.dart خاڵی دەستپێک و دەروازەی ئەپڵیکەیشنی فلاتەرە."
-      },
-      {
-        q: "٩. کام فۆڵدەرە کۆدی Dartـی تێدایە و بۆ تاقیکردنەوەی ئەپەکە بەکاردێت؟",
-        options: [
-          "lib",
-          "test",
-          "ios",
-          ".metadata"
-        ],
-        answer: 1,
-        explanation: "فۆڵدەری test بۆ تاقیکردنەوەی ئەپەکە بەکاردێت."
-      },
-      {
-        q: "١٠. کام فایڵەیە کە بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت؟",
-        options: [
-          ".packages",
-          ".gitignore",
-          ".iml",
-          "README.md"
-        ],
-        answer: 0,
-        explanation: ".packages بۆ چاودێری پاکێجەکانی فلاتەر دروست دەبێت."
-      },
-      {
-        q: "١١. کام فایڵەیە کە پڕۆژە فایڵێکە و لە لایەن Android Studio بەکاردێت؟",
-        options: [
-          ".iml",
-          "pubspec.yaml",
-          ".metadata",
-          "pubspec.lock"
-        ],
-        answer: 0,
-        explanation: "فایڵی .iml لە لایەن Android Studio ـەوە بەکاردێت."
-      },
-      {
-        q: "١٢. کام فایڵەیە لە لایەن (pub) بەکاردێت؟",
-        options: [
-          "pubspec.yaml",
-          "pubspec.lock",
-          "README.md",
-          "lib/main.dart"
-        ],
-        answer: 0,
-        explanation: "pubspec.yaml لە لایەن pub بەکاردێت، و pubspec.lock بە ئۆتۆماتیکی دروست دەکرێت."
-      },
-      {
-        q: "١٣. پێناسەی (README.md) چییە؟",
-        options: [
-          "بەشی چاودێری و کۆنترۆڵە",
-          "بریتییە لە پێناسەی پڕۆژەکەت لە ناو فایڵی پڕۆژەکەتدا",
-          "کۆدی سادە و ئاسای نموونەییە",
-          "خاڵی دەستپێکی ئەپەکەیە"
-        ],
-        answer: 1,
-        explanation: "README.md بریتییە لە پێناسەی پڕۆژەکەت لە ناو فایڵی پڕۆژەکەتدا."
-      },
-
-      // Section 3: Widgets & Layers
-      {
-        section: "بەشی سێیەم: ویجێتەکان و چینەکانی فلاتەر (Widgets & Layers)",
-        q: "١٤. سێکۆفۆڵد (Scaffold) دوو تایبەتمەندی هەیە، کامانەن؟",
-        options: [
-          "body و appBar",
-          "int و string",
-          "android و ios",
-          "Loops و Functions"
-        ],
-        answer: 0,
-        explanation: "Scaffold دوو تایبەتمەندی هەیە: body و appBar."
-      },
-      {
-        q: "١٥. لە فلاتەردا، بە هەموو پێکهاتەکانی ڕووکاری بەکارهێنەر چی دەوترێت؟",
-        options: [
-          "Widgets",
-          "Variables",
-          "Packages",
-          "Layers"
-        ],
-        answer: 0,
-        explanation: "لە فلاتەردا هەموو شتێک پێی دەوترێت ویجێت (Widget)."
-      },
-      {
-        q: "١٦. کام لەمانە بریتییە لە ڕووکاری سەرەکی بەرنامەکە؟",
-        options: [
-          "body",
-          "appBar",
-          "Gestures",
-          ".gitignore"
-        ],
-        answer: 0,
-        explanation: "body بریتییە لە ڕووکاری سەرەکی بەرنامەکە."
-      },
-      {
-        q: "١٧. ڕیزبەندی ڕاستی چینەکانی فلاتەر (Layers) کامەیە؟",
-        options: [
-          "Platform Specific Widgets → Widgets → Rendering → Animation/Painting/Gestures → Foundation → C/C++ Engine",
-          "C/C++ Engine → Foundation → Rendering → Widgets → Animation",
-          "Widgets → Dart → Java → Android",
-          "هیچ کام لەمانە"
-        ],
-        answer: 0,
-        explanation: "چینەکان بە دوای یەکدا: 1. Platform Specific Widgets, 2. Widgets, 3. Rendering, 4. Animation/Painting/Gestures, 5. Foundation, 6. C/C++ Engine."
-      },
-
-      // Section 4: Dart Basics & Definitions
-      {
-        section: "بەشی چوارەم: بنەماکانی Dart و پێناسە ئینگلیزییەکان",
-        q: "١٨. کام داتاتایپەی Dart ئاماژە دەکات بە ڕاست و هەڵە؟",
-        options: [
-          "Numbers",
-          "Strings",
-          "Booleans",
-          "Lists and Maps"
+          "مافی ئابووری",
+          "مافی کەسی",
+          "مافی سیاسی",
+          "بەرپرسیارێتی تایبەتی"
         ],
         answer: 2,
-        explanation: "Booleans ئاماژە دەکات بە ڕاست و هەڵە (true / false)."
+        explanation: "ئەمانە پێناسەی مافی سیاسین."
       },
       {
-        q: "١٩. کام لەمانە بەکاردێن بۆ نواندنی کۆمەڵە لە زانیارییەکان؟",
+        q: "١١. مافی موڵکایەتی گواستراوە و جێگیر، هەڵبژاردنی پیشە و گۆڕینی شوێنی کارکردن چییە؟",
         options: [
-          "Lists and Maps",
-          "Numbers",
-          "Strings",
-          "Booleans"
+          "مافی ئابووری",
+          "مافی کەسی",
+          "مافی سیاسی",
+          "کۆمەڵگای مەدەنی"
         ],
         answer: 0,
-        explanation: "Lists and Maps بەکاردێن بۆ نواندنی کۆمەڵە لە زانیارییەکان."
+        explanation: "مافی موڵکایەتی و پیشە و کاری گونجاو بریتین لە مافی ئابووری."
       },
       {
-        q: "٢٠. پێناسەی (Loops) چییە بە ئینگلیزی؟",
+        q: "١٢. پابەندبوون بە یاسایەکان، زانینی پرسە گشتییەکان، باجدان و هەڵبژاردن پێناسەی کامەیە؟",
         options: [
-          "are used to repeat a block of code",
-          "is named storage location",
-          "is used to specify its main user interface",
-          "is built using Flutter native widget"
+          "بەرپرسیارێتی مەدەنی",
+          "بەرپرسیارێتی تایبەتی",
+          "بەرنامەی نافەرمی",
+          "مافی سیاسی"
         ],
         answer: 0,
-        explanation: "Loops are used to repeat a block of code."
+        explanation: "بەرپرسیارێتی مەدەنی وەک پابەندبوون بە یاسا، باجدان، هەڵبژاردن و زانینی پرسە گشتییەکان."
       },
       {
-        q: "٢١. پێناسەی (Dart) چییە بە ئینگلیزی؟",
+        q: "١٣. بایەخدان بە خودی خۆت، گرنگیدان بە خێزان و پەروەردە و فێرکردنی منداڵان کامەیە؟",
         options: [
-          "is an open source general purpose programming language",
-          "is a group of statements that together performs a specific task",
-          "are used to repeat a block of code",
-          "is named storage location"
+          "بەرپرسیارێتی تایبەتی",
+          "بەرپرسیارێتی مەدەنی",
+          "کۆمەڵگای مەدەنی",
+          "مافی ئابووری"
         ],
         answer: 0,
-        explanation: "Dart is an open source general purpose programming language."
+        explanation: "گرنگیدان بە خود و خێزان و پەروەردەی منداڵان بریتییە لە بەرپرسیارێتی تایبەتی."
       },
       {
-        q: "٢٢. پێناسەی (Variable) چییە بە ئینگلیزی؟",
+        q: "١٤. جۆرێکە لە فێربوون کە لە ڕێگەی چالاکییەوە خوێندکاران فێردەبن:",
         options: [
-          "is named storage location",
-          "is used to specify its main user interface",
-          "is built using Flutter native widget",
-          "are used to repeat a block of code"
+          "بەرنامەی فەرمی",
+          "بەرنامەی نافەرمی",
+          "مافی کەسی",
+          "بەرپرسیارێتی"
         ],
-        answer: 0,
-        explanation: "Variable is named storage location."
+        answer: 1,
+        explanation: "بەرنامەی نافەرمی جۆرێکە لە فێربوون کە لە ڕێگەی چالاکییەوە خوێندکاران فێردەبن."
       },
       {
-        q: "٢٣. پێناسەی (body) چییە بە ئینگلیزی؟",
+        q: "١٥. ئەو کۆمەڵگەیە کە تیایدا دەسەڵات لە ئیرادەی گەلەوە سەرچاوە دەگرێت و هاوڵاتی مافی بڕیاری تیایدا هەیە:",
         options: [
-          "is used to specify its main user interface",
-          "is built using Flutter native widget",
-          "is named storage location",
-          "is an open source general purpose programming language"
+          "کۆمەڵگای مەدەنی",
+          "مافی سیاسی",
+          "بەرپرسیارێتی مەدەنی",
+          "مافی کەسی"
         ],
         answer: 0,
-        explanation: "body is used to specify its main user interface."
+        explanation: "ئەمە پێناسەی (کۆمەڵگای مەدەنی)ـیە."
       },
       {
-        q: "٢٤. پێناسەی (Header UI) چییە بە ئینگلیزی؟",
+        q: "١٦. پابەندبوونی مرۆڤە لە جێبەجێکردنی ئەرکەکانی و پاراستنی مافی کەسانی تر:",
         options: [
-          "is built using Flutter native widget",
-          "is used to specify its main user interface",
-          "is a group of statements that together performs a specific task",
-          "is named storage location"
+          "بەرپرسیارێتی",
+          "مافی کەسی",
+          "بەرنامەی نافەرمی",
+          "دیموکراسی"
         ],
         answer: 0,
-        explanation: "Header UI is built using Flutter native widget."
+        explanation: "ئەمە پێناسەی گشتی (بەرپرسیارێتی)ـیە."
+      },
+
+      // Section 3: Goals & Research Results
+      {
+        section: "بەشی سێیەم: ئامانجەکان و دەرئەنجامی توێژینەوەکەی بارۆدی",
+        q: "١٧. کام لەمانە لە ئامانجەکانی پەروەردەی مەدەنییە لە قۆناغی (سەرەتایی)؟",
+        options: [
+          "نەمانی ڕەگەزپەرستی لە نێوان مرۆڤایەتیدا",
+          "ناساندنی فێربوو بە دامودەزگاکانی دەوڵەت",
+          "چاندنی بەها مرۆڤایەتییەکان وەک ڕاستگۆیی و دەستپاکی و بەرپرسیارێتی",
+          "دەوڵەمەندکردنی خزمەتی فێربوو بە بوارەکانی تەندروستی و ژینگە"
+        ],
+        answer: 2,
+        explanation: "چاندنی بەها مرۆڤایەتییەکان و ڕاستگۆیی و دەستپاکی لە ئامانجەکانی قۆناغی سەرەتاییە."
       },
       {
-        q: "٢٥. پێناسەی (Function) چییە بە ئینگلیزی؟",
+        q: "١٨. کام لەمانە لە ئامانجەکانی پەروەردەی مەدەنییە لە قۆناغی (ناوەندی و دواناوەندی)؟",
         options: [
-          "is a group of statements that together performs a specific task",
-          "are used to repeat a block of code",
-          "is named storage location",
-          "is built using Flutter native widget"
+          "گەشەکردنی هەستی منداڵ بە کەسایەتی خۆی",
+          "نەمانی ڕەگەزپەرستی لە نێوان مرۆڤایەتیدا و ناساندنی دامودەزگاکانی دەوڵەت",
+          "گەشەکردنی مەیلی ئینتیماکردن بۆ خێزان",
+          "قبوڵکردنی ڕای جیاوازی بەرامبەر لە قۆناغی منداڵیدا"
+        ],
+        answer: 1,
+        explanation: "نەمانی ڕەگەزپەرستی و ناساندنی دامودەزگاکانی دەوڵەت لە ئامانجەکانی قۆناغی ناوەندی و دواناوەندین."
+      },
+      {
+        q: "١٩. بەپێی دەرئەنجامی توێژینەوەکەی (بارۆدی)، ئەو قوتابیانەی پەروەردەی مەدەنی دەخوێنن:",
+        options: [
+          "گیانی لێبوردەیی سیاسیان زیاترە",
+          "گیانی لێبوردەییان کەمترە",
+          "هیچ جیاوازییەکیان نییە",
+          "تەنها زانیاری ئابووریان زیاترە"
         ],
         answer: 0,
-        explanation: "Function is a group of statements that together performs a specific task."
+        explanation: "دەرئەنجامی توێژینەوەکەی بارۆدی دەریدەخات ئەو قوتابیانە گیانی لێبوردەیی سیاسیان زیاترە."
+      },
+      {
+        q: "٢٠. خاڵی دووەمی دەرئەنجامی توێژینەوەکەی بارۆدی دەڵێت دەکرێت بەهای لێبوردەیی فێربین لە ڕێگای:",
+        options: [
+          "ئەزموونەکان",
+          "سزا و فشار",
+          "تەنها خەیاڵ",
+          "دابڕان لە کۆمەڵگا"
+        ],
+        answer: 0,
+        explanation: "دەکرێت بەهای لێبوردەیی فێربین لە ڕێگای ئەزموونەکان."
       }
     ];
 
@@ -445,9 +380,9 @@
       resultTitle.textContent = `ئەنجامی کۆتایی: ${score} لە ${questions.length}`;
       
       if (score === questions.length) {
-        resultDesc.textContent = 'نایابە! هەموو ٢٥ پرسیارەکەی فلاتەر و دارتت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
-      } else if (score >= 18) {
-        resultDesc.textContent = 'زۆر باشە! بە تەواوی شارەزای تێبینییەکانی دەفتەرەکەتیت.';
+        resultDesc.textContent = 'نایابە! هەموو ٢٠ پرسیارەکەی پەروەردەی مەدەنیت بە تەواوی و بێ هەڵە وەڵام دایەوە.';
+      } else if (score >= 15) {
+        resultDesc.textContent = 'زۆر باشە! بە تەواوی شارەزای وانەکانیت.';
       } else {
         resultDesc.textContent = 'پێداچوونەوەیەک بەو خاڵانەدا بکەرەوە کە هەڵەت تێدا کردووە و دووبارە تاقی بکەرەوە.';
       }
