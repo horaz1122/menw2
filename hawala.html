@@ -4,16 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>حسابات و ٢٠ کڕیار - 2026</title>
-  <!-- Tailwind CSS -->
+  <title>حساباتی گروپەکانی واتسئەپ - 2026</title>
+  <!-- Tailwind CSS with class-based dark mode -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Font: Vazirmatn for crisp Kurdish Sorani -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
@@ -23,6 +19,10 @@
       }
     };
   </script>
+  <!-- Google Font: Vazirmatn for crisp Kurdish Sorani -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <style>
     * {
@@ -30,8 +30,6 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      background-color: #F8FAFC;
-      color: #0F172A;
       overscroll-behavior-y: none;
     }
     /* Safe area spacing for modern phones */
@@ -51,18 +49,18 @@
       height: 4px;
     }
     ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
+      background: #94A3B8;
       border-radius: 9999px;
     }
-    /* Print / PDF Export Styles - Keeps Kurdish letters 100% sharp */
+    /* Print / PDF Export Styles - Keeps Kurdish letters 100% sharp in Light mode */
     @media print {
       @page {
         size: A4 portrait;
         margin: 12mm;
       }
-      body {
+      html, body {
         background: #FFFFFF !important;
-        color: #000000 !important;
+        color: #0F172A !important;
         padding-bottom: 0 !important;
       }
       .no-print {
@@ -72,9 +70,17 @@
         display: block !important;
       }
       .print-card {
+        background: #FFFFFF !important;
+        color: #0F172A !important;
         box-shadow: none !important;
         border: 1px solid #CBD5E1 !important;
         break-inside: avoid;
+      }
+      .print-text-dark {
+        color: #0F172A !important;
+      }
+      .print-text-muted {
+        color: #475569 !important;
       }
       .badge-closed {
         background-color: #FEF3C7 !important;
@@ -93,29 +99,44 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
 
   <!-- ==================== STICKY TOP HEADER ==================== -->
-  <header class="no-print sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+  <header class="no-print sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors">
     <div class="max-w-lg mx-auto px-4 h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 min-w-0">
-        <button id="headerBackBtn" onclick="goBack()" class="hidden shrink-0 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 active:scale-95 flex items-center justify-center text-slate-800 transition" aria-label="گەڕانەوە">
+        <button id="headerBackBtn" onclick="goBack()" class="hidden shrink-0 w-10 h-10 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 flex items-center justify-center text-slate-800 dark:text-slate-100 transition" aria-label="گەڕانەوە">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </button>
         <div class="min-w-0">
-          <h1 id="headerTitle" class="text-lg font-extrabold text-slate-900 truncate leading-tight">داشبۆرد</h1>
-          <p id="headerSubtitle" class="text-[11px] font-medium text-slate-500 truncate">حسابات و ٢٠ کڕیار • 2026</p>
+          <h1 id="headerTitle" class="text-lg font-extrabold text-slate-900 dark:text-white truncate leading-tight">حساباتی گروپەکانی واتسئەپ</h1>
+          <p id="headerSubtitle" class="text-[11px] font-medium text-slate-500 dark:text-slate-400 truncate">٢٠ گروپ • 2026</p>
         </div>
       </div>
 
-      <button onclick="exportCurrentPDF()" class="shrink-0 h-10 inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-white text-xs font-bold px-3.5 rounded-xl shadow-sm transition">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <span>PDF</span>
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Dark / Light Mode Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 flex items-center justify-center text-slate-700 dark:text-amber-300 transition" aria-label="گۆڕینی دۆخی ڕووناک و تاریک" title="دۆخی تاریک">
+          <!-- Sun icon (shown in dark mode) -->
+          <svg id="sunIcon" class="hidden w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg id="moonIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+          </svg>
+        </button>
+
+        <!-- PDF Export Button -->
+        <button onclick="exportCurrentPDF()" class="h-10 inline-flex items-center gap-1.5 bg-slate-900 dark:bg-teal-600 hover:bg-slate-800 dark:hover:bg-teal-500 active:scale-95 text-white text-xs font-bold px-3.5 rounded-xl shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+          <span>PDF</span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -125,58 +146,50 @@
     <!-- 1. DASHBOARD VIEW -->
     <section id="view-dashboard" class="space-y-4">
       <div class="hidden print-only border-b-2 border-slate-900 pb-3 mb-4">
-        <h1 class="text-xl font-extrabold">ڕاپۆرتی گشتی - حسابات و ٢٠ کڕیار (2026)</h1>
-        <p id="printDateDashboard" class="text-xs text-slate-600 mt-1"></p>
+        <h1 class="text-xl font-extrabold print-text-dark">ڕاپۆرتی گشتی - گروپەکانی واتسئەپ (2026)</h1>
+        <p id="printDateDashboard" class="text-xs print-text-muted mt-1"></p>
       </div>
 
       <!-- Grand Total Hero Card -->
-      <div class="print-card relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 text-white rounded-3xl p-5 shadow-lg">
-        <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-teal-400/10 blur-2xl"></div>
-        <p class="text-xs font-medium text-teal-200/90">کۆی گشتی (حسابات + کڕیاران)</p>
-        <p id="dashGrandTotal" class="text-4xl font-extrabold tracking-tight mt-1.5 tabular-nums">0</p>
+      <div class="print-card relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-teal-900 dark:from-slate-800 dark:via-slate-900 dark:to-teal-950 text-white rounded-3xl p-5 shadow-lg border border-transparent dark:border-slate-700/60">
+        <div class="absolute -left-10 -top-10 w-36 h-36 rounded-full bg-teal-400/15 blur-2xl"></div>
+        <p class="text-xs font-medium text-teal-200/90 print-text-muted">کۆی گشتی هەموو گروپەکان</p>
+        <p id="dashGrandTotal" class="text-4xl font-extrabold tracking-tight mt-1.5 tabular-nums print-text-dark">0</p>
         <div class="mt-4 pt-3 border-t border-white/10 grid grid-cols-2 gap-3">
-          <div onclick="navigateTo('main')" class="cursor-pointer active:opacity-80">
-            <p class="text-[11px] text-slate-300">حساباتی سەرەکی</p>
-            <p id="dashMainTotal" class="text-lg font-bold text-white tabular-nums mt-0.5">0</p>
+          <div>
+            <p class="text-[11px] text-slate-300 print-text-muted">ژمارەی گروپە چالاکەکان</p>
+            <p id="dashActiveCount" class="text-lg font-bold text-emerald-300 print-text-dark tabular-nums mt-0.5">0</p>
           </div>
-          <div onclick="navigateTo('clients')" class="cursor-pointer active:opacity-80 border-r border-white/10 pr-3">
-            <p class="text-[11px] text-slate-300">کۆی ٢٠ کڕیارەکە</p>
-            <p id="dashClientsTotal" class="text-lg font-bold text-emerald-300 tabular-nums mt-0.5">0</p>
+          <div class="border-r border-white/10 pr-3">
+            <p class="text-[11px] text-slate-300 print-text-muted">کۆی مامەڵەکان</p>
+            <p id="dashTotalTxCount" class="text-lg font-bold text-slate-200 print-text-dark tabular-nums mt-0.5">0</p>
           </div>
         </div>
       </div>
 
-      <!-- Quick Actions Row -->
-      <div class="no-print grid grid-cols-2 gap-2.5">
-        <button onclick="openAddModal('main')" class="min-h-[48px] bg-teal-600 hover:bg-teal-500 active:scale-[0.98] text-white rounded-2xl p-3 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
-          </svg>
-          <span>تۆماری حسابات</span>
-        </button>
-        <button onclick="navigateTo('clients')" class="min-h-[48px] bg-white hover:bg-slate-50 active:scale-[0.98] text-slate-800 border border-slate-200 rounded-2xl p-3 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
-          <svg class="w-5 h-5 text-teal-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
-          </svg>
-          <span>لیستی کڕیاران</span>
-        </button>
-      </div>
+      <!-- Quick Action to open Groups List -->
+      <button onclick="navigateTo('clients')" class="no-print w-full min-h-[50px] bg-teal-600 hover:bg-teal-500 active:scale-[0.98] text-white rounded-2xl p-3 font-bold text-sm shadow-sm flex items-center justify-center gap-2 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span>بینینی هەموو گروپەکانی واتسئەپ</span>
+      </button>
 
-      <!-- Active Clients Summary List -->
+      <!-- Active Groups Summary List -->
       <div class="space-y-2.5 pt-1">
         <div class="flex items-center justify-between">
-          <h2 class="text-sm font-extrabold text-slate-800">کڕیارە چالاکەکان</h2>
-          <span id="activeClientsBadge" class="text-[11px] font-bold bg-teal-50 text-teal-700 px-2.5 py-1 rounded-full">0 چالاک</span>
+          <h2 class="text-sm font-extrabold text-slate-800 dark:text-slate-200 print-text-dark">گروپە چالاکەکان</h2>
+          <span id="activeClientsBadge" class="text-[11px] font-bold bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 px-2.5 py-1 rounded-full">0 چالاک</span>
         </div>
         <div id="dashActiveClientsList" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- 2. CLIENTS LIST VIEW -->
+    <!-- 2. WHATSAPP GROUPS LIST VIEW -->
     <section id="view-clients" class="hidden space-y-3.5">
       <div class="hidden print-only border-b-2 border-slate-900 pb-3 mb-4">
-        <h1 class="text-xl font-extrabold">لیستی ٢٠ کڕیارەکە (2026)</h1>
-        <p id="printDateClients" class="text-xs text-slate-600 mt-1"></p>
+        <h1 class="text-xl font-extrabold print-text-dark">لیستی گروپەکانی واتسئەپ (2026)</h1>
+        <p id="printDateClients" class="text-xs print-text-muted mt-1"></p>
       </div>
 
       <!-- Search Bar -->
@@ -184,162 +197,123 @@
         <svg class="w-5 h-5 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
         </svg>
-        <input id="clientSearchInput" type="search" oninput="renderClientsView()" placeholder="گەڕان بەدوای ناوی کڕیار..." class="w-full h-12 bg-white border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 rounded-2xl pr-11 pl-4 text-sm font-medium outline-none shadow-sm transition" />
+        <input id="clientSearchInput" type="search" oninput="renderClientsView()" placeholder="گەڕان بەدوای ناوی گروپ..." class="w-full h-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/40 rounded-2xl pr-11 pl-4 text-sm font-medium text-slate-900 dark:text-white placeholder:text-slate-400 outline-none shadow-sm transition" />
       </div>
 
       <div id="clientsListContainer" class="space-y-2"></div>
     </section>
 
-    <!-- 3. SHEET DETAIL VIEW (MAIN 'حسابات' OR ANY CLIENT) -->
+    <!-- 3. GROUP DETAIL SHEET VIEW -->
     <section id="view-sheet" class="hidden space-y-4">
       <div class="hidden print-only border-b-2 border-slate-900 pb-3 mb-4">
-        <h1 id="printSheetTitle" class="text-xl font-extrabold"></h1>
-        <p id="printSheetMeta" class="text-xs text-slate-600 mt-1"></p>
+        <h1 id="printSheetTitle" class="text-xl font-extrabold print-text-dark"></h1>
+        <p id="printSheetMeta" class="text-xs print-text-muted mt-1"></p>
       </div>
 
-      <!-- Editable Client Name (Client Sheets Only) -->
-      <div id="clientNameBox" class="hidden no-print bg-white border border-slate-200 rounded-2xl p-3.5 shadow-sm">
-        <label class="block text-[11px] font-semibold text-slate-500 mb-1.5">ناوی کڕیار (ڕاستەوخۆ خەزن دەبێت)</label>
-        <input id="clientNameInput" type="text" oninput="renameCurrentClient(this.value)" class="w-full h-11 bg-slate-50 border border-slate-200 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 rounded-xl px-3 text-sm font-bold text-slate-900 outline-none transition" />
+      <!-- Editable Group Name -->
+      <div class="no-print bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-sm">
+        <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1.5">ناوی گروپ (ڕاستەوخۆ خەزن دەبێت)</label>
+        <input id="clientNameInput" type="text" oninput="renameCurrentClient(this.value)" class="w-full h-11 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-teal-600 focus:ring-2 focus:ring-teal-100 dark:focus:ring-teal-900/40 rounded-xl px-3 text-sm font-bold text-slate-900 dark:text-white outline-none transition" />
       </div>
 
       <!-- Sheet Summary Card -->
-      <div id="sheetSummaryCard" class="print-card bg-white border border-slate-200 rounded-2xl p-4 shadow-sm"></div>
+      <div id="sheetSummaryCard" class="print-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm"></div>
 
       <!-- Transactions Header -->
       <div class="flex items-center justify-between pt-1">
-        <h2 class="text-sm font-extrabold text-slate-800">مامەڵەکان</h2>
-        <span id="sheetCountBadge" class="text-[11px] font-bold bg-slate-200/70 text-slate-700 px-2.5 py-1 rounded-full">0 تۆمار</span>
+        <h2 class="text-sm font-extrabold text-slate-800 dark:text-slate-200 print-text-dark">مامەڵەکان</h2>
+        <span id="sheetCountBadge" class="text-[11px] font-bold bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 px-2.5 py-1 rounded-full">0 تۆمار</span>
       </div>
 
       <!-- Mobile Card List of Transactions -->
       <div id="transactionsList" class="space-y-2.5"></div>
 
       <!-- Empty State -->
-      <div id="transactionsEmpty" class="hidden bg-white border border-dashed border-slate-300 rounded-2xl py-12 px-4 text-center">
-        <p class="text-sm font-bold text-slate-600">هیچ مامەڵەیەک تۆمار نەکراوە</p>
+      <div id="transactionsEmpty" class="hidden bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-2xl py-12 px-4 text-center">
+        <p class="text-sm font-bold text-slate-600 dark:text-slate-300">هیچ مامەڵەیەک تۆمار نەکراوە</p>
         <p class="text-xs text-slate-400 mt-1">کرتە لە دوگمەی «+» بکە بۆ زیادکردنی پارە</p>
-      </div>
-    </section>
-
-    <!-- 4. SETTINGS / BACKUP VIEW -->
-    <section id="view-settings" class="hidden space-y-3.5">
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-teal-50 text-teal-700 flex items-center justify-center">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-            </svg>
-          </div>
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">پاشەکەوتکردنی داتاکان (Backup)</h2>
-            <p class="text-xs text-slate-500">هەموو حسابەکان و ٢٠ کڕیارەکە وەک فایل داببەزێنە</p>
-          </div>
-        </div>
-        <button onclick="exportJSONBackup()" class="w-full min-h-[48px] bg-slate-900 hover:bg-slate-800 active:scale-[0.98] text-white text-sm font-bold rounded-xl transition">
-          ⬇ دابەزاندنی فایلی Backup (.json)
-        </button>
-      </div>
-
-      <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
-            </svg>
-          </div>
-          <div>
-            <h2 class="text-sm font-extrabold text-slate-900">گەڕاندنەوەی داتاکان (Restore)</h2>
-            <p class="text-xs text-slate-500">فایلی Backup ی پێشوو هەڵبژێرە بۆ گەڕاندنەوە</p>
-          </div>
-        </div>
-        <label class="w-full min-h-[48px] cursor-pointer bg-emerald-600 hover:bg-emerald-500 active:scale-[0.98] text-white text-sm font-bold rounded-xl flex items-center justify-center transition">
-          ⬆ هەڵبژاردنی فایلی Backup
-          <input type="file" accept=".json" onchange="importJSONBackup(event)" class="hidden" />
-        </label>
-      </div>
-
-      <div class="bg-white border border-rose-200 rounded-2xl p-4 shadow-sm space-y-3">
-        <div>
-          <h2 class="text-sm font-extrabold text-rose-700">سڕینەوەی هەموو داتاکان</h2>
-          <p class="text-xs text-slate-500 mt-0.5">داتاکان دەگەڕێنێتەوە سەر دۆخی سەرەتایی.</p>
-        </div>
-        <button onclick="openResetModal()" class="w-full min-h-[46px] bg-rose-50 hover:bg-rose-100 active:scale-[0.98] text-rose-700 border border-rose-200 text-sm font-bold rounded-xl transition">
-          سڕینەوە و گەڕاندنەوە بۆ سەرەتا
-        </button>
       </div>
     </section>
 
   </main>
 
   <!-- ==================== FLOATING ACTION BUTTON (+) ==================== -->
-  <button id="fabBtn" onclick="handleFabClick()" class="no-print fixed bottom-20 left-4 z-30 h-14 px-5 bg-teal-600 hover:bg-teal-500 active:scale-95 text-white rounded-full shadow-lg shadow-teal-600/30 flex items-center gap-2 font-extrabold text-sm transition" aria-label="زیادکردنی مامەڵەی نوێ">
+  <button id="fabBtn" onclick="openAddModal()" class="hidden no-print fixed bottom-20 left-4 z-30 h-14 px-5 bg-teal-600 hover:bg-teal-500 active:scale-95 text-white rounded-full shadow-lg shadow-teal-600/30 flex items-center gap-2 font-extrabold text-sm transition" aria-label="زیادکردنی مامەڵەی نوێ">
     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
       <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
     </svg>
     <span>تۆمارکردن</span>
   </button>
 
-  <!-- ==================== BOTTOM NAVIGATION BAR ==================== -->
-  <nav class="no-print fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 pb-safe">
-    <div class="max-w-lg mx-auto grid grid-cols-4 h-16">
-      <button onclick="navigateTo('dashboard')" data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+  <!-- ==================== BOTTOM NAVIGATION BAR (2 TABS ONLY) ==================== -->
+  <nav class="no-print fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe transition-colors">
+    <div class="max-w-lg mx-auto grid grid-cols-2 h-16">
+      <button onclick="navigateTo('dashboard')" data-tab="dashboard" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
         </svg>
-        <span class="text-[11px] font-bold">داشبۆرد</span>
+        <span class="text-xs font-bold">داشبۆرد</span>
       </button>
 
-      <button onclick="navigateTo('main')" data-tab="main" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-        <span class="text-[11px] font-bold">حسابات</span>
-      </button>
-
-      <button onclick="navigateTo('clients')" data-tab="clients" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <button onclick="navigateTo('clients')" data-tab="clients" class="nav-tab flex flex-col items-center justify-center gap-1 text-slate-500 dark:text-slate-400 transition">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
         </svg>
-        <span class="text-[11px] font-bold">کڕیاران</span>
-      </button>
-
-      <button onclick="navigateTo('settings')" data-tab="settings" class="nav-tab flex flex-col items-center justify-center gap-0.5 text-slate-500 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-        <span class="text-[11px] font-bold">ڕێکخستن</span>
+        <span class="text-xs font-bold">گروپەکانی واتسئەپ</span>
       </button>
     </div>
   </nav>
 
+  <!-- ==================== DELETE CONFIRMATION MODAL ==================== -->
+  <div id="deleteConfirmModal" class="no-print hidden fixed inset-0 z-[60] flex items-center justify-center p-4">
+    <div onclick="closeDeleteModal()" class="absolute inset-0 bg-slate-900/60 backdrop-blur-[2px]"></div>
+    <div class="relative w-full max-w-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 shadow-2xl space-y-4 text-center">
+      <div class="w-12 h-12 mx-auto rounded-full bg-rose-50 dark:bg-rose-900/30 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white">سڕینەوەی مامەڵە</h3>
+        <p class="text-sm font-medium text-slate-600 dark:text-slate-300">ئایا دڵنیایت دەتەوێت ئەم مامەڵەیە بسڕیتەوە؟</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button onclick="confirmDeleteEntry()" class="h-12 bg-rose-600 hover:bg-rose-500 active:scale-95 text-white text-sm font-extrabold rounded-2xl transition">
+          بەڵێ، بیسڕەوە
+        </button>
+        <button onclick="closeDeleteModal()" class="h-12 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 text-slate-700 dark:text-slate-200 text-sm font-bold rounded-2xl transition">
+          نەخێر، پاشگەزبوونەوە
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== SLIDE-UP BOTTOM SHEET MODAL ==================== -->
   <div id="entryModal" class="no-print hidden fixed inset-0 z-50 flex items-end justify-center">
-    <div id="entryBackdrop" onclick="closeEntryModal()" class="sheet-backdrop absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] opacity-0"></div>
-    <div id="entryPanel" class="sheet-panel relative w-full max-w-lg bg-white rounded-t-3xl p-5 pb-safe shadow-2xl translate-y-full space-y-4">
-      <div class="w-12 h-1.5 bg-slate-200 rounded-full mx-auto -mt-1"></div>
+    <div id="entryBackdrop" onclick="closeEntryModal()" class="sheet-backdrop absolute inset-0 bg-slate-900/60 backdrop-blur-[2px] opacity-0"></div>
+    <div id="entryPanel" class="sheet-panel relative w-full max-w-lg bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 rounded-t-3xl p-5 pb-safe shadow-2xl translate-y-full space-y-4">
+      <div class="w-12 h-1.5 bg-slate-200 dark:bg-slate-700 rounded-full mx-auto -mt-1"></div>
       <div class="flex items-center justify-between">
         <div>
-          <h3 id="modalTitle" class="text-base font-extrabold text-slate-900">تۆمارکردنی نوێ</h3>
-          <p id="modalSubtitle" class="text-xs text-slate-500">حساباتی سەرەکی</p>
+          <h3 id="modalTitle" class="text-base font-extrabold text-slate-900 dark:text-white">تۆمارکردنی پارەی نوێ</h3>
+          <p id="modalSubtitle" class="text-xs text-slate-500 dark:text-slate-400">گروپ</p>
         </div>
-        <button onclick="closeEntryModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+        <button onclick="closeEntryModal()" class="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-300 font-bold">✕</button>
       </div>
 
       <form id="entryForm" onsubmit="saveEntryForm(event)" class="space-y-3.5">
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1.5">بڕی پارە (هاتوو)</label>
-          <input id="modalAmount" type="number" step="any" min="0" inputmode="decimal" required placeholder="0" class="w-full h-16 bg-slate-50 border-2 border-slate-200 focus:border-teal-600 focus:bg-white rounded-2xl px-4 text-3xl font-extrabold text-center text-slate-900 tabular-nums outline-none transition" />
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">بڕی پارە (هاتوو)</label>
+          <input id="modalAmount" type="number" step="any" min="0" inputmode="decimal" required placeholder="0" class="w-full h-16 bg-slate-50 dark:bg-slate-800 border-2 border-slate-200 dark:border-slate-700 focus:border-teal-600 focus:bg-white dark:focus:bg-slate-800 rounded-2xl px-4 text-3xl font-extrabold text-center text-slate-900 dark:text-white tabular-nums outline-none transition" />
         </div>
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-600 mb-1">بەروار</label>
-            <input id="modalDate" type="date" required class="w-full h-12 bg-slate-50 border border-slate-200 focus:border-teal-600 rounded-xl px-3 text-sm font-medium outline-none" />
+            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">بەروار</label>
+            <input id="modalDate" type="date" required class="w-full h-12 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-teal-600 rounded-xl px-3 text-sm font-medium text-slate-900 dark:text-white outline-none" />
           </div>
           <div class="flex flex-col justify-end">
-            <label class="h-12 flex items-center justify-center gap-2 cursor-pointer select-none bg-amber-50 border border-amber-200 rounded-xl px-3 text-xs font-bold text-amber-800">
+            <label class="h-12 flex items-center justify-center gap-2 cursor-pointer select-none bg-amber-50 dark:bg-amber-900/30 border border-amber-200 dark:border-amber-700/60 rounded-xl px-3 text-xs font-bold text-amber-800 dark:text-amber-300">
               <input id="modalClosed" type="checkbox" class="w-4 h-4 accent-amber-600 rounded" />
               <span>داخراوە</span>
             </label>
@@ -347,8 +321,8 @@
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-600 mb-1">تێبینی (ئارەزوومەندانە)</label>
-          <input id="modalNote" type="text" placeholder="تێبینی بنووسە..." class="w-full h-12 bg-slate-50 border border-slate-200 focus:border-teal-600 rounded-xl px-3.5 text-sm outline-none" />
+          <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1">تێبینی (ئارەزوومەندانە)</label>
+          <input id="modalNote" type="text" placeholder="تێبینی بنووسە..." class="w-full h-12 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 focus:border-teal-600 rounded-xl px-3.5 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 outline-none" />
         </div>
 
         <button type="submit" class="w-full h-14 bg-teal-600 hover:bg-teal-500 active:scale-[0.99] text-white text-base font-extrabold rounded-2xl shadow-md transition">
@@ -358,30 +332,48 @@
     </div>
   </div>
 
-  <!-- ==================== RESET CONFIRMATION MODAL ==================== -->
-  <div id="resetModal" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-sm w-full p-5 shadow-2xl space-y-4">
-      <h3 class="text-base font-extrabold text-slate-900">دڵنیایت لە سڕینەوەی هەموو داتاکان؟</h3>
-      <p class="text-xs text-slate-600 leading-relaxed">
-        هەموو تۆمارەکان دەسڕێنەوە و دەگەڕێنەوە سەر دۆخی سەرەتایی. باشترە پێشتر <strong>Backup</strong> داببەزێنیت.
-      </p>
-      <div class="grid grid-cols-2 gap-2.5">
-        <button onclick="closeResetModal()" class="h-11 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">پاشگەزبوونەوە</button>
-        <button onclick="executeReset()" class="h-11 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold">بەڵێ، بیسڕەوە</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
+  <div id="toast" class="no-print fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold px-4 py-2.5 rounded-full shadow-xl opacity-0 -translate-y-2 pointer-events-none transition-all duration-300">
     خەزن کرا ✓
   </div>
 
   <script>
     const STORAGE_KEY = 'horaz_hesabat_2026_v1';
-    let currentView = 'dashboard'; // 'dashboard' | 'main' | 'clients' | 'settings' | 'client_X'
-    let modalTargetSheet = 'main';
+    const THEME_KEY = 'horaz_hesabat_theme';
+    let currentView = 'dashboard'; // 'dashboard' | 'clients' | 'client_X'
+    let pendingDelete = null; // { clientId, entryId }
 
+    // ---------- Theme (Dark / Light Mode) ----------
+    function applyTheme(isDark) {
+      const html = document.documentElement;
+      const sun = document.getElementById('sunIcon');
+      const moon = document.getElementById('moonIcon');
+      if (isDark) {
+        html.classList.add('dark');
+        if (sun) sun.classList.remove('hidden');
+        if (moon) moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+      }
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(THEME_KEY);
+      const isDark = saved === 'dark';
+      applyTheme(isDark);
+    }
+
+    function toggleTheme() {
+      const isDark = !document.documentElement.classList.contains('dark');
+      applyTheme(isDark);
+      try {
+        localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    // ---------- Helpers ----------
     function getTodayISO() {
       const now = new Date();
       return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
@@ -395,7 +387,7 @@
       const today = getTodayISO();
       const clients = [];
       for (let i = 1; i <= 20; i++) {
-        let name = `کڕیار ${i}`;
+        let name = `گروپی ${i}`;
         let entries = [];
         if (i === 1) entries.push({ id: cryptoId(), date: today, amount: 50, note: '', closed: false });
         if (i === 2) entries.push({ id: cryptoId(), date: today, amount: 60, note: '', closed: false });
@@ -405,25 +397,16 @@
         }
         clients.push({ id: `client_${i}`, name, entries });
       }
-      return {
-        main: {
-          title: 'حسابات',
-          subtitle: 'مانگی دوانزە و دوو 2026',
-          entries: [
-            { id: cryptoId(), date: today, amount: 500, note: 'نموونەی مامەڵەی ١', closed: true },
-            { id: cryptoId(), date: today, amount: 300, note: 'نموونەی مامەڵەی ٢', closed: true }
-          ]
-        },
-        clients
-      };
+      return { clients };
     }
-
-    let appData = loadData();
 
     function loadData() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return JSON.parse(raw);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.clients)) return parsed;
+        }
       } catch (e) {
         console.error(e);
       }
@@ -432,9 +415,11 @@
       return fresh;
     }
 
+    let appData = loadData();
+
     function saveData(data = appData) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ clients: data.clients }));
       } catch (e) {
         showToast('کێشە لە خەزنکردن!');
       }
@@ -469,16 +454,15 @@
       }, 2000);
     }
 
-    function getSheetById(id) {
-      if (id === 'main') return appData.main;
+    function getClientById(id) {
       return appData.clients.find(c => c.id === id);
     }
 
+    // ---------- Navigation ----------
     function navigateTo(view) {
       currentView = view;
 
-      // Hide all sections
-      ['view-dashboard', 'view-clients', 'view-sheet', 'view-settings'].forEach(id => {
+      ['view-dashboard', 'view-clients', 'view-sheet'].forEach(id => {
         document.getElementById(id).classList.add('hidden');
       });
 
@@ -492,46 +476,34 @@
         const tab = btn.getAttribute('data-tab');
         const isActive = (tab === view) || (tab === 'clients' && view.startsWith('client_'));
         btn.classList.toggle('text-teal-600', isActive);
-        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('dark:text-teal-400', isActive);
+        btn.classList.toggle('text-slate-500', !isActive);
+        btn.classList.toggle('dark:text-slate-400', !isActive);
       });
 
       if (view === 'dashboard') {
         document.getElementById('view-dashboard').classList.remove('hidden');
         backBtn.classList.add('hidden');
-        fab.classList.remove('hidden');
-        titleEl.textContent = 'داشبۆرد';
-        subEl.textContent = 'حسابات و ٢٠ کڕیار • 2026';
+        fab.classList.add('hidden');
+        titleEl.textContent = 'حساباتی گروپەکانی واتسئەپ';
+        subEl.textContent = '٢٠ گروپ • 2026';
         renderDashboard();
       } else if (view === 'clients') {
         document.getElementById('view-clients').classList.remove('hidden');
         backBtn.classList.add('hidden');
         fab.classList.add('hidden');
-        titleEl.textContent = 'کڕیاران (٢٠)';
-        subEl.textContent = 'کرتە بکە بۆ کردنەوەی حسابی کڕیار';
+        titleEl.textContent = 'گروپەکانی واتسئەپ';
+        subEl.textContent = 'کرتە بکە بۆ کردنەوەی حسابی گروپ';
         renderClientsView();
-      } else if (view === 'settings') {
-        document.getElementById('view-settings').classList.remove('hidden');
-        backBtn.classList.add('hidden');
-        fab.classList.add('hidden');
-        titleEl.textContent = 'ڕێکخستن';
-        subEl.textContent = 'پاشەکەوتکردن و گەڕاندنەوەی داتا';
-      } else if (view === 'main') {
-        document.getElementById('view-sheet').classList.remove('hidden');
-        backBtn.classList.add('hidden');
-        fab.classList.remove('hidden');
-        titleEl.textContent = 'حسابات';
-        subEl.textContent = 'مانگی دوانزە و دوو 2026';
-        renderSheetView('main');
       } else {
-        // Individual client sheet
-        const client = getSheetById(view);
+        const client = getClientById(view);
         if (!client) return navigateTo('clients');
         document.getElementById('view-sheet').classList.remove('hidden');
         backBtn.classList.remove('hidden');
         fab.classList.remove('hidden');
         titleEl.textContent = client.name;
-        subEl.textContent = 'تۆماری حسابی کڕیار';
-        renderSheetView(view);
+        subEl.textContent = 'تۆماری حسابی گروپ';
+        renderClientSheet(view);
       }
 
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -542,39 +514,37 @@
       else navigateTo('dashboard');
     }
 
+    // ---------- Rendering ----------
     function renderDashboard() {
-      const mainTotal = sumEntries(appData.main.entries);
       const clientsTotal = appData.clients.reduce((acc, c) => acc + sumEntries(c.entries), 0);
-      const grandTotal = mainTotal + clientsTotal;
-
-      document.getElementById('dashGrandTotal').textContent = formatNum(grandTotal);
-      document.getElementById('dashMainTotal').textContent = formatNum(mainTotal);
-      document.getElementById('dashClientsTotal').textContent = formatNum(clientsTotal);
-      document.getElementById('printDateDashboard').textContent = `بەروار: ${getTodayISO()} | کۆی گشتی: ${formatNum(grandTotal)}`;
-
+      const totalTxCount = appData.clients.reduce((acc, c) => acc + c.entries.length, 0);
       const active = appData.clients
         .map(c => ({ ...c, total: sumEntries(c.entries) }))
         .filter(c => c.total > 0)
         .sort((a, b) => b.total - a.total);
 
+      document.getElementById('dashGrandTotal').textContent = formatNum(clientsTotal);
+      document.getElementById('dashActiveCount').textContent = active.length;
+      document.getElementById('dashTotalTxCount').textContent = totalTxCount;
+      document.getElementById('printDateDashboard').textContent = `بەروار: ${getTodayISO()} | کۆی گشتی: ${formatNum(clientsTotal)}`;
       document.getElementById('activeClientsBadge').textContent = `${active.length} چالاک`;
-      const listEl = document.getElementById('dashActiveClientsList');
 
+      const listEl = document.getElementById('dashActiveClientsList');
       if (active.length === 0) {
-        listEl.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-5 text-center text-xs text-slate-400">هیچ کڕیارێکی چالاک نییە</div>`;
+        listEl.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 text-center text-xs text-slate-400">هیچ گروپێکی چالاک نییە</div>`;
       } else {
         listEl.innerHTML = active.map(c => `
-          <div onclick="navigateTo('${c.id}')" class="print-card cursor-pointer bg-white hover:border-teal-500 active:scale-[0.99] border border-slate-200 rounded-2xl px-4 py-3.5 shadow-sm flex items-center justify-between transition">
+          <div onclick="navigateTo('${c.id}')" class="print-card cursor-pointer bg-white dark:bg-slate-900 hover:border-teal-500 active:scale-[0.99] border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3.5 shadow-sm flex items-center justify-between transition">
             <div class="flex items-center gap-3 min-w-0">
-              <div class="w-10 h-10 rounded-full bg-teal-50 text-teal-700 font-extrabold text-sm flex items-center justify-center shrink-0">
+              <div class="w-10 h-10 rounded-full bg-teal-50 dark:bg-teal-900/40 text-teal-700 dark:text-teal-300 font-extrabold text-sm flex items-center justify-center shrink-0">
                 ${escapeHtml(c.name.slice(0, 1))}
               </div>
               <div class="min-w-0">
-                <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(c.name)}</p>
-                <p class="text-[11px] text-slate-400">${c.entries.length} مامەڵە</p>
+                <p class="text-sm font-bold text-slate-900 dark:text-white print-text-dark truncate">${escapeHtml(c.name)}</p>
+                <p class="text-[11px] text-slate-400 print-text-muted">${c.entries.length} مامەڵە</p>
               </div>
             </div>
-            <p class="text-base font-extrabold text-emerald-700 tabular-nums shrink-0">${formatNum(c.total)}</p>
+            <p class="text-base font-extrabold text-emerald-700 dark:text-emerald-400 print-text-dark tabular-nums shrink-0">${formatNum(c.total)}</p>
           </div>
         `).join('');
       }
@@ -590,116 +560,98 @@
 
       const container = document.getElementById('clientsListContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-slate-200 rounded-2xl p-8 text-center text-xs text-slate-400">هیچ کڕیارێک نەدۆزرایەوە</div>`;
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-8 text-center text-xs text-slate-400">هیچ گروپێک نەدۆزرایەوە</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(c => {
         const isActive = c.total > 0;
         return `
-          <div onclick="navigateTo('${c.id}')" class="print-card cursor-pointer bg-white hover:border-teal-500 active:scale-[0.99] border border-slate-200 rounded-2xl px-4 py-3.5 shadow-sm flex items-center justify-between gap-2 transition">
+          <div onclick="navigateTo('${c.id}')" class="print-card cursor-pointer bg-white dark:bg-slate-900 hover:border-teal-500 active:scale-[0.99] border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-3.5 shadow-sm flex items-center justify-between gap-2 transition">
             <div class="flex items-center gap-3 min-w-0">
-              <span class="w-8 h-8 rounded-xl bg-slate-100 text-slate-600 text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">${c.num}</span>
+              <span class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0 tabular-nums">${c.num}</span>
               <div class="min-w-0">
-                <p class="text-sm font-bold text-slate-900 truncate">${escapeHtml(c.name)}</p>
-                <span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${isActive ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-400'}">
+                <p class="text-sm font-bold text-slate-900 dark:text-white print-text-dark truncate">${escapeHtml(c.name)}</p>
+                <span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                  isActive
+                    ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300'
+                    : 'bg-slate-100 dark:bg-slate-800 text-slate-400'
+                }">
                   ${isActive ? 'چالاک' : 'بەتاڵ'}
                 </span>
               </div>
             </div>
             <div class="text-left shrink-0">
-              <p class="text-base font-extrabold tabular-nums ${isActive ? 'text-slate-900' : 'text-slate-300'}">${formatNum(c.total)}</p>
-              <p class="text-[10px] text-slate-400">${c.entries.length} تۆمار</p>
+              <p class="text-base font-extrabold tabular-nums ${isActive ? 'text-slate-900 dark:text-white print-text-dark' : 'text-slate-300 dark:text-slate-600'}">${formatNum(c.total)}</p>
+              <p class="text-[10px] text-slate-400 print-text-muted">${c.entries.length} تۆمار</p>
             </div>
           </div>
         `;
       }).join('');
     }
 
-    function renderSheetView(sheetId) {
-      const isMain = sheetId === 'main';
-      const sheetObj = getSheetById(sheetId);
-      if (!sheetObj) return;
+    function renderClientSheet(clientId) {
+      const client = getClientById(clientId);
+      if (!client) return;
 
-      const nameBox = document.getElementById('clientNameBox');
-      const summaryCard = document.getElementById('sheetSummaryCard');
+      document.getElementById('clientNameInput').value = client.name;
+      const total = sumEntries(client.entries);
+      const closedDays = new Set(client.entries.filter(r => r.closed).map(r => r.date)).size;
+
+      document.getElementById('printSheetTitle').textContent = `حسابی گروپ: ${client.name}`;
+      document.getElementById('printSheetMeta').textContent = `کۆی گشتی: ${formatNum(total)} | ڕۆژە داخراوەکان: ${closedDays} | بەروار: ${getTodayISO()}`;
+
+      document.getElementById('sheetSummaryCard').innerHTML = `
+        <div class="flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-medium text-slate-500 dark:text-slate-400 print-text-muted">کۆی گشتی حسابی ${escapeHtml(client.name)}</p>
+            <p class="text-3xl font-extrabold text-emerald-700 dark:text-emerald-400 print-text-dark mt-0.5 tabular-nums">${formatNum(total)}</p>
+          </div>
+          <div class="text-left shrink-0">
+            <span class="inline-block text-xs font-bold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-3 py-1.5 rounded-full">
+              ${closedDays} ڕۆژی داخراو
+            </span>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('sheetCountBadge').textContent = `${client.entries.length} تۆمار`;
+
       const listEl = document.getElementById('transactionsList');
       const emptyEl = document.getElementById('transactionsEmpty');
 
-      if (isMain) {
-        nameBox.classList.add('hidden');
-        const mainTotal = sumEntries(appData.main.entries);
-        const clientsTotal = appData.clients.reduce((acc, c) => acc + sumEntries(c.entries), 0);
-        const grandTotal = mainTotal + clientsTotal;
-
-        document.getElementById('printSheetTitle').textContent = 'حسابات (سەرەکی) - 2026';
-        document.getElementById('printSheetMeta').textContent = `حسابات: ${formatNum(mainTotal)} | ٢٠ کڕیارەکە: ${formatNum(clientsTotal)} | کۆی گشتی: ${formatNum(grandTotal)}`;
-
-        summaryCard.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs font-medium text-slate-500">کۆی گشتی (حسابات + کڕیاران)</p>
-              <p class="text-2xl font-extrabold text-slate-900 mt-0.5 tabular-nums">${formatNum(grandTotal)}</p>
-            </div>
-            <div class="text-left">
-              <p class="text-[11px] text-slate-500">حسابات: <strong class="text-slate-800 tabular-nums">${formatNum(mainTotal)}</strong></p>
-              <p class="text-[11px] text-slate-500 mt-0.5">کڕیاران: <strong class="text-teal-700 tabular-nums">${formatNum(clientsTotal)}</strong></p>
-            </div>
-          </div>
-        `;
-      } else {
-        nameBox.classList.remove('hidden');
-        document.getElementById('clientNameInput').value = sheetObj.name;
-        const total = sumEntries(sheetObj.entries);
-
-        document.getElementById('printSheetTitle').textContent = `حسابی کڕیار: ${sheetObj.name}`;
-        document.getElementById('printSheetMeta').textContent = `کۆی گشتی: ${formatNum(total)} | بەروار: ${getTodayISO()}`;
-
-        summaryCard.innerHTML = `
-          <div class="flex items-center justify-between">
-            <div>
-              <p class="text-xs font-medium text-slate-500">کۆی گشتی حسابی ${escapeHtml(sheetObj.name)}</p>
-              <p class="text-2xl font-extrabold text-emerald-700 mt-0.5 tabular-nums">${formatNum(total)}</p>
-            </div>
-            <span class="text-xs font-bold bg-emerald-50 text-emerald-700 px-3 py-1.5 rounded-full">ئۆتۆماتیکی</span>
-          </div>
-        `;
-      }
-
-      document.getElementById('sheetCountBadge').textContent = `${sheetObj.entries.length} تۆمار`;
-
-      if (sheetObj.entries.length === 0) {
+      if (client.entries.length === 0) {
         listEl.innerHTML = '';
         emptyEl.classList.remove('hidden');
       } else {
         emptyEl.classList.add('hidden');
-        listEl.innerHTML = sheetObj.entries.map((row, idx) => {
-          const daySum = row.closed ? sumByDate(sheetObj.entries, row.date) : null;
+        listEl.innerHTML = client.entries.map((row, idx) => {
+          const daySum = row.closed ? sumByDate(client.entries, row.date) : null;
           return `
-            <div class="print-card bg-white border ${row.closed ? 'border-amber-200' : 'border-slate-200'} rounded-2xl p-4 shadow-sm space-y-2.5">
+            <div class="print-card bg-white dark:bg-slate-900 border ${row.closed ? 'border-amber-300 dark:border-amber-700/70' : 'border-slate-200 dark:border-slate-800'} rounded-2xl p-4 shadow-sm space-y-2.5">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <p class="text-xl font-extrabold ${row.closed ? 'text-emerald-700' : 'text-slate-900'} tabular-nums leading-none">
+                  <p class="text-xl font-extrabold ${row.closed ? 'text-emerald-700 dark:text-emerald-400' : 'text-slate-900 dark:text-white'} print-text-dark tabular-nums leading-none">
                     ${formatNum(row.amount)}
                   </p>
-                  <p class="text-xs font-medium text-slate-400 mt-1.5 tabular-nums">${escapeHtml(row.date)} • #${idx + 1}</p>
+                  <p class="text-xs font-medium text-slate-400 print-text-muted mt-1.5 tabular-nums">${escapeHtml(row.date)} • #${idx + 1}</p>
                 </div>
-                <button onclick="toggleClosed('${sheetId}', '${row.id}')" class="min-h-[34px] px-3 rounded-full text-xs font-bold transition active:scale-95 ${
+                <button onclick="toggleClosed('${clientId}', '${row.id}')" class="min-h-[34px] px-3 rounded-full text-xs font-bold transition active:scale-95 ${
                   row.closed
-                    ? 'badge-closed bg-amber-100 text-amber-800 border border-amber-300'
-                    : 'badge-open bg-slate-100 text-slate-600 border border-slate-200'
+                    ? 'badge-closed bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-700'
+                    : 'badge-open bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700'
                 }">
                   ${row.closed ? 'داخراوە' : 'کراوەیە'}
                 </button>
               </div>
 
-              ${row.note ? `<p class="text-xs font-medium text-slate-700 bg-slate-50 rounded-xl px-3 py-2">${escapeHtml(row.note)}</p>` : ''}
+              ${row.note ? `<p class="text-xs font-medium text-slate-700 dark:text-slate-200 print-text-dark bg-slate-50 dark:bg-slate-800 rounded-xl px-3 py-2">${escapeHtml(row.note)}</p>` : ''}
 
-              <div class="flex items-center justify-between pt-1 border-t border-slate-100">
-                <div class="text-xs font-semibold text-slate-500">
-                  ${row.closed ? `کۆی ئەو ڕۆژە: <span class="text-emerald-700 font-extrabold tabular-nums">${formatNum(daySum)}</span>` : 'بۆ هەژمارکردنی کۆی ڕۆژ، دایبخە'}
+              <div class="flex items-center justify-between pt-1 border-t border-slate-100 dark:border-slate-800">
+                <div class="text-xs font-semibold text-slate-500 dark:text-slate-400 print-text-muted">
+                  ${row.closed ? `کۆی ئەو ڕۆژە: <span class="text-emerald-700 dark:text-emerald-400 print-text-dark font-extrabold tabular-nums">${formatNum(daySum)}</span>` : 'بۆ هەژمارکردنی کۆی ڕۆژ، دایبخە'}
                 </div>
-                <button onclick="deleteEntry('${sheetId}', '${row.id}')" class="no-print min-w-[36px] min-h-[36px] rounded-xl text-rose-500 hover:bg-rose-50 active:scale-90 flex items-center justify-center transition" aria-label="سڕینەوە">
+                <button onclick="deleteEntry('${clientId}', '${row.id}')" class="no-print min-w-[36px] min-h-[36px] rounded-xl text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-900/30 active:scale-90 flex items-center justify-center transition" aria-label="سڕینەوە">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                   </svg>
@@ -711,19 +663,14 @@
       }
     }
 
-    function handleFabClick() {
-      if (currentView === 'main' || currentView.startsWith('client_')) {
-        openAddModal(currentView);
-      } else {
-        openAddModal('main');
-      }
-    }
+    // ---------- Modal & Actions ----------
+    function openAddModal() {
+      if (!currentView.startsWith('client_')) return;
+      const client = getClientById(currentView);
+      if (!client) return;
 
-    function openAddModal(sheetId) {
-      modalTargetSheet = sheetId;
-      const obj = getSheetById(sheetId);
       document.getElementById('modalTitle').textContent = 'تۆمارکردنی پارەی نوێ';
-      document.getElementById('modalSubtitle').textContent = sheetId === 'main' ? 'حساباتی سەرەکی' : obj.name;
+      document.getElementById('modalSubtitle').textContent = client.name;
       document.getElementById('modalAmount').value = '';
       document.getElementById('modalDate').value = getTodayISO();
       document.getElementById('modalNote').value = '';
@@ -753,8 +700,8 @@
 
     function saveEntryForm(e) {
       e.preventDefault();
-      const obj = getSheetById(modalTargetSheet);
-      if (!obj) return;
+      const client = getClientById(currentView);
+      if (!client) return;
 
       const amount = parseFloat(document.getElementById('modalAmount').value);
       const date = document.getElementById('modalDate').value || getTodayISO();
@@ -763,40 +710,52 @@
 
       if (isNaN(amount) || amount < 0) return;
 
-      obj.entries.unshift({ id: cryptoId(), date, amount, note, closed });
+      client.entries.unshift({ id: cryptoId(), date, amount, note, closed });
       saveData();
       closeEntryModal();
-
-      if (currentView === 'dashboard') renderDashboard();
-      else renderSheetView(currentView);
+      renderClientSheet(currentView);
       showToast('خەزن کرا ✓');
     }
 
-    function toggleClosed(sheetId, entryId) {
-      const obj = getSheetById(sheetId);
-      if (!obj) return;
-      const row = obj.entries.find(r => r.id === entryId);
+    function toggleClosed(clientId, entryId) {
+      const client = getClientById(clientId);
+      if (!client) return;
+      const row = client.entries.find(r => r.id === entryId);
       if (!row) return;
       row.closed = !row.closed;
       saveData();
-      renderSheetView(sheetId);
+      renderClientSheet(clientId);
       showToast(row.closed ? 'داخرا ✓' : 'کرایەوە');
     }
 
-    function deleteEntry(sheetId, entryId) {
-      const obj = getSheetById(sheetId);
-      if (!obj) return;
-      obj.entries = obj.entries.filter(r => r.id !== entryId);
-      saveData();
-      renderSheetView(sheetId);
-      showToast('سڕایەوە');
+    function deleteEntry(clientId, entryId) {
+      pendingDelete = { clientId, entryId };
+      document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      pendingDelete = null;
+      document.getElementById('deleteConfirmModal').classList.add('hidden');
+    }
+
+    function confirmDeleteEntry() {
+      if (!pendingDelete) return;
+      const { clientId, entryId } = pendingDelete;
+      const client = getClientById(clientId);
+      if (client) {
+        client.entries = client.entries.filter(r => r.id !== entryId);
+        saveData();
+        renderClientSheet(clientId);
+        showToast('سڕایەوە');
+      }
+      closeDeleteModal();
     }
 
     function renameCurrentClient(newName) {
-      const obj = getSheetById(currentView);
-      if (!obj || currentView === 'main') return;
-      obj.name = newName.trim() || 'کڕیار';
-      document.getElementById('headerTitle').textContent = obj.name;
+      const client = getClientById(currentView);
+      if (!client) return;
+      client.name = newName.trim() || 'گروپ';
+      document.getElementById('headerTitle').textContent = client.name;
       saveData();
     }
 
@@ -804,57 +763,8 @@
       window.print();
     }
 
-    function exportJSONBackup() {
-      const blob = new Blob([JSON.stringify(appData, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `hesabat_2026_backup_${getTodayISO()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('فایلی Backup دابەزی ✓');
-    }
-
-    function importJSONBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (parsed && parsed.main && Array.isArray(parsed.clients)) {
-            appData = parsed;
-            saveData();
-            navigateTo('dashboard');
-            showToast('Backup گەڕێندرایەوە ✓');
-          } else {
-            showToast('فایلەکە دروست نییە!');
-          }
-        } catch {
-          showToast('هەڵە لە خوێندنەوەی فایل!');
-        }
-      };
-      reader.readAsText(file);
-      event.target.value = '';
-    }
-
-    function openResetModal() {
-      document.getElementById('resetModal').classList.remove('hidden');
-    }
-
-    function closeResetModal() {
-      document.getElementById('resetModal').classList.add('hidden');
-    }
-
-    function executeReset() {
-      appData = createInitialData();
-      saveData();
-      closeResetModal();
-      navigateTo('dashboard');
-      showToast('داتاکان گەڕێندرانەوە سەرەتا');
-    }
-
-    // Start app on Dashboard
+    // Initialize Theme & Start App
+    initTheme();
     navigateTo('dashboard');
   </script>
 </body>
