@@ -3,12 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>مەلزەمەی پەروەردەی مەدەنی - تەواوی دەفتەر</title>
+  <title>مەلزەمەی Java & Swing - پوختەی دەفتەر</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Noto Sans Arabic', sans-serif;
+    }
+    .code-font {
+      font-family: 'Fira Code', monospace;
+      direction: ltr;
+      unicode-bidi: isolate;
     }
     @media print {
       body {
@@ -34,9 +39,9 @@
     <!-- Header -->
     <header class="bg-[#233E44] text-white rounded-2xl p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
       <div>
-        <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر (٤ لاپەڕە)</span>
-        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی پەروەردەی مەدەنی</h1>
-        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە، پرسیار و نیشانەکانی (H، H+B، هەڵبژاردن، ژماردن، نووسین)</p>
+        <span class="bg-white/15 text-xs font-bold px-3 py-1 rounded-full tracking-wide">پوختەی وانەکان • تێبینییەکانی دەفتەر (٢ لاپەڕە)</span>
+        <h1 class="text-2xl sm:text-3xl font-extrabold mt-2">مەلزەمەی <span class="code-font">Java & Swing</span></h1>
+        <p class="text-slate-200 mt-1 text-sm sm:text-base">ڕێکخراوە بەپێی سەرجەم نووسین، پێناسە، خاڵبەندی و تێبینییەکانی ناو دەفتەرەکەت</p>
       </div>
       <button onclick="window.print()" class="no-print bg-white text-[#233E44] hover:bg-slate-100 font-bold py-2.5 px-5 rounded-xl shadow transition flex items-center gap-2 text-sm cursor-pointer shrink-0">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -46,199 +51,155 @@
       </button>
     </header>
 
-    <!-- Section 1: Page 1 (11259.jpg) - Concept, Definition & Q&A -->
+    <!-- Section 1: Java & GUI (11290.jpg) -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. چەمک و پێناسەی پەروەردەی مەدەنی</span>
-      </div>
-      <div class="p-6 pt-3 space-y-3.5 text-sm sm:text-base leading-relaxed">
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200">
-          <strong class="text-[#233E44]">• چەمکی پەروەردەی مەدەنی:</strong>
-          لە فەرهەنگی کوردیدا بە <span class="font-bold text-[#233E44]">(پەروەردەی شارستانی)</span> دێت.
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• پێناسەی پەروەردەی مەدەنی:</strong>
-            ئەو زانستەیە کە وا پەیوەندی هاوڵاتی بە ژینگەی کۆمەڵایەتی گرێ دەدات، کە ئەمەش دەبێتە هۆی دروستبوونی سیستەم و ڕێسا و ئەرک و ماف لە نێوان خودی تاکەکانی کۆمەڵگا.
-          </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین</span>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
-          <div><strong class="text-[#233E44]">پ/</strong> پەروەردەی مەدەنی خەڵکانێک ئامادە دەکات بۆ ئەوەی ڕۆڵێکی کاریگەریان هەبێت لە؟</div>
-          <div class="flex items-center justify-between">
-            <div><strong class="text-emerald-800">و/</strong> لە <span class="font-bold underline decoration-amber-600">ژیانی سیاسی</span> وڵاتەکەی.</div>
-            <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2 py-0.5 rounded-full">H</span>
-          </div>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
-          <div><strong class="text-[#233E44]">پ/</strong> «ئەگەر ئازادی و یەکسانی شێوەیەکی بنەڕەتی لە دیموکراسیدا هەبێت ئەو کاتەی هەموو کەس بە یەکسانی بەشداری حوکم دەکات» وتەی کێیە؟</div>
-          <div><strong class="text-emerald-800">و/</strong> <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-300">ئەرستۆ</span></div>
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            پەروەردەی مەدەنی لە کۆمەڵگای دیموکراسی بایەخ دەدات بە بڵاوکردنەوەی چەمکی ڕێساکانی <span class="font-bold underline decoration-amber-600">دیموکراسی</span>.
-          </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">هەڵبژاردن</span>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            لە هەموو بوارەکاندا نابێت بە هیچ شێوەیەک پەروەردەی مەدەنی <span class="font-bold text-rose-800 underline decoration-rose-500">خەیاڵی</span> بێت.
-          </div>
-          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H</span>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
-          <div><strong class="text-[#233E44]">پ/</strong> پەروەردەی مەدەنی پشت بە چی دەبەستێت؟</div>
-          <div><strong class="text-emerald-800">و/</strong> پشت بە <span class="font-bold text-emerald-900">واقیعیەتی ڕۆژانە</span> دەبەستێت.</div>
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            هاوبەشیکردن لە <span class="font-bold underline decoration-amber-600">ژیانی سیاسی</span> گرنگە بۆ کاری دیموکراتیزەکردنی کۆمەڵگا.
-          </div>
-          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 2: Page 2 (11260.jpg) - Rights, Responsibilities & Research -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. ماف و بەرپرسیارێتییەکان و توێژینەوەکەی ستیانفۆرد</span>
-      </div>
-      <div class="p-6 pt-3 space-y-3 text-sm sm:text-base leading-relaxed">
-        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
-          <div class="text-xs font-bold text-amber-800 bg-amber-100 inline-block px-2.5 py-0.5 rounded-full">هەڵبژاردن:</div>
-          <div class="bg-white p-3 rounded-lg border border-slate-200">
-            <strong class="text-[#233E44]">• مافی کەسی:</strong>
-            ئازادی بیرکردنەوە و ویژدان و دەربڕین و ئینتیماکردن و لەگەڵ بوونی ئازادی هەڵبژاردنی نیشتەجێبوون و جوڵانەوە و سەفەرکردن.
-          </div>
-          <div class="bg-white p-3 rounded-lg border border-slate-200">
-            <strong class="text-[#233E44]">• مافی سیاسی:</strong>
-            ئازادی بیروڕا دەربڕین و کۆبوونەوە و ئینتیمای سیاسی و ڕێکخراوی و سەندیکایی و لەگەڵ بوونی مافی هەڵبژاردن و دەنگدان.
-          </div>
-          <div class="bg-white p-3 rounded-lg border border-slate-200">
-            <strong class="text-[#233E44]">• مافی ئابووری:</strong>
-            مافی موڵکایەتی گواستراوە و جێگیر و هەڵبژاردنی پیشە و گۆڕینی شوێنی کارکردن و کاری گونجاو.
-          </div>
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• بەرپرسیارێتی مەدەنی:</strong>
-            وەک پابەندبوون بە یاسایەکان و زانینی پرسە گشتییەکان، باجدان و هەڵبژاردن.
-          </div>
-          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• بەرپرسیارێتی تایبەتی:</strong>
-            وەک بایەخدان بە خودی خۆت و گرنگیدان بە خێزان و بایەخی تایبەتی بە پەروەردە و فێرکردنی منداڵان.
-          </div>
-          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
-        </div>
-
-        <div class="bg-[#ECEEEB] p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• بەرنامەی نافەرمی:</strong>
-            جۆرێکە لە فێربوون لە ڕێگەی چالاکییەوە خوێندکاران فێری دەبن.
-          </div>
-          <span class="bg-indigo-100 text-indigo-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">H + B</span>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
-          <div><strong class="text-[#233E44]">پ/</strong> ئامرازێکە مهارەتی گەورەیە بۆ بەدەستهێنانی پلەیەکی بەرزی خوێندن و باوەڕبەخۆبوون؟</div>
-          <div><strong class="text-emerald-800">و/</strong> بەرنامەی نافەرمی</div>
-        </div>
-
-        <div class="bg-emerald-50/70 rounded-xl p-4 border border-emerald-200 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-emerald-950">دەرئەنجامی توێژینەوەی ڕیتشارد پرۆدی لە زانکۆی ستانفۆرد:</h3>
-            <span class="bg-emerald-200 text-emerald-950 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">هەڵبژاردن</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1 text-emerald-950">
-            <li>بە شێوەیەکی گشتی ئەو قوتابیانەی پەروەردەی مەدەنی دەخوێنن گیانی لێبوردەیی سیاسیان زیاترە.</li>
-            <li>دەکرێت بەهای لێبوردەیی فێربین لە ڕێگەی ئەزموونەکان.</li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Page 3 (11261.jpg) - Goals & Formal Learning -->
-    <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
-      <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٣. ئامانجەکانی پەروەردەی مەدەنی و فێربوونی فەرمی</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">١. جاڤا (Java) و ڕووکاری گرافیکی (GUI)</span>
       </div>
       <div class="p-6 pt-3 space-y-4 text-sm sm:text-base leading-relaxed">
         
         <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-[#233E44]">ئامانجی پەروەردەی مەدەنی لە قۆناغی سەرەتایی بریتییە لە چەند خاڵێکی سەرەکی وەک:</h3>
-            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">ژماردن</span>
-          </div>
-          <ol class="list-decimal list-inside space-y-1.5 text-slate-800">
-            <li>گەشەکردنی هەستی منداڵ بە کەسایەتی خۆی و ناسینی خۆی وەک قۆناغی منداڵێتی، ڕێزگرتنی خودی خۆی.</li>
-            <li>گەشەکردنی مەیل و هەستی ئینتیماکردن بۆ خێزان و بەرزڕاگرتنی ڕۆڵی کەسانی دەوروبەر.</li>
-            <li>چاندنی بەها مرۆڤایەتییەکان وەک: ڕاستگۆیی و دەستپاکی و بەرپرسیارێتی.</li>
-            <li>ڕێزگرتنی کەسانی دەوروبەر و قبوڵکردنی ڕای جیاوازی بەرامبەر.</li>
-          </ol>
-        </div>
-
-        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-bold text-[#233E44]">ئامانجەکانی پەروەردەی مەدەنی لە قۆناغەکانی ناوەندی و دواناوەندی:</h3>
-            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0">٤ خاڵ</span>
-          </div>
-          <ul class="list-disc list-inside space-y-1.5 text-slate-800">
-            <li>نەمانی ڕەگەزپەرستی لە نێوان مرۆڤایەتیدا.</li>
-            <li>ناساندنی فێربوو بە دامودەزگاکانی دەوڵەت.</li>
-            <li>ناساندنی فێربوو بە گرنگی هۆیەکانی ڕاگەیاندن و پەیوەندیکردن بۆ بڵاوبوونەوەی مەعریفە.</li>
-            <li>دەوڵەمەندکردنی خزمەتی فێربوو بە بوارەکانی تەندروستی و ژینگە.</li>
+          <h3 class="font-bold text-[#233E44]">جاڤا بۆ دوو جۆری ئەپڵیکەیشن بەکاردێت:</h3>
+          <ul class="space-y-2 text-slate-800">
+            <li class="bg-white p-3 rounded-lg border border-slate-200">
+              <strong class="code-font text-[#233E44]">Console application:</strong>
+              ئەو پڕۆگرامانەیە کە تەنها بە شێوەی <span class="code-font font-semibold">Input</span> و <span class="code-font font-semibold">Output</span> دەردەکەوێت لەسەر شاشەی کۆمپیوتەر.
+            </li>
+            <li class="bg-white p-3 rounded-lg border border-slate-200">
+              <strong class="code-font text-[#233E44]">Graphic user interface (GUI):</strong>
+              ئینتەرفەیسێکی دیجیتاڵییە بەکارهێنەر دەتوانێت بە گرافیکیانە کاربکات.
+            </li>
           </ul>
         </div>
 
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• پێناسەی فێربوونی فەرمی:</strong>
-            فێربوونی فەرمی دەستبەری تێگەیشتنی سەرەکی و واقیعی دەکات بۆ ژیانی مەدەنی و سیاسی و حکومی.
-          </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین</span>
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2">
+          <h3 class="font-bold text-[#233E44]">سوودەکانی جاڤا (Java):</h3>
+          <ul class="space-y-1.5 text-sm">
+            <li>• <strong class="code-font text-[#233E44]">Simple language:</strong> زمانێکی سادەیە.</li>
+            <li>• <strong class="code-font text-[#233E44]">Platform-independence:</strong> لەسەر کۆمپیوتەرە جیاوازەکان ڕەن دەبێت و کێشەی نییە.</li>
+          </ul>
         </div>
 
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 space-y-1">
-          <div><strong class="text-[#233E44]">پ/</strong> فێربوونی فەرمی تەرکیز لەسەر چی دەکات؟</div>
-          <div><strong class="text-emerald-800">و/</strong> <span class="font-bold bg-white px-2 py-0.5 rounded border border-slate-300">ماف و ئەرکەکانی هاوڵاتی</span></div>
+        <div class="bg-[#ECEEEB] rounded-xl p-4 border border-slate-200 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-bold text-[#233E44]">پ/ کام لەمانە تایبەتمەندی GUIـیە؟</h3>
+            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-0.5 rounded-full">٣ دانە بۆ خاڵ • پێناسە بۆ هەڵبژاردن</span>
+          </div>
+          <ul class="space-y-2 text-xs sm:text-sm">
+            <li class="bg-white p-2.5 rounded-lg border border-slate-200 flex justify-between items-center">
+              <span class="code-font font-bold text-[#233E44]">User-friendliness</span>
+              <span class="text-slate-700">بەکارهێنانی ئاسانە</span>
+            </li>
+            <li class="bg-white p-2.5 rounded-lg border border-slate-200 flex justify-between items-center">
+              <span class="code-font font-bold text-[#233E44]">Efficiency</span>
+              <span class="text-slate-700">خێرایە</span>
+            </li>
+            <li class="bg-white p-2.5 rounded-lg border border-slate-200 flex justify-between items-center">
+              <span class="code-font font-bold text-[#233E44]">Accessibility</span>
+              <span class="text-slate-700">بەدەستهێنانی / دەستپێگەیشتن ئاسانە</span>
+            </li>
+            <li class="bg-white p-2.5 rounded-lg border border-slate-200 flex justify-between items-center">
+              <span class="code-font font-bold text-[#233E44]">Clarity</span>
+              <span class="text-slate-700">زانیارییەکانی ڕوونە</span>
+            </li>
+            <li class="bg-white p-2.5 rounded-lg border border-slate-200 flex justify-between items-center">
+              <span class="code-font font-bold text-[#233E44]">Allows for multitasking</span>
+              <span class="text-slate-700">ڕێگە بە فرەکارکردن دەدات</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1">
+            <strong class="code-font text-[#233E44]">Event-driven:</strong>
+            <p class="text-slate-700 text-sm">هیچ شتێک ڕوونادات هەتا فەرمانێک نەنێردرێت بۆ <span class="code-font font-bold">Button</span>.</p>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-1.5">
+            <strong class="text-[#233E44] text-sm">ئەو ئێلیمێنتانەی کە پێویستن بۆ دروستکردنی ئەپڵیکەیشن لە GUI:</strong>
+            <ul class="list-disc list-inside code-font text-xs sm:text-sm font-semibold text-slate-800">
+              <li>AWT</li>
+              <li>Swing <span class="font-sans text-emerald-800 font-bold">(ئێمە ئەمە بەکاردەهێنین)</span></li>
+              <li>JavaFX</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Page 4 (11262.jpg) - Democratic Society & Responsibility -->
+    <!-- Section 2: Swing & Layout Managers (11291.jpg) -->
     <section class="page-card bg-white rounded-2xl shadow-sm border border-slate-300 overflow-hidden">
       <div class="px-6 pt-5 pb-2">
-        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٤. کۆمەڵگای دیموکراسی و بەرپرسیارێتی</span>
+        <span class="bg-[#233E44] text-white text-sm sm:text-base font-bold px-4 py-1.5 rounded-full">٢. Swing و ڕێکخەرەکانی شێواز (Layout Managers)</span>
       </div>
-      <div class="p-6 pt-3 space-y-3 text-sm sm:text-base leading-relaxed">
-        <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+      <div class="p-6 pt-3 space-y-4 text-sm sm:text-base leading-relaxed">
+        
+        <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 space-y-2">
           <div>
-            <strong class="text-[#233E44]">• کۆڵەکەکانی کۆمەڵگای دیموکراسی:</strong>
-            ئەو کۆمەڵگەیە کە تێیدا دەسەڵات لە ئیرادەی گەلەوە سەرچاوە دەگرێت و هاوڵاتی مافی بڕیاری تێدا هەیە.
+            <strong class="code-font text-[#233E44]">Swing:</strong>
+            <span class="text-slate-800"> بەشێکی گرنگی <span class="code-font font-bold">JFC</span>ـیە کە بەکاردێت بۆ دروستکردنی ئەپڵیکەیشن.</span>
           </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین یان هەڵبژاردن</span>
+          <div class="border-t border-slate-300 pt-2">
+            <h3 class="font-bold text-[#233E44] code-font text-sm mb-1.5">Why using Swing?</h3>
+            <ol class="list-decimal list-inside space-y-1 code-font text-xs sm:text-sm font-semibold text-slate-800">
+              <li>Platform-independent</li>
+              <li>Lightweight</li>
+              <li>Powerful components</li>
+            </ol>
+          </div>
         </div>
 
-        <div class="bg-[#ECEEEB] p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <strong class="text-[#233E44]">• بەرپرسیارێتی:</strong>
-            پابەندبوونی مرۆڤە لە جێبەجێکردنی ئەرکەکانی و پاراستنی مافی کەسانی تر.
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong class="code-font text-[#233E44] text-base">Layout Managers:</strong>
+              <p class="text-slate-700 text-xs sm:text-sm mt-0.5">بەکاردەهێنرێت بۆ دابەشکردن یان ڕێکخستنی کۆمپۆنێنتەکان بە شێوازێکی دیاریکراو.</p>
+            </div>
+            <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">٤ دانە بۆ خاڵبەندی • هەمووی هەڵبژاردن</span>
           </div>
-          <span class="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-full shrink-0">نووسین یان هەڵبژاردن</span>
+
+          <div class="grid grid-cols-1 gap-2.5">
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">BorderLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بەکاردێت بۆ ڕێکخستنی کۆمپۆنێنتەکان بە پێی ئاراستە.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">GridLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بەکاردێت بۆ ڕێکخستنی کۆمپۆنێنتەکان بە شێوەی <span class="code-font font-semibold">Column - Row</span>.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">FlowLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بەکاردێت بۆ ڕێکخستنی کۆمپۆنێنتەکان بە پێی ئەو ڕیزبەندییەی کە دایدەنێیت <span class="code-font font-semibold">(Left - Right - Center)</span>.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">BoxLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بەکاردێت بۆ ڕیزکردنی کۆمپۆنێنتەکان بە شێوەی ئاسۆیی و ستوونی <span class="code-font font-semibold">(X و Y)</span>.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">CardLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">کۆمپۆنێنتەکانمان بۆ ڕێک دەخات وەک بیرۆکەی فرەپەڕە.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">GridBagLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">ڕێکخستنی کۆمپۆنێنتەکان بەو شێوازەی کە خۆمان دەمانەوێت دایبێنین.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">NullLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بۆ ڕێکخستنی کۆمپۆنێنتەکان بە پێی ئەو شوێنەی کە دیاری دەکەین.</span>
+            </div>
+
+            <div class="bg-white p-3 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+              <strong class="code-font text-[#233E44]">OverlayLayout</strong>
+              <span class="text-slate-700 text-xs sm:text-sm">بەکاردێت بۆ ڕێکخستنی کۆمپۆنێنتەکان بە جۆرێک کە کۆمپۆنێنتێک لەسەر کۆمپۆنێنتێکی تر دابنێیت.</span>
+            </div>
+          </div>
         </div>
+
       </div>
     </section>
 
