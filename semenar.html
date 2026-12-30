@@ -1,0 +1,2091 @@
+```html
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Computer Adventure - Level 1 | سەرکێشی کۆمپیوتەر</title>
+
+  <!-- Google Fonts: Noto Sans Arabic for Kurdish Sorani & Fredoka for playful English headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            ku: ['"Noto Sans Arabic"', 'sans-serif'],
+            en: ['"Fredoka"', '"Noto Sans Arabic"', 'sans-serif'],
+          },
+          animation: {
+            'bounce-slow': 'bounce 2.2s infinite',
+            'wiggle': 'wiggle 0.4s ease-in-out',
+            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            'pulse-glow': 'pulseGlow 1.8s infinite',
+          },
+          keyframes: {
+            wiggle: {
+              '0%, 100%': { transform: 'rotate(-3deg)' },
+              '50%': { transform: 'rotate(3deg)' },
+            },
+            pop: {
+              '0%': { transform: 'scale(0.85)', opacity: '0.5' },
+              '100%': { transform: 'scale(1)', opacity: '1' },
+            },
+            pulseGlow: {
+              '0%, 100%': { boxShadow: '0 0 0 0 rgba(250, 204, 21, 0.7)' },
+              '50%': { boxShadow: '0 0 0 12px rgba(250, 204, 21, 0)' },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base typography and smooth transitions */
+    body {
+      font-family: 'Noto Sans Arabic', 'Fredoka', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+    html[dir="ltr"] body {
+      font-family: 'Fredoka', 'Noto Sans Arabic', sans-serif;
+    }
+
+    /* Tactile 3D Kid-Friendly Game Buttons */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22);
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    /* Blinking Insertion Point for Unit 3 Notepad */
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .insertion-point {
+      display: inline-block;
+      width: 3px;
+      height: 1.2em;
+      background-color: #2563eb;
+      vertical-align: middle;
+      animation: blinkCursor 0.9s infinite;
+    }
+
+    /* Confetti Canvas Overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.5); border-radius: 999px; }
+
+    /* Print styling for Certificate */
+    @media print {
+      body * { visibility: hidden; }
+      #certificate-printable, #certificate-printable * { visibility: visible; }
+      #certificate-printable {
+        position: fixed;
+        inset: 0;
+        margin: 0;
+        padding: 24px;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        box-shadow: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-sky-100 via-indigo-50 to-amber-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-300">
+
+  <!-- Confetti Overlay Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-slate-900/85 border-b border-sky-200 dark:border-slate-700 shadow-sm">
+    <div class="max-w-5xl mx-auto px-3 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand / Home Button -->
+      <button onclick="goHome()" class="flex items-center gap-2 text-start group focus:outline-none">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-500 text-white flex items-center justify-center text-xl shadow-md group-hover:scale-105 transition-transform">
+          💻
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base text-indigo-700 dark:text-sky-300" data-i18n="appTitle">سەرکێشی کۆمپیوتەر</div>
+          <div class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">Level 1 • Skills Plus</div>
+        </div>
+      </button>
+
+      <!-- Stats & Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Stars & XP Pill -->
+        <div class="hidden sm:flex items-center gap-2 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-200 px-3 py-1.5 rounded-full text-xs font-bold border border-amber-300 dark:border-amber-700">
+          <span>⭐ <span id="header-stars">0</span>/21</span>
+          <span class="opacity-40">|</span>
+          <span>⚡ <span id="header-xp">0</span> XP</span>
+        </div>
+
+        <!-- Language Toggle (Kurdish / English) -->
+        <button id="lang-toggle" onclick="toggleLanguage()" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-600 hover:to-teal-600 text-white font-bold text-xs sm:text-sm px-3 py-1.5 rounded-xl flex items-center gap-1">
+          <span>🌐</span>
+          <span id="lang-label">English</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button id="sound-toggle" onclick="toggleSound()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-base transition" title="Sound">
+          🔊
+        </button>
+
+        <!-- Dark Mode Toggle -->
+        <button id="theme-toggle" onclick="toggleTheme()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-base transition" title="Dark Mode">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app-root" class="max-w-5xl mx-auto px-3 sm:px-5 py-4 pb-16">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-11/12 max-w-md"></div>
+
+  <!-- Custom Modal (For Unit Complete, Reset Confirmation, Certificate) -->
+  <div id="modal-overlay" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div id="modal-box" class="bg-white dark:bg-slate-800 rounded-3xl shadow-2xl max-w-lg w-full p-6 border-2 border-indigo-200 dark:border-slate-700 animate-pop max-h-[90vh] overflow-y-auto">
+      <!-- Modal Content -->
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. STATE, LOCALSTORAGE & SOUND ENGINE (Web Audio API)
+       ========================================================================= */
+    const STORAGE_KEY = 'computer_adventure_l1_v1';
+
+    let state = {
+      lang: 'ku', // Default Kurdish Sorani
+      dark: false,
+      muted: false,
+      currentView: 'home', // 'home', 'unit1'..'unit7', 'boss'
+      progress: {
+        stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 },
+        xp: 0,
+        bossBest: 0,
+        childName: ''
+      }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.progress) state.progress = { ...state.progress, ...parsed.progress };
+          if (parsed.lang) state.lang = parsed.lang;
+          if (typeof parsed.dark === 'boolean') state.dark = parsed.dark;
+          if (typeof parsed.muted === 'boolean') state.muted = parsed.muted;
+        }
+      } catch (e) { console.warn('Storage load error:', e); }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lang: state.lang,
+          dark: state.dark,
+          muted: state.muted,
+          progress: state.progress
+        }));
+      } catch (e) { console.warn('Storage save error:', e); }
+      updateHeaderStats();
+    }
+
+    function awardUnitStars(unitId, starsEarned, xpBonus = 50) {
+      const prev = state.progress.stars[unitId] || 0;
+      if (starsEarned > prev) {
+        state.progress.stars[unitId] = starsEarned;
+      }
+      state.progress.xp += xpBonus;
+      saveProgress();
+    }
+
+    // Web Audio API Synthesizer (No external audio files needed)
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (state.muted) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'pop') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(880, now + 0.08);
+          gain.gain.setValueAtTime(0.18, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.1);
+        } else if (type === 'chime') {
+          [523.25, 659.25, 783.99].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.07);
+            gain.gain.setValueAtTime(0.16, now + i * 0.07);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.07 + 0.22);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.07); osc.stop(now + i * 0.07 + 0.23);
+          });
+        } else if (type === 'oops') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(240, now);
+          osc.frequency.linearRampToValueAtTime(170, now + 0.18);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(now); osc.stop(now + 0.21);
+        } else if (type === 'fanfare') {
+          [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.11);
+            gain.gain.setValueAtTime(0.2, now + i * 0.11);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.11 + 0.35);
+            osc.connect(gain); gain.connect(ctx.destination);
+            osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.36);
+          });
+        }
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       2. CONFETTI CELEBRATION ENGINE
+       ========================================================================= */
+    let confettiParticles = [];
+    let confettiRunning = false;
+
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const ctx = canvas.getContext('2d');
+      const colors = ['#f43f5e', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899'];
+
+      confettiParticles = Array.from({ length: 85 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 120,
+        r: 5 + Math.random() * 6,
+        d: 2 + Math.random() * 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        tilt: Math.random() * 10 - 5,
+        tiltSpeed: 0.05 + Math.random() * 0.1
+      }));
+
+      if (confettiRunning) return;
+      confettiRunning = true;
+
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        let active = 0;
+        confettiParticles.forEach(p => {
+          p.y += p.d;
+          p.x += Math.sin(p.tilt) * 1.5;
+          p.tilt += p.tiltSpeed;
+          if (p.y < canvas.height + 20) active++;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.roundRect(p.x, p.y, p.r, p.r * 0.6, 2);
+          ctx.fill();
+        });
+        if (active > 0) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          confettiRunning = false;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      animateConfetti();
+    }
+
+    /* =========================================================================
+       3. BILINGUAL DICTIONARY (Kurdish Sorani + English)
+       ========================================================================= */
+    const I18N = {
+      appTitle: { ku: 'سەرکێشی کۆمپیوتەر', en: 'Computer Adventure' },
+      backMap: { ku: 'گەڕانەوە بۆ نەخشە', en: 'Back to Map' },
+      nextStage: { ku: 'قۆناغی دواتر', en: 'Next Stage' },
+      completeUnit: { ku: 'تەواوکردنی یەکە 🎉', en: 'Finish Unit 🎉' },
+      greatJob: { ku: 'ئافەرین! زۆر نایابە!', en: 'Awesome! Great job!' },
+      tryAgain: { ku: 'هەوڵ بدەوە! تۆ دەتوانیت 💪', en: 'Try again! You got this 💪' },
+      resetProgress: { ku: 'سڕینەوەی پێشکەوتن', en: 'Reset Progress' },
+      confirmResetTitle: { ku: 'دڵنیایت لە سڕینەوە؟', en: 'Reset all progress?' },
+      confirmResetDesc: { ku: 'هەموو ئەستێرەکان و خاڵەکانت دەسڕێنەوە.', en: 'All your stars and XP will be reset to zero.' },
+      cancel: { ku: 'پاشگەزبوونەوە', en: 'Cancel' },
+      confirm: { ku: 'بەڵێ، بیسڕەوە', en: 'Yes, Reset' },
+      heroTitle: { ku: 'بەخێربێیت بۆ جیهانی کۆمپیوتەر! 🚀', en: 'Welcome to Computer Adventure! 🚀' },
+      heroSub: { ku: 'هەموو ٧ یەکەی کتێبی Computer Basic for Kids بە یاری فێرببە!', en: 'Master all 7 units of Computer Basic for Kids through fun games!' },
+      playNow: { ku: 'دەستپێکردن ▶', en: 'Play Now ▶' },
+      bossTitle: { ku: 'تاقیکردنەوەی پاڵەوان و بڕوانامە 🏆', en: 'Grand Champion Boss Quiz & Certificate 🏆' },
+      bossSub: { ku: '١٠ پرسیاری هەمەجۆر لە هەموو یەکەکان + بڕوانامەی تایبەت بە ناوی خۆت!', en: '10 mixed questions from all 7 units + your own printable Star Certificate!' },
+      units: [
+        { id: 1, icon: '🖥️', color: 'from-sky-400 to-blue-600', ku: 'یەکەی ١: بنەماکانی کۆمپیوتەر', en: 'Unit 1: Computer Fundamentals', descKu: 'بەشەکانی PC، Input-Process-Output، داگیرساندن و کوژاندنەوە', descEn: 'PC Parts, Types, IPO Machine & Safe Power ON/OFF' },
+        { id: 2, icon: '🖱️', color: 'from-emerald-400 to-teal-600', ku: 'یەکەی ٢: کارامەییەکانی ماوس', en: 'Unit 2: Mouse Skills', descKu: 'بەشەکانی Mouse، Click، Double Click و Drag & Drop', descEn: 'Mouse Parts, Click, Double Click & Drag & Drop' },
+        { id: 3, icon: '⌨️', color: 'from-violet-400 to-purple-600', ku: 'یەکەی ٣: کیبۆرد', en: 'Unit 3: Keyboard', descKu: 'دوگمەکانی Home Row و دوگمە تایبەتەکان لە Notepad', descEn: 'Home Row Hero & Special Keys in Mini Notepad' },
+        { id: 4, icon: '🪟', color: 'from-amber-400 to-orange-600', ku: 'یەکەی ٤: ڕووکاری ویندۆز ١٠', en: 'Unit 4: Windows 10 Interface', descKu: 'Desktop، File و Folder، Drive و Recycle Bin', descEn: 'Desktop, Files, Folders, Drives & Window Buttons' },
+        { id: 5, icon: '📝', color: 'from-pink-400 to-rose-600', ku: 'یەکەی ٥: بەرنامەی وۆردپاد', en: 'Unit 5: WordPad Document', descKu: 'ڕەنگکردن و ڕێکخستنی نووسین، Copy/Paste و Save', descEn: 'Bold/Italic, Colors, Alignment, Orientation & Save' },
+        { id: 6, icon: '🎨', color: 'from-fuchsia-400 to-indigo-600', ku: 'یەکەی ٦: بەرنامەی پەینت', en: 'Unit 6: MS Paint', descKu: 'ناسینی ئامرازەکان + تابلۆی وێنەکێشانی ڕاستەقینە!', descEn: 'Tool Matcher + Real Playable Mini MS Paint Studio!' },
+        { id: 7, icon: '🛡️', color: 'from-lime-500 to-green-600', ku: 'یەکەی ٧: تەندروستی و سەلامەتی', en: 'Unit 7: Health, Safety & Ethics', descKu: 'دانیشتنی دروست (Posture) و یاساکانی تاقیگە', descEn: 'Posture Patrol & Computer Lab Safety Inspector' }
+      ]
+    };
+
+    function t(key) {
+      const entry = I18N[key];
+      if (!entry) return key;
+      return entry[state.lang] || entry.en;
+    }
+
+    function bi(ku, en) {
+      return state.lang === 'ku' ? ku : en;
+    }
+
+    /* =========================================================================
+       4. UI HELPERS (Toast, Modal, Theme, Language, Header)
+       ========================================================================= */
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const styles = type === 'success'
+        ? 'bg-emerald-500 text-white border-emerald-300'
+        : type === 'error'
+        ? 'bg-rose-500 text-white border-rose-300'
+        : 'bg-indigo-600 text-white border-indigo-300';
+      el.className = `${styles} border-2 px-5 py-2.5 rounded-2xl shadow-xl font-bold text-sm sm:text-base text-center animate-pop`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 2200);
+    }
+
+    function openModal(html) {
+      const overlay = document.getElementById('modal-overlay');
+      const box = document.getElementById('modal-box');
+      box.innerHTML = html;
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeModal() {
+      const overlay = document.getElementById('modal-overlay');
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function updateHeaderStats() {
+      const totalStars = Object.values(state.progress.stars).reduce((a, b) => a + b, 0);
+      const starsEl = document.getElementById('header-stars');
+      const xpEl = document.getElementById('header-xp');
+      if (starsEl) starsEl.textContent = totalStars;
+      if (xpEl) xpEl.textContent = state.progress.xp;
+    }
+
+    function applyThemeAndLang() {
+      document.documentElement.classList.toggle('dark', state.dark);
+      document.getElementById('theme-toggle').textContent = state.dark ? '☀️' : '🌙';
+      document.getElementById('sound-toggle').textContent = state.muted ? '🔇' : '🔊';
+
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = state.lang === 'ku' ? 'rtl' : 'ltr';
+      document.getElementById('lang-label').textContent = state.lang === 'ku' ? 'English' : 'کوردی';
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        el.textContent = t(el.getAttribute('data-i18n'));
+      });
+    }
+
+    function toggleLanguage() {
+      playSound('pop');
+      state.lang = state.lang === 'ku' ? 'en' : 'ku';
+      applyThemeAndLang();
+      saveProgress();
+      renderCurrentView();
+    }
+
+    function toggleTheme() {
+      playSound('pop');
+      state.dark = !state.dark;
+      applyThemeAndLang();
+      saveProgress();
+    }
+
+    function toggleSound() {
+      state.muted = !state.muted;
+      if (!state.muted) playSound('pop');
+      applyThemeAndLang();
+      saveProgress();
+    }
+
+    function promptResetProgress() {
+      playSound('pop');
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="text-5xl">🔄</div>
+          <h3 class="text-xl font-extrabold">${t('confirmResetTitle')}</h3>
+          <p class="text-slate-600 dark:text-slate-300 text-sm">${t('confirmResetDesc')}</p>
+          <div class="flex gap-3 justify-center pt-2">
+            <button onclick="closeModal()" class="btn-3d px-5 py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-700 font-bold">${t('cancel')}</button>
+            <button onclick="confirmReset()" class="btn-3d px-5 py-2.5 rounded-2xl bg-rose-500 text-white font-bold">${t('confirm')}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function confirmReset() {
+      state.progress = { stars: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0, 7: 0 }, xp: 0, bossBest: 0, childName: '' };
+      saveProgress();
+      closeModal();
+      showToast(bi('پێشکەوتنەکان سڕانەوە!', 'Progress reset!'), 'info');
+      goHome();
+    }
+
+    function showUnitCompleteModal(unitId, badgeEmoji, badgeTitleKu, badgeTitleEn) {
+      awardUnitStars(unitId, 3, 100);
+      playSound('fanfare');
+      launchConfetti();
+      openModal(`
+        <div class="text-center space-y-4">
+          <div class="text-6xl animate-bounce-slow">${badgeEmoji}</div>
+          <h2 class="text-2xl font-extrabold text-indigo-600 dark:text-sky-300">${bi('پیرۆزە! یەکەکەت تەواوکرد!', 'Congratulations! Unit Complete!')}</h2>
+          <div class="text-3xl tracking-widest">⭐⭐⭐</div>
+          <div class="inline-block bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 px-4 py-2 rounded-2xl font-bold text-sm border border-amber-300">
+            🏅 ${bi('نیشانەی نوێ:', 'Badge Unlocked:')} ${bi(badgeTitleKu, badgeTitleEn)} (+100 XP)
+          </div>
+          <div class="flex flex-wrap gap-3 justify-center pt-3">
+            <button onclick="closeModal(); goHome();" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-bold">
+              🗺️ ${t('backMap')}
+            </button>
+            ${unitId < 7 ? `
+              <button onclick="closeModal(); openUnit(${unitId + 1});" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-bold">
+                🚀 ${bi('یەکەی دواتر', 'Next Unit')}
+              </button>
+            ` : `
+              <button onclick="closeModal(); openBossQuiz();" class="btn-3d px-6 py-3 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-600 text-white font-bold">
+                🏆 ${bi('تاقیکردنەوەی پاڵەوان', 'Boss Quiz')}
+              </button>
+            `}
+          </div>
+        </div>
+      `);
+    }
+
+    /* =========================================================================
+       5. NAVIGATION & HOME WORLD MAP
+       ========================================================================= */
+    let activeCleanup = null; // Cleanup function for keyboard/canvas listeners
+
+    function clearActiveListeners() {
+      if (typeof activeCleanup === 'function') {
+        activeCleanup();
+        activeCleanup = null;
+      }
+    }
+
+    function goHome() {
+      clearActiveListeners();
+      state.currentView = 'home';
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openUnit(unitNum) {
+      playSound('pop');
+      clearActiveListeners();
+      state.currentView = 'unit' + unitNum;
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openBossQuiz() {
+      playSound('pop');
+      clearActiveListeners();
+      state.currentView = 'boss';
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentView() {
+      updateHeaderStats();
+      switch (state.currentView) {
+        case 'home': renderHome(); break;
+        case 'unit1': renderUnit1(); break;
+        case 'unit2': renderUnit2(); break;
+        case 'unit3': renderUnit3(); break;
+        case 'unit4': renderUnit4(); break;
+        case 'unit5': renderUnit5(); break;
+        case 'unit6': renderUnit6(); break;
+        case 'unit7': renderUnit7(); break;
+        case 'boss': renderBossQuiz(); break;
+        default: renderHome();
+      }
+    }
+
+    function renderUnitHeader(unitId, stageLabel) {
+      const u = I18N.units[unitId - 1];
+      return `
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-white/90 dark:bg-slate-800/90 p-3 sm:p-4 rounded-3xl shadow-sm border border-sky-100 dark:border-slate-700">
+          <button onclick="goHome()" class="btn-3d bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 px-3.5 py-2 rounded-2xl text-xs sm:text-sm font-bold flex items-center gap-1.5">
+            <span>🗺️</span><span>${t('backMap')}</span>
+          </button>
+          <div class="flex items-center gap-2">
+            <span class="text-2xl">${u.icon}</span>
+            <h1 class="font-extrabold text-sm sm:text-lg text-indigo-700 dark:text-sky-300">${bi(u.ku, u.en)}</h1>
+          </div>
+          <div class="bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-200 px-3 py-1 rounded-full text-xs font-bold">
+            ${stageLabel}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHome() {
+      const totalStars = Object.values(state.progress.stars).reduce((a, b) => a + b, 0);
+      const root = document.getElementById('app-root');
+
+      const cardsHtml = I18N.units.map(u => {
+        const s = state.progress.stars[u.id] || 0;
+        const starsDisplay = '⭐'.repeat(s) + '☆'.repeat(3 - s);
+        return `
+          <button onclick="openUnit(${u.id})" class="group text-start bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-5 shadow-md hover:shadow-xl border-2 border-transparent hover:border-sky-400 transition-all duration-200 flex flex-col justify-between gap-3 relative overflow-hidden">
+            <div class="flex items-start justify-between gap-2 w-full">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${u.color} text-white flex items-center justify-center text-3xl shadow-md group-hover:scale-110 transition-transform">
+                ${u.icon}
+              </div>
+              <div class="bg-amber-50 dark:bg-slate-700 px-2.5 py-1 rounded-full text-sm tracking-wider border border-amber-200 dark:border-slate-600">
+                ${starsDisplay}
+              </div>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-base sm:text-lg text-slate-800 dark:text-white leading-snug">${bi(u.ku, u.en)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">${bi(u.descKu, u.descEn)}</p>
+            </div>
+            <div class="pt-1 flex items-center justify-between w-full">
+              <span class="text-xs font-extrabold text-sky-600 dark:text-sky-400 group-hover:underline">${t('playNow')}</span>
+              <span class="text-xs px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-500 dark:text-slate-300 font-bold">Unit ${u.id}</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      root.innerHTML = `
+        <!-- Hero Banner -->
+        <section class="bg-gradient-to-r from-indigo-600 via-sky-500 to-teal-500 text-white rounded-3xl p-5 sm:p-7 shadow-xl mb-6 relative overflow-hidden">
+          <div class="relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="space-y-2 text-center sm:text-start">
+              <h1 class="text-2xl sm:text-3xl font-extrabold drop-shadow-sm">${t('heroTitle')}</h1>
+              <p class="text-sky-100 text-sm sm:text-base max-w-xl">${t('heroSub')}</p>
+            </div>
+            <div class="bg-white/20 backdrop-blur-md rounded-2xl p-3.5 text-center min-w-[140px] border border-white/30">
+              <div class="text-2xl font-extrabold">⭐ ${totalStars} / 21</div>
+              <div class="text-xs font-bold text-amber-200 mt-0.5">⚡ ${state.progress.xp} XP</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 Adventure Islands Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+          ${cardsHtml}
+        </section>
+
+        <!-- Grand Champion Boss Quiz & Certificate Banner -->
+        <section class="bg-gradient-to-r from-amber-400 via-orange-500 to-rose-500 text-white rounded-3xl p-5 sm:p-6 shadow-xl mb-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div class="flex items-center gap-4 text-center sm:text-start flex-col sm:flex-row">
+            <div class="text-5xl animate-bounce-slow">🏆</div>
+            <div>
+              <h2 class="text-xl sm:text-2xl font-extrabold">${t('bossTitle')}</h2>
+              <p class="text-amber-50 text-xs sm:text-sm mt-1">${t('bossSub')}</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 justify-center">
+            <button onclick="openBossQuiz()" class="btn-3d bg-white text-orange-600 font-extrabold px-5 py-3 rounded-2xl text-sm sm:text-base">
+              🎯 ${bi('دەستپێکردنی تاقیکردنەوە', 'Start Boss Quiz')}
+            </button>
+            <button onclick="openCertificateModal()" class="btn-3d bg-amber-900/40 hover:bg-amber-900/60 text-white border border-white/40 font-bold px-4 py-3 rounded-2xl text-sm">
+              📜 ${bi('بڕوانامەکەم', 'My Certificate')}
+            </button>
+          </div>
+        </section>
+
+        <!-- Footer Controls -->
+        <div class="flex justify-center">
+          <button onclick="promptResetProgress()" class="text-xs font-bold text-slate-500 hover:text-rose-500 underline px-3 py-2">
+            🔄 ${t('resetProgress')}
+          </button>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. UNIT 1: COMPUTER FUNDAMENTALS
+       ========================================================================= */
+    const u1State = { stage: 'A', qIndex: 0, ipoIndex: 0, ipoSlots: [null, null, null], powerMode: 'on', powerStep: 0 };
+
+    const U1_STAGE_A_QS = [
+      { target: 'monitor', ku: 'دەق و وێنەکان لەسەر شاشەکەی دەبینین (See text and images):', en: 'I see text and images on the screen of this part:' },
+      { target: 'system', ku: 'هەموو بەشەکانی کۆمپیوتەر پێوەی دەبەسترێن و کۆنترۆڵیان دەکات:', en: 'All computer parts connect to it & it controls all parts:' },
+      { target: 'mouse', ku: 'بۆ جووڵاندنی نیشانەدەر (Pointer) و پێدانی فەرمان بەکاردێت:', en: 'Used to move the pointer on screen and give instructions:' },
+      { target: 'keyboard', ku: 'بۆ نووسین (Type) و پێدانی فەرمان بەکاردێت:', en: 'Used to type and give instructions to the computer:' },
+      { target: 'speaker', ku: 'دەنگ و میوزیکی لێ دەبیستین (Hear sound and music):', en: 'I hear sound and music from this part:' },
+      { target: 'printer', ku: 'دەق و وێنە لەسەر کاغەز چاپ دەکات (Print on paper):', en: 'Used to print text and images on paper:' },
+      { target: 'laptop', ku: 'کام جۆری Personal Computer (PC) دەتوانیت هەڵیبگریت و قەدی بکەیت؟', en: 'Which type of Personal Computer (PC) is portable and folds?' },
+      { target: 'tablet', ku: 'کام جۆری PC شاشەی دەستلێدانە و لە مۆبایل گەورەترە؟', en: 'Which PC type has a large touchscreen and no physical keyboard?' }
+    ];
+
+    const U1_PARTS = [
+      { id: 'monitor', icon: '🖥️', label: 'Monitor', ku: 'شاشە' },
+      { id: 'system', icon: '🖲️', label: 'System Unit', ku: 'کەیس (System Unit)' },
+      { id: 'mouse', icon: '🖱️', label: 'Mouse', ku: 'ماوس' },
+      { id: 'keyboard', icon: '⌨️', label: 'Keyboard', ku: 'کیبۆرد' },
+      { id: 'speaker', icon: '🔊', label: 'Speaker', ku: 'سپیکەر' },
+      { id: 'printer', icon: '🖨️', label: 'Printer', ku: 'پرینتەر' },
+      { id: 'laptop', icon: '💻', label: 'Laptop', ku: 'لاپتۆپ' },
+      { id: 'tablet', icon: '📱', label: 'Tablet', ku: 'تابلێت' }
+    ];
+
+    const U1_IPO_CASES = [
+      {
+        titleKu: 'ژمێریار (Calculator)', titleEn: 'Calculator',
+        items: [
+          { id: 'in', icon: '➕', ku: '2 + 3', en: '2 + 3' },
+          { id: 'proc', icon: '⚙️', ku: 'لێکدانەوە (Calculate)', en: 'Calculate' },
+          { id: 'out', icon: '5️⃣', ku: 'ئەنجام: 5', en: 'Result: 5' }
+        ]
+      },
+      {
+        titleKu: 'جلشۆر (Washing Machine)', titleEn: 'Washing Machine',
+        items: [
+          { id: 'in', icon: '👕', ku: 'تیشێرتی پیس (Dirty t-shirt)', en: 'Dirty t-shirt' },
+          { id: 'proc', icon: '🫧', ku: 'شۆردن (Wash)', en: 'Wash' },
+          { id: 'out', icon: '✨', ku: 'تیشێرتی پاک (Clean t-shirt)', en: 'Clean t-shirt' }
+        ]
+      },
+      {
+        titleKu: 'کۆمپیوتەر (Computer)', titleEn: 'Computer',
+        items: [
+          { id: 'in', icon: '🔤', ku: 'داتا (e, 7, 2, a, r, s)', en: 'Data (e, 7, 2, a, r, s)' },
+          { id: 'proc', icon: '💻', ku: 'چارەسەرکردن (Process)', en: 'Process' },
+          { id: 'out', icon: '📄', ku: 'زانیاری (Jim is a boy...)', en: 'Information (Jim is a boy...)' }
+        ]
+      }
+    ];
+
+    const U1_POWER_ON = [
+      { step: 0, icon: '🔌', ku: 'پشکنینی پلاک و داگیرساندنی سویچ (Check plug & switch ON)', en: 'Check plug & switch ON' },
+      { step: 1, icon: '🖥️', ku: 'داگیرساندنی شاشە (Switch on Monitor)', en: 'Switch on Monitor' },
+      { step: 2, icon: '🔘', ku: 'داگرتنی دوگمەی Power لە System Unit', en: 'Press System Unit Power button' },
+      { step: 3, icon: '🪟', ku: 'چاوەڕێکردن تا Desktop دەردەکەوێت', en: 'Wait until Desktop appears' }
+    ];
+
+    const U1_POWER_OFF = [
+      { step: 0, icon: '🪟', ku: 'کلیک لەسەر Start icon', en: 'Click on Start icon' },
+      { step: 1, icon: '⏻', ku: 'کلیک لەسەر Power icon', en: 'Click on Power icon' },
+      { step: 2, icon: '🌙', ku: 'کلیک لەسەر Shut down', en: 'Click on Shut down' },
+      { step: 3, icon: '🔌', ku: 'دڵنیابوون لە کوژانەوەی System Unit پێش لێکردنەوەی پلاک', en: 'Confirm System Unit is off before unplugging' }
+    ];
+
+    function renderUnit1() {
+      const root = document.getElementById('app-root');
+      let content = '';
+
+      if (u1State.stage === 'A') {
+        const q = U1_STAGE_A_QS[u1State.qIndex];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md border border-sky-100 dark:border-slate-700 space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>${bi('قۆناغی A: بەشەکان و جۆرەکانی کۆمپیوتەر', 'Stage A: PC Parts & Types')}</span>
+              <span>${u1State.qIndex + 1} / ${U1_STAGE_A_QS.length}</span>
+            </div>
+            <div class="bg-sky-50 dark:bg-sky-900/30 border-2 border-sky-200 dark:border-sky-800 rounded-2xl p-4 text-center">
+              <p class="text-base sm:text-xl font-extrabold text-sky-900 dark:text-sky-100">${bi(q.ku, q.en)}</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              ${U1_PARTS.map(p => `
+                <button onclick="u1CheckPart('${p.id}')" class="btn-3d bg-slate-50 dark:bg-slate-700 hover:bg-sky-100 dark:hover:bg-sky-900/50 border-2 border-slate-200 dark:border-slate-600 rounded-2xl p-3 flex flex-col items-center gap-1.5">
+                  <span class="text-4xl">${p.icon}</span>
+                  <span class="font-extrabold text-sm">${p.label}</span>
+                  ${state.lang === 'ku' ? `<span class="text-xs text-slate-500 dark:text-slate-300">${p.ku}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (u1State.stage === 'B') {
+        const c = U1_IPO_CASES[u1State.ipoIndex];
+        const shuffled = [c.items[1], c.items[2], c.items[0]];
+        const slotLabels = [
+          { idx: 0, title: '1. Input', ku: 'تێخستن (Input)', color: 'border-sky-400 bg-sky-50 dark:bg-sky-900/30' },
+          { idx: 1, title: '2. Process', ku: 'چارەسەر (Process)', color: 'border-amber-400 bg-amber-50 dark:bg-amber-900/30' },
+          { idx: 2, title: '3. Output', ku: 'دەرئەنجام (Output)', color: 'border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30' }
+        ];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md border border-sky-100 dark:border-slate-700 space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>${bi('قۆناغی B: ئامێری Input → Process → Output', 'Stage B: Input → Process → Output Machine')}</span>
+              <span>${u1State.ipoIndex + 1} / ${U1_IPO_CASES.length}</span>
+            </div>
+            <div class="text-center">
+              <h2 class="text-lg sm:text-xl font-extrabold text-indigo-700 dark:text-sky-300">${bi(c.titleKu, c.titleEn)}</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">${bi('بە ڕیزبەندی (Input پاشان Process پاشان Output) کلیک لە کارتەکان بکە:', 'Tap the cards in exact order: Input → Process → Output:')}</p>
+            </div>
+            <!-- 3 IPO Slots -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              ${slotLabels.map(sl => {
+                const filled = u1State.ipoSlots[sl.idx];
+                return `
+                  <div class="rounded-2xl border-2 border-dashed ${sl.color} p-4 text-center min-h-[96px] flex flex-col items-center justify-center">
+                    <div class="text-xs font-extrabold opacity-75 mb-1">${bi(sl.ku, sl.title)}</div>
+                    ${filled ? `<div class="text-2xl">${filled.icon}</div><div class="font-bold text-sm mt-1">${bi(filled.ku, filled.en)}</div>` : `<div class="text-2xl opacity-30">❓</div>`}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <!-- Choices -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+              ${shuffled.map(item => {
+                const used = u1State.ipoSlots.some(s => s && s.id === item.id);
+                return `
+                  <button ${used ? 'disabled' : ''} onclick="u1PickIpo('${item.id}')" class="btn-3d ${used ? 'opacity-40 cursor-not-allowed bg-slate-200 dark:bg-slate-700' : 'bg-indigo-50 dark:bg-slate-700 hover:bg-indigo-100 border-indigo-300'} border-2 rounded-2xl p-3 flex items-center justify-center gap-2 font-bold">
+                    <span class="text-2xl">${item.icon}</span>
+                    <span class="text-sm">${bi(item.ku, item.en)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const list = u1State.powerMode === 'on' ? U1_POWER_ON : U1_POWER_OFF;
+        const displayOrder = [list[2], list[0], list[3], list[1]];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md border border-sky-100 dark:border-slate-700 space-y-5">
+            <div class="flex items-center justify-between text-xs font-bold text-slate-500">
+              <span>${bi('قۆناغی C: داگیرساندن و کوژاندنەوەی سەلامەت', 'Stage C: Safe Switch ON & OFF')}</span>
+              <span>${u1State.powerMode === 'on' ? '1 / 2' : '2 / 2'}</span>
+            </div>
+            <div class="bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 dark:border-amber-700 rounded-2xl p-4 text-center">
+              <h2 class="text-lg sm:text-xl font-extrabold text-amber-900 dark:text-amber-100">
+                ${u1State.powerMode === 'on'
+                  ? bi('🔌 چۆن کۆمپیوتەر بە سەلامەتی دابگیرسێنین؟ (هەنگاو بە هەنگاو)', '🔌 How to Switch ON a computer safely? (Tap in order)')
+                  : bi('⏻ چۆن کۆمپیوتەر بە سەلامەتی بکوژێنینەوە؟ (هەنگاو بە هەنگاو)', '⏻ How to Switch OFF a computer safely? (Tap in order)')}
+              </h2>
+              <p class="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1">${bi('هەنگاوی داهاتوو:', 'Next Step:')} #${u1State.powerStep + 1}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${displayOrder.map(item => {
+                const done = item.step < u1State.powerStep;
+                return `
+                  <button ${done ? 'disabled' : ''} onclick="u1PickPower(${item.step})" class="btn-3d text-start p-4 rounded-2xl border-2 flex items-center gap-3 ${done ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-400 opacity-75' : 'bg-slate-50 dark:bg-slate-700 hover:bg-sky-50 border-slate-200 dark:border-slate-600'}">
+                    <span class="text-3xl">${done ? '✅' : item.icon}</span>
+                    <span class="font-bold text-sm sm:text-base">${bi(item.ku, item.en)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = renderUnitHeader(1, `Stage ${u1State.stage}`) + content;
+    }
+
+    function u1CheckPart(id) {
+      const q = U1_STAGE_A_QS[u1State.qIndex];
+      if (id === q.target) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u1State.qIndex++;
+        if (u1State.qIndex >= U1_STAGE_A_QS.length) {
+          awardUnitStars(1, 1, 30);
+          u1State.stage = 'B';
+          u1State.qIndex = 0;
+        }
+        renderUnit1();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u1PickIpo(itemId) {
+      const c = U1_IPO_CASES[u1State.ipoIndex];
+      const expectedOrder = ['in', 'proc', 'out'];
+      const nextSlotIdx = u1State.ipoSlots.findIndex(s => s === null);
+      if (itemId === expectedOrder[nextSlotIdx]) {
+        playSound('chime');
+        u1State.ipoSlots[nextSlotIdx] = c.items.find(i => i.id === itemId);
+        renderUnit1();
+        if (nextSlotIdx === 2) {
+          showToast(t('greatJob'), 'success');
+          setTimeout(() => {
+            u1State.ipoSlots = [null, null, null];
+            u1State.ipoIndex++;
+            if (u1State.ipoIndex >= U1_IPO_CASES.length) {
+              awardUnitStars(1, 2, 30);
+              u1State.stage = 'C';
+              u1State.ipoIndex = 0;
+            }
+            renderUnit1();
+          }, 700);
+        }
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u1PickPower(step) {
+      if (step === u1State.powerStep) {
+        playSound('chime');
+        u1State.powerStep++;
+        if (u1State.powerStep >= 4) {
+          if (u1State.powerMode === 'on') {
+            showToast(bi('نایابە! ئێستا با فێری کوژاندنەوە بین!', 'Awesome! Now let\'s learn Switch OFF!'), 'success');
+            u1State.powerMode = 'off';
+            u1State.powerStep = 0;
+          } else {
+            u1State.stage = 'A';
+            u1State.powerMode = 'on';
+            u1State.powerStep = 0;
+            showUnitCompleteModal(1, '🖥️', 'شارەزای کۆمپیوتەر', 'PC Fundamentals Hero');
+            return;
+          }
+        }
+        renderUnit1();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    /* =========================================================================
+       7. UNIT 2: MOUSE SKILLS (Interactive SVG, Click, Double-Click, Drag & Drop)
+       ========================================================================= */
+    const u2State = {
+      stage: 'A', // A: Parts & Hold, B: Single Click, C: Double Click, D: Drag & Drop
+      partIdx: 0,
+      holdAnswered: false,
+      clickedIcons: [],
+      openedChests: [],
+      lastTapTime: {},
+      droppedIcons: [],
+      selectedForTapMove: null
+    };
+
+    const U2_PARTS_Q = [
+      { id: 'left', ku: 'کلیک لەسەر دوگمەی چەپ (Left Button) بکە:', en: 'Tap the Left Button on the mouse:' },
+      { id: 'right', ku: 'کلیک لەسەر دوگمەی ڕاست (Right Button) بکە:', en: 'Tap the Right Button on the mouse:' },
+      { id: 'scroll', ku: 'کلیک لەسەر سکڕۆڵ (Scroll Wheel) بکە:', en: 'Tap the Scroll Wheel:' },
+      { id: 'usb', ku: 'کلیک لەسەر کێبڵی USB بکە:', en: 'Tap the USB Cable:' }
+    ];
+
+    function renderUnit2() {
+      const root = document.getElementById('app-root');
+      let content = '';
+
+      if (u2State.stage === 'A') {
+        if (u2State.partIdx < U2_PARTS_Q.length) {
+          const q = U2_PARTS_Q[u2State.partIdx];
+          content = `
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-4 text-center">
+              <div class="bg-emerald-50 dark:bg-emerald-900/30 border-2 border-emerald-200 dark:border-emerald-700 rounded-2xl p-3 font-extrabold text-base sm:text-lg text-emerald-900 dark:text-emerald-100">
+                ${bi(q.ku, q.en)}
+              </div>
+              <!-- Interactive SVG Mouse -->
+              <div class="flex justify-center py-2">
+                <svg viewBox="0 0 220 280" class="w-52 sm:w-60 drop-shadow-lg select-none">
+                  <!-- USB Cable -->
+                  <path onclick="u2CheckMousePart('usb')" d="M110 65 C110 30, 150 25, 145 10" stroke="#334155" stroke-width="10" fill="none" stroke-linecap="round" class="cursor-pointer hover:stroke-sky-500 transition" />
+                  <rect onclick="u2CheckMousePart('usb')" x="135" y="2" width="20" height="16" rx="3" fill="#64748b" class="cursor-pointer hover:fill-sky-500" />
+                  <!-- Mouse Body -->
+                  <rect x="45" y="65" width="130" height="195" rx="65" fill="#e2e8f0" stroke="#334155" stroke-width="5" />
+                  <!-- Left Button -->
+                  <path onclick="u2CheckMousePart('left')" d="M48 135 L48 125 C48 82, 78 68, 108 68 L108 135 Z" fill="#ef4444" stroke="#334155" stroke-width="4" class="cursor-pointer hover:opacity-80 transition" />
+                  <!-- Right Button -->
+                  <path onclick="u2CheckMousePart('right')" d="M172 135 L172 125 C172 82, 142 68, 112 68 L112 135 Z" fill="#22c55e" stroke="#334155" stroke-width="4" class="cursor-pointer hover:opacity-80 transition" />
+                  <!-- Scroll Wheel -->
+                  <rect onclick="u2CheckMousePart('scroll')" x="100" y="84" width="20" height="40" rx="10" fill="#1e293b" stroke="#f8fafc" stroke-width="3" class="cursor-pointer hover:fill-amber-400 transition" />
+                  <!-- Labels hint -->
+                  <text x="110" y="205" text-anchor="middle" fill="#475569" font-size="14" font-weight="bold">MOUSE</text>
+                </svg>
+              </div>
+              <p class="text-xs text-slate-500">${bi('ڕێنمایی: سوور = چەپ، سەوز = ڕاست، ناوەڕاست = سکڕۆڵ، سەرەوە = USB', 'Tip: Red = Left, Green = Right, Middle = Scroll, Top = USB')}</p>
+            </div>
+          `;
+        } else {
+          content = `
+            <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-4">
+              <h2 class="text-lg sm:text-xl font-extrabold text-center text-emerald-700 dark:text-emerald-300">
+                ✋ ${bi('چۆن ماوس بە دروستی بگرین؟ (How to Hold the Mouse)', 'How to Hold the Mouse Properly?')}
+              </h2>
+              <div class="bg-sky-50 dark:bg-slate-700 rounded-2xl p-4 text-sm space-y-1.5 font-semibold">
+                <p>✅ ${bi('پەنجەی گەورە (Thumb) لە لای چەپ، پەنجەی ئیشارەت (Index) لەسەر Left Button.', 'Thumb on left side, Index finger on Left Button.')}</p>
+                <p>✅ ${bi('پەنجەی ناوەڕاست (Middle) لەسەر Right Button، ماوس لەسەر ڕووی تەخت (Flat surface / Mouse pad) دادەنرێت.', 'Middle finger on Right Button, place mouse on a flat surface or mouse pad.')}</p>
+              </div>
+              <p class="font-bold text-center">${bi('کام پەنجە لەسەر دوگمەی چەپ (Left Button) دادەنێین؟', 'Which finger do we place on the Left Button?')}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="u2AnswerHold(true)" class="btn-3d bg-emerald-100 dark:bg-emerald-900/40 border-2 border-emerald-400 p-4 rounded-2xl font-extrabold">☝️ ${bi('پەنجەی ئیشارەت (Index finger)', 'Index finger')}</button>
+                <button onclick="u2AnswerHold(false)" class="btn-3d bg-slate-100 dark:bg-slate-700 border-2 border-slate-300 dark:border-slate-600 p-4 rounded-2xl font-extrabold">🤙 ${bi('پەنجە بچووکە (Little finger)', 'Little finger')}</button>
+              </div>
+            </div>
+          `;
+        }
+      } else if (u2State.stage === 'B') {
+        const icons = [
+          { id: 'doc', icon: '📄', name: 'Story.doc' },
+          { id: 'pic', icon: '🖼️', name: 'Fish.jpg' },
+          { id: 'music', icon: '🎵', name: 'Song.mp3' }
+        ];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-5 text-center">
+            <div class="bg-sky-50 dark:bg-sky-900/30 border-2 border-sky-300 rounded-2xl p-4">
+              <h2 class="font-extrabold text-lg">👆 ${bi('قۆناغی B: تەنها یەک کلیک (Single Click)', 'Stage B: Single Click Challenge')}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${bi('کلیک (Click) بۆ هەڵبژاردنی ئایکۆن بەکاردێت. کلیک لە هەر ٣ ئایکۆنە درەوشاوەکە بکە!', 'Click is used to select an icon. Tap/click all 3 glowing icons!')}</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-5 py-4">
+              ${icons.map(ic => {
+                const sel = u2State.clickedIcons.includes(ic.id);
+                return `
+                  <button onclick="u2SingleClick('${ic.id}')" class="w-28 h-28 rounded-3xl border-4 flex flex-col items-center justify-center gap-1 transition-all ${sel ? 'bg-sky-200 dark:bg-sky-800 border-sky-500 scale-95' : 'bg-amber-50 dark:bg-slate-700 border-amber-400 animate-pulse-glow'}">
+                    <span class="text-4xl">${sel ? '✅' : ic.icon}</span>
+                    <span class="text-xs font-extrabold">${ic.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (u2State.stage === 'C') {
+        const chests = [
+          { id: 'c1', name: bi('فۆڵدەری گەنجینەی ١', 'Treasure Folder 1') },
+          { id: 'c2', name: bi('فۆڵدەری گەنجینەی ٢', 'Treasure Folder 2') }
+        ];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-5 text-center">
+            <div class="bg-purple-50 dark:bg-purple-900/30 border-2 border-purple-300 rounded-2xl p-4">
+              <h2 class="font-extrabold text-lg">👆👆 ${bi('قۆناغی C: دەبڵ کلیک (Double Click)', 'Stage C: Double Click Challenge')}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${bi('دەبڵ کلیک (Double Click) بۆ کردنەوەی ئایکۆن بەکاردێت. دووجار بەخێرایی کلیک لە هەر فۆڵدەرێک بکە!', 'Double click opens an icon. Double-click (or fast double-tap) each locked folder!')}</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6 py-4">
+              ${chests.map(ch => {
+                const open = u2State.openedChests.includes(ch.id);
+                return `
+                  <button onclick="u2HandleDoubleTap('${ch.id}')" class="w-36 h-36 rounded-3xl border-4 flex flex-col items-center justify-center gap-2 transition-all ${open ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-500' : 'bg-purple-50 dark:bg-slate-700 border-purple-400 hover:scale-105'}">
+                    <span class="text-5xl">${open ? '📂✨' : '🔒📁'}</span>
+                    <span class="text-xs font-extrabold">${ch.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const items = [
+          { id: 'i1', icon: '🎨', name: 'Paint' },
+          { id: 'i2', icon: '📝', name: 'WordPad' },
+          { id: 'i3', icon: '🎮', name: 'Game' }
+        ];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-4 text-center">
+            <div class="bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 rounded-2xl p-4">
+              <h2 class="font-extrabold text-lg">✊➡️ ${bi('قۆناغی D: ڕاکێشان و دانان (Drag & Drop)', 'Stage D: Drag and Drop Challenge')}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${bi('هەر ٣ ئایکۆنەکە ڕابکێشە بۆ ناو فۆڵدەرەکە (یان کلیک لە ئایکۆن بکە پاشان لە فۆڵدەرەکە)!', 'Drag all 3 icons into the target folder (or tap an icon, then tap the folder)!')}</p>
+            </div>
+            <div id="drag-arena" class="relative bg-sky-100 dark:bg-slate-900 rounded-3xl p-5 min-h-[260px] flex flex-col sm:flex-row items-center justify-between gap-6 border-2 border-sky-200 dark:border-slate-700 touch-none">
+              <div class="flex sm:flex-col gap-4">
+                ${items.map(it => {
+                  const done = u2State.droppedIcons.includes(it.id);
+                  const sel = u2State.selectedForTapMove === it.id;
+                  if (done) return `<div class="w-20 h-20 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center opacity-40">✅</div>`;
+                  return `
+                    <div data-drag-id="${it.id}" onclick="u2SelectTapMove('${it.id}')" class="draggable-icon cursor-grab active:cursor-grabbing w-20 h-20 rounded-2xl bg-white dark:bg-slate-800 shadow-md border-4 ${sel ? 'border-amber-400 scale-105' : 'border-sky-300'} flex flex-col items-center justify-center select-none">
+                      <span class="text-3xl">${it.icon}</span>
+                      <span class="text-[11px] font-bold">${it.name}</span>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div id="drop-target" onclick="u2TapDropTarget()" class="w-44 h-44 rounded-3xl border-4 border-dashed border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30 flex flex-col items-center justify-center gap-2 cursor-pointer transition-transform">
+                <span class="text-6xl">📁</span>
+                <span class="font-extrabold text-sm text-emerald-800 dark:text-emerald-200">${bi('لێرە دایبنێ', 'Drop Here')} (${u2State.droppedIcons.length}/3)</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = renderUnitHeader(2, `Stage ${u2State.stage}`) + content;
+      if (u2State.stage === 'D') setupPointerDragAndDrop();
+    }
+
+    function u2CheckMousePart(part) {
+      if (part === U2_PARTS_Q[u2State.partIdx].id) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u2State.partIdx++;
+        renderUnit2();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u2AnswerHold(correct) {
+      if (correct) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        awardUnitStars(2, 1, 30);
+        u2State.stage = 'B';
+        renderUnit2();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u2SingleClick(id) {
+      if (!u2State.clickedIcons.includes(id)) {
+        playSound('pop');
+        u2State.clickedIcons.push(id);
+        renderUnit2();
+        if (u2State.clickedIcons.length === 3) {
+          playSound('chime');
+          showToast(t('greatJob'), 'success');
+          setTimeout(() => { u2State.stage = 'C'; renderUnit2(); }, 600);
+        }
+      }
+    }
+
+    function u2HandleDoubleTap(id) {
+      if (u2State.openedChests.includes(id)) return;
+      const now = Date.now();
+      const last = u2State.lastTapTime[id] || 0;
+      if (now - last < 480) {
+        playSound('chime');
+        u2State.openedChests.push(id);
+        showToast(bi('کرایەوە! 🎉', 'Opened! 🎉'), 'success');
+        renderUnit2();
+        if (u2State.openedChests.length === 2) {
+          awardUnitStars(2, 2, 30);
+          setTimeout(() => { u2State.stage = 'D'; renderUnit2(); }, 700);
+        }
+      } else {
+        playSound('pop');
+        u2State.lastTapTime[id] = now;
+        showToast(bi('دووجار بەخێرایی کلیک بکە!', 'Tap twice quickly!'), 'info');
+      }
+    }
+
+    function u2SelectTapMove(id) {
+      playSound('pop');
+      u2State.selectedForTapMove = id;
+      renderUnit2();
+    }
+
+    function u2TapDropTarget() {
+      if (u2State.selectedForTapMove) {
+        completeDrop(u2State.selectedForTapMove);
+        u2State.selectedForTapMove = null;
+      }
+    }
+
+    function completeDrop(id) {
+      if (u2State.droppedIcons.includes(id)) return;
+      playSound('chime');
+      u2State.droppedIcons.push(id);
+      if (u2State.droppedIcons.length === 3) {
+        u2State.stage = 'A';
+        u2State.partIdx = 0;
+        u2State.clickedIcons = [];
+        u2State.openedChests = [];
+        u2State.droppedIcons = [];
+        showUnitCompleteModal(2, '🖱️', 'پاڵەوانی ماوس', 'Mouse Master');
+      } else {
+        renderUnit2();
+      }
+    }
+
+    function setupPointerDragAndDrop() {
+      const draggables = document.querySelectorAll('.draggable-icon');
+      const target = document.getElementById('drop-target');
+      if (!target) return;
+
+      draggables.forEach(el => {
+        let startX = 0, startY = 0, dragging = false;
+        el.addEventListener('pointerdown', (e) => {
+          dragging = true;
+          startX = e.clientX;
+          startY = e.clientY;
+          el.setPointerCapture(e.pointerId);
+          el.style.zIndex = '50';
+        });
+        el.addEventListener('pointermove', (e) => {
+          if (!dragging) return;
+          const dx = e.clientX - startX;
+          const dy = e.clientY - startY;
+          el.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+        });
+        el.addEventListener('pointerup', (e) => {
+          if (!dragging) return;
+          dragging = false;
+          el.style.zIndex = '';
+          const tRect = target.getBoundingClientRect();
+          const eRect = el.getBoundingClientRect();
+          const overlap = !(eRect.right < tRect.left || eRect.left > tRect.right || eRect.bottom < tRect.top || eRect.top > tRect.bottom);
+          el.style.transform = '';
+          if (overlap) {
+            completeDrop(el.getAttribute('data-drag-id'));
+          }
+        });
+      });
+    }
+
+    /* =========================================================================
+       8. UNIT 3: KEYBOARD HERO & MINI NOTEPAD
+       ========================================================================= */
+    const u3State = {
+      missionIdx: 0,
+      homeRowPressed: [],
+      notepadText: 'Hello'
+    };
+
+    const U3_MISSIONS = [
+      { type: 'homerow', keys: ['A', 'S', 'D', 'F'], ku: 'دوگمەکانی دەستی چەپ (Left Home Row) دابگرە: A S D F', en: 'Press/tap the Left Home Row keys: A S D F' },
+      { type: 'homerow', keys: ['J', 'K', 'L', ';'], ku: 'دوگمەکانی دەستی ڕاست (Right Home Row) دابگرە: J K L ;', en: 'Press/tap the Right Home Row keys: J K L ;' },
+      { type: 'special', target: 'SPACE', ku: 'بۆشایی لە نێوان وشەکان دابنێ (Leave space between words):', en: 'Leave a space between words in Notepad:' },
+      { type: 'special', target: 'ENTER', ku: 'بڕۆ سەر دێڕی نوێ (Change to a new line):', en: 'Move the Insertion Point to a new line:' },
+      { type: 'special', target: 'BACKSPACE', ku: 'هەڵەی لای چەپ بسڕەوە (Erase mistake on the left):', en: 'Erase a mistake on the left while typing:' },
+      { type: 'special', target: 'DELETE', ku: 'نووسینی لای ڕاستی Cursor بسڕەوە (Erase right of cursor):', en: 'Erase text on the right of the cursor:' },
+      { type: 'special', target: 'CAPSLOCK', ku: 'پیتی گەورە (CAPITAL letters) چالاک بکە:', en: 'Turn on CAPITAL letters:' },
+      { type: 'special', target: 'SHIFT', ku: 'کام دوگمە دادەگریت لەگەڵ دوگمەی تر بۆ نووسینی هێماکانی ! @ # ؟', en: 'Which key do you hold to type symbols like ! @ # ?' },
+      { type: 'special', target: 'ARROW', ku: 'جووڵاندنی Cursor بە دوگمەی ئاراستەکان (Arrow keys):', en: 'Move the cursor using the Arrow keys:' }
+    ];
+
+    function renderUnit3() {
+      const root = document.getElementById('app-root');
+      const m = U3_MISSIONS[u3State.missionIdx];
+
+      const row1 = ['1','2','3','4','5','6','7','8','9','0','BACKSPACE'];
+      const row2 = ['Q','W','E','R','T','Y','U','I','O','P'];
+      const row3 = ['CAPSLOCK','A','S','D','F','G','H','J','K','L',';','ENTER'];
+      const row4 = ['SHIFT','Z','X','C','V','B','N','M','DELETE'];
+      const row5 = ['CTRL','SPACE','ARROW'];
+
+      function keyBtn(k) {
+        const isHomeLeft = ['A','S','D','F'].includes(k);
+        const isHomeRight = ['J','K','L',';'].includes(k);
+        const isPressed = u3State.homeRowPressed.includes(k);
+        let bg = 'bg-white dark:bg-slate-700 text-slate-800 dark:text-white border-slate-300 dark:border-slate-600';
+        if (isHomeLeft) bg = isPressed ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-sky-100 dark:bg-sky-900/50 text-sky-900 dark:text-sky-100 border-sky-400';
+        if (isHomeRight) bg = isPressed ? 'bg-emerald-500 text-white border-emerald-600' : 'bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-100 border-amber-400';
+        if (['BACKSPACE','ENTER','CAPSLOCK','SHIFT','DELETE','CTRL','SPACE','ARROW'].includes(k)) {
+          bg = 'bg-indigo-100 dark:bg-indigo-900/60 text-indigo-900 dark:text-indigo-100 border-indigo-300 dark:border-indigo-700';
+        }
+        const label = k === 'SPACE' ? 'Spacebar' : k === 'ARROW' ? '⬅️⬆️⬇️➡️ Arrows' : k === 'CAPSLOCK' ? 'Caps Lock' : k === 'BACKSPACE' ? '⌫ Backspace' : k;
+        const width = k === 'SPACE' ? 'flex-1 max-w-[200px]' : ['BACKSPACE','ENTER','CAPSLOCK','SHIFT','ARROW'].includes(k) ? 'px-2.5 sm:px-3.5' : 'w-8 sm:w-11';
+        return `<button onclick="u3PressKey('${k}')" class="btn-3d ${bg} ${width} h-10 sm:h-11 rounded-xl border-2 font-extrabold text-[11px] sm:text-xs flex items-center justify-center select-none">${label}</button>`;
+      }
+
+      root.innerHTML = renderUnitHeader(3, `${u3State.missionIdx + 1} / ${U3_MISSIONS.length}`) + `
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-5 shadow-md space-y-4">
+          <!-- Mission Banner -->
+          <div class="bg-violet-50 dark:bg-violet-900/30 border-2 border-violet-300 dark:border-violet-700 rounded-2xl p-4 text-center">
+            <p class="font-extrabold text-sm sm:text-lg text-violet-900 dark:text-violet-100">🎯 ${bi(m.ku, m.en)}</p>
+          </div>
+
+          <!-- Simulated Notepad -->
+          <div class="rounded-2xl border-2 border-slate-300 dark:border-slate-600 overflow-hidden shadow-inner" dir="ltr">
+            <div class="bg-slate-200 dark:bg-slate-700 px-3 py-1.5 text-xs font-bold flex justify-between items-center">
+              <span>📝 Untitled - Notepad</span>
+              <span class="text-slate-500 dark:text-slate-300">Insertion Point (|)</span>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-4 min-h-[70px] font-mono text-base sm:text-lg text-slate-800 dark:text-emerald-300 whitespace-pre-wrap">${u3State.notepadText}<span class="insertion-point"></span></div>
+          </div>
+
+          <!-- Interactive On-Screen QWERTY Keyboard (Always LTR) -->
+          <div class="bg-slate-100 dark:bg-slate-900/70 p-2.5 sm:p-4 rounded-2xl space-y-2 overflow-x-auto" dir="ltr">
+            <div class="flex justify-center gap-1 sm:gap-1.5 flex-wrap">${row1.map(keyBtn).join('')}</div>
+            <div class="flex justify-center gap-1 sm:gap-1.5 flex-wrap">${row2.map(keyBtn).join('')}</div>
+            <div class="flex justify-center gap-1 sm:gap-1.5 flex-wrap">${row3.map(keyBtn).join('')}</div>
+            <div class="flex justify-center gap-1 sm:gap-1.5 flex-wrap">${row4.map(keyBtn).join('')}</div>
+            <div class="flex justify-center gap-1.5 sm:gap-2 flex-wrap">${row5.map(keyBtn).join('')}</div>
+          </div>
+          <p class="text-center text-xs text-slate-500">${bi('دەتوانیت لەسەر شاشەکە یان کیبۆردی ڕاستەقینە دوگمەکان دابگریت!', 'Works with BOTH on-screen taps and your physical keyboard!')}</p>
+        </div>
+      `;
+
+      // Physical keyboard listener
+      const onKeyDown = (e) => {
+        if (state.currentView !== 'unit3') return;
+        let k = e.key.toUpperCase();
+        if (e.key === ' ') { e.preventDefault(); k = 'SPACE'; }
+        else if (e.key === 'Enter') k = 'ENTER';
+        else if (e.key === 'Backspace') k = 'BACKSPACE';
+        else if (e.key === 'Delete') k = 'DELETE';
+        else if (e.key === 'CapsLock') k = 'CAPSLOCK';
+        else if (e.key === 'Shift') k = 'SHIFT';
+        else if (['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)) { e.preventDefault(); k = 'ARROW'; }
+        u3PressKey(k);
+      };
+      window.addEventListener('keydown', onKeyDown);
+      activeCleanup = () => window.removeEventListener('keydown', onKeyDown);
+    }
+
+    function u3PressKey(k) {
+      const m = U3_MISSIONS[u3State.missionIdx];
+      if (m.type === 'homerow') {
+        if (m.keys.includes(k)) {
+          if (!u3State.homeRowPressed.includes(k)) {
+            playSound('pop');
+            u3State.homeRowPressed.push(k);
+            u3State.notepadText += k;
+            if (u3State.homeRowPressed.length === m.keys.length) {
+              playSound('chime');
+              showToast(t('greatJob'), 'success');
+              u3State.homeRowPressed = [];
+              u3State.missionIdx++;
+              if (u3State.missionIdx === 2) awardUnitStars(3, 1, 30);
+            }
+            renderUnit3();
+          }
+        } else {
+          playSound('oops');
+          showToast(t('tryAgain'), 'error');
+        }
+      } else {
+        if (k === m.target) {
+          playSound('chime');
+          if (k === 'SPACE') u3State.notepadText += ' World';
+          if (k === 'ENTER') u3State.notepadText += '\nLine 2';
+          if (k === 'BACKSPACE') u3State.notepadText = u3State.notepadText.slice(0, -1);
+          if (k === 'CAPSLOCK') u3State.notepadText += ' ABC';
+          if (k === 'SHIFT') u3State.notepadText += ' !@#';
+          showToast(t('greatJob'), 'success');
+          u3State.missionIdx++;
+          if (u3State.missionIdx >= U3_MISSIONS.length) {
+            u3State.missionIdx = 0;
+            u3State.notepadText = 'Hello';
+            showUnitCompleteModal(3, '⌨️', 'پاڵەوانی کیبۆرد', 'Keyboard Hero');
+            return;
+          }
+          renderUnit3();
+        } else {
+          playSound('oops');
+          showToast(t('tryAgain'), 'error');
+        }
+      }
+    }
+
+    /* =========================================================================
+       9. UNIT 4: WINDOWS 10 INTERFACE
+       ========================================================================= */
+    const u4State = {
+      stage: 'A', // A: Desktop Areas, B: Files & Drives, C: Folder & Window Actions
+      deskIdx: 0,
+      sortIdx: 0,
+      actionStep: 0,
+      folderCreated: false,
+      folderRenamed: false,
+      junkDeleted: false,
+      winState: 'normal' // normal, min, max, closed
+    };
+
+    const U4_DESKTOP_QS = [
+      { id: 'icons', ku: 'کلیک لەسەر ئایکۆنەکان (Icons) بکە:', en: 'Click on the Desktop Icons:' },
+      { id: 'taskbar', ku: 'کلیک لەسەر Taskbar (هێڵی خوارەوەی شاشە) بکە:', en: 'Click on the Taskbar (bottom horizontal bar):' },
+      { id: 'start', ku: 'کلیک لەسەر دوگمەی Start بکە:', en: 'Click on the Start button:' },
+      { id: 'bg', ku: 'کلیک لەسەر باکگراوندی شاشە (Background / Wallpaper) بکە:', en: 'Click on the Desktop Background (Wallpaper):' }
+    ];
+
+    const U4_SORT_QS = [
+      { icon: '📘', name: 'Homework.docx (Word)', target: 'docs', ku: 'ئەم فایلە دەچێتە کام فۆڵدەر؟', en: 'Which folder does this file belong to?' },
+      { icon: '🖼️', name: 'Cat.JPG', target: 'pics', ku: 'ئەم فایلە دەچێتە کام فۆڵدەر؟', en: 'Which folder does this file belong to?' },
+      { icon: '🎵', name: 'Music.MP3', target: 'audio', ku: 'ئەم فایلە دەچێتە کام فۆڵدەر؟', en: 'Which folder does this file belong to?' },
+      { icon: '🎬', name: 'Cartoon.MOV', target: 'videos', ku: 'ئەم فایلە دەچێتە کام فۆڵدەر؟', en: 'Which folder does this file belong to?' },
+      { icon: '💿', name: 'DVD RW Drive', target: 'drive', ku: 'فایل و فۆڵدەرەکان لەسەر چی خەزن دەکرێن؟ (Drive)', en: 'Where do we store files and folders? (Drive)' }
+    ];
+
+    function renderUnit4() {
+      const root = document.getElementById('app-root');
+      let content = '';
+
+      if (u4State.stage === 'A') {
+        const q = U4_DESKTOP_QS[u4State.deskIdx];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-5 shadow-md space-y-4">
+            <div class="bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 rounded-2xl p-3.5 text-center font-extrabold text-base sm:text-lg">
+              🪟 ${bi(q.ku, q.en)}
+            </div>
+            <!-- Simulated Windows 10 Desktop -->
+            <div onclick="u4ClickDesk('bg')" class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-blue-900 via-sky-700 to-indigo-900 h-72 sm:h-80 border-4 border-slate-700 select-none cursor-pointer" dir="ltr">
+              <!-- Icons Column -->
+              <div onclick="event.stopPropagation(); u4ClickDesk('icons')" class="absolute top-3 left-3 flex flex-col gap-3 p-2 rounded-xl hover:bg-white/15 border border-transparent hover:border-white/40 transition">
+                <div class="text-center text-white text-xs"><div class="text-2xl">💻</div>This PC</div>
+                <div class="text-center text-white text-xs"><div class="text-2xl">🗑️</div>Recycle Bin</div>
+                <div class="text-center text-white text-xs"><div class="text-2xl">📁</div>School</div>
+              </div>
+              <!-- Center Logo -->
+              <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-30 text-white text-3xl font-extrabold">
+                WINDOWS 10
+              </div>
+              <!-- Taskbar -->
+              <div onclick="event.stopPropagation(); u4ClickDesk('taskbar')" class="absolute bottom-0 inset-x-0 h-11 bg-slate-900/90 flex items-center justify-between px-2 border-t border-white/10">
+                <div class="flex items-center gap-2">
+                  <button onclick="event.stopPropagation(); u4ClickDesk('start')" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-500 text-white rounded-lg font-bold text-sm">🪟 Start</button>
+                  <div class="hidden sm:block bg-white/15 text-white/70 text-xs px-3 py-1.5 rounded-md">🔍 Type here to search</div>
+                </div>
+                <div class="text-white/80 text-xs font-mono">12:00 PM</div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (u4State.stage === 'B') {
+        const q = U4_SORT_QS[u4State.sortIdx];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-5 text-center">
+            <div class="text-xs font-bold text-slate-500">${bi('قۆناغی B: فایل، فۆڵدەر و درایڤەکان', 'Stage B: Files, Folders & Drives')} (${u4State.sortIdx + 1}/${U4_SORT_QS.length})</div>
+            <div class="bg-sky-50 dark:bg-sky-900/30 border-2 border-sky-300 rounded-2xl p-4">
+              <div class="text-5xl mb-1">${q.icon}</div>
+              <div class="font-extrabold text-lg">${q.name}</div>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mt-1">${bi(q.ku, q.en)}</p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+              <button onclick="u4PickSort('docs')" class="btn-3d bg-blue-100 dark:bg-blue-900/40 border-2 border-blue-300 p-3 rounded-2xl font-bold text-sm">📁 Documents</button>
+              <button onclick="u4PickSort('pics')" class="btn-3d bg-pink-100 dark:bg-pink-900/40 border-2 border-pink-300 p-3 rounded-2xl font-bold text-sm">📁 Pictures</button>
+              <button onclick="u4PickSort('audio')" class="btn-3d bg-purple-100 dark:bg-purple-900/40 border-2 border-purple-300 p-3 rounded-2xl font-bold text-sm">📁 Audio</button>
+              <button onclick="u4PickSort('videos')" class="btn-3d bg-amber-100 dark:bg-amber-900/40 border-2 border-amber-300 p-3 rounded-2xl font-bold text-sm">📁 Videos</button>
+              <button onclick="u4PickSort('drive')" class="btn-3d bg-emerald-100 dark:bg-emerald-900/40 border-2 border-emerald-300 p-3 rounded-2xl font-bold text-sm col-span-2 sm:col-span-1">💾 Drive</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const prompts = [
+          bi('١. فۆڵدەرێکی نوێ دروست بکە (New → Folder)', '1. Create a New Folder (Menu → New → Folder)'),
+          bi('٢. ناوی فۆڵدەرەکە بگۆڕە بۆ MyWork (Rename)', '2. Rename the folder to MyWork'),
+          bi('٣. فایلی زیادە بسڕەوە تا بچێتە Recycle Bin (Delete)', '3. Delete the junk file so it goes to Recycle Bin'),
+          bi('٤. لە پەنجەرەی Notepad کلیک لە Maximize (□) پاشان Close (X) بکە!', '4. On the Notepad window, click Maximize (□) then Close (X)!')
+        ];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-4">
+            <div class="bg-emerald-50 dark:bg-emerald-900/30 border-2 border-emerald-300 rounded-2xl p-3.5 text-center font-extrabold text-sm sm:text-base">
+              🛠️ ${prompts[u4State.actionStep]}
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              ${u4State.actionStep === 0 ? `<button onclick="u4DoAction('create')" class="btn-3d bg-sky-500 text-white px-5 py-3 rounded-2xl font-bold">➕ New → Folder</button>` : ''}
+              ${u4State.actionStep === 1 ? `<button onclick="u4DoAction('rename')" class="btn-3d bg-amber-500 text-white px-5 py-3 rounded-2xl font-bold">✏️ Rename → "MyWork"</button>` : ''}
+              ${u4State.actionStep === 2 ? `<button onclick="u4DoAction('delete')" class="btn-3d bg-rose-500 text-white px-5 py-3 rounded-2xl font-bold">🗑️ Delete Junk.txt → Recycle Bin</button>` : ''}
+            </div>
+
+            <!-- Visual Feedback Area -->
+            <div class="bg-sky-900 text-white rounded-2xl p-4 min-h-[160px] flex flex-col justify-between gap-4" dir="ltr">
+              <div class="flex gap-5 items-center flex-wrap">
+                <div class="text-center text-xs"><div class="text-3xl">🗑️</div>Recycle Bin ${u4State.junkDeleted ? '(1)' : '(0)'}</div>
+                ${!u4State.junkDeleted ? `<div class="text-center text-xs"><div class="text-3xl">📄</div>Junk.txt</div>` : ''}
+                ${u4State.folderCreated ? `<div class="text-center text-xs animate-pop"><div class="text-3xl">📁</div>${u4State.folderRenamed ? 'MyWork' : 'New folder'}</div>` : ''}
+              </div>
+
+              ${u4State.actionStep === 3 ? `
+                <div class="bg-white text-slate-800 rounded-xl shadow-lg overflow-hidden border-2 border-slate-300 transition-all ${u4State.winState === 'max' ? 'scale-105' : ''}">
+                  <div class="bg-slate-200 px-3 py-1.5 flex items-center justify-between text-xs font-bold">
+                    <span>📝 Untitled - Notepad (Title bar)</span>
+                    <div class="flex gap-1.5">
+                      <button onclick="u4WinBtn('min')" class="w-7 h-7 rounded bg-slate-300 hover:bg-slate-400 font-extrabold">_</button>
+                      <button onclick="u4WinBtn('max')" class="w-7 h-7 rounded bg-amber-300 hover:bg-amber-400 font-extrabold">□</button>
+                      <button onclick="u4WinBtn('close')" class="w-7 h-7 rounded bg-rose-500 text-white hover:bg-rose-600 font-extrabold">X</button>
+                    </div>
+                  </div>
+                  <div class="p-3 text-xs text-slate-500">File &nbsp; Edit &nbsp; Format &nbsp; View &nbsp; Help (Menu bar)</div>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = renderUnitHeader(4, `Stage ${u4State.stage}`) + content;
+    }
+
+    function u4ClickDesk(area) {
+      if (area === U4_DESKTOP_QS[u4State.deskIdx].id) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u4State.deskIdx++;
+        if (u4State.deskIdx >= U4_DESKTOP_QS.length) {
+          awardUnitStars(4, 1, 30);
+          u4State.stage = 'B';
+          u4State.deskIdx = 0;
+        }
+        renderUnit4();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u4PickSort(choice) {
+      if (choice === U4_SORT_QS[u4State.sortIdx].target) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u4State.sortIdx++;
+        if (u4State.sortIdx >= U4_SORT_QS.length) {
+          awardUnitStars(4, 2, 30);
+          u4State.stage = 'C';
+          u4State.sortIdx = 0;
+        }
+        renderUnit4();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u4DoAction(act) {
+      playSound('chime');
+      if (act === 'create') { u4State.folderCreated = true; u4State.actionStep = 1; }
+      if (act === 'rename') { u4State.folderRenamed = true; u4State.actionStep = 2; }
+      if (act === 'delete') { u4State.junkDeleted = true; u4State.actionStep = 3; }
+      renderUnit4();
+    }
+
+    function u4WinBtn(btn) {
+      if (btn === 'min') {
+        playSound('pop');
+        showToast(bi('Minimize پەنجەرەکە دەشارێتەوە!', 'Minimize hides the window!'), 'info');
+      } else if (btn === 'max') {
+        playSound('chime');
+        u4State.winState = 'max';
+        showToast(bi('Maximize پەنجەرەکە گەورە دەکات! ئێستا X دابگرە.', 'Maximize resizes the window! Now click X.'), 'success');
+        renderUnit4();
+      } else if (btn === 'close') {
+        u4State.stage = 'A';
+        u4State.actionStep = 0;
+        u4State.folderCreated = false;
+        u4State.folderRenamed = false;
+        u4State.junkDeleted = false;
+        u4State.winState = 'normal';
+        showUnitCompleteModal(4, '🪟', 'شارەزای ویندۆز ١٠', 'Windows 10 Explorer');
+      }
+    }
+
+    /* =========================================================================
+       10. UNIT 5: WORDPAD DOCUMENT (Live Interactive Styling Studio)
+       ========================================================================= */
+    const u5State = {
+      mission: 0,
+      bold: false, italic: false, underline: false,
+      color: '#1e293b', align: 'left',
+      font: 'Calibri', size: 22,
+      orientation: 'portrait',
+      copied: false, pasted: false, saved: false
+    };
+
+    const U5_MISSIONS = [
+      { ku: '١. وشەی "Computer" بکە بە Bold (B) و Italic (I) و Underline (U)!', en: '1. Style "Computer" with Bold (B), Italic (I), and Underline (U)!' },
+      { ku: '٢. ڕەنگی نووسینەکە بکە بە شین (Blue) و بیخە ناوەڕاست (Align Center)!', en: '2. Change Font Color to Blue and set Alignment to Center!' },
+      { ku: '٣. کلیک لە Copy بکە پاشان Paste بۆ دووبارەکردنەوەی وشەکە!', en: '3. Click Copy and then Paste to duplicate the text!' },
+      { ku: '٤. شێوازی لاپەڕە (Orientation) بگۆڕە بۆ Landscape!', en: '4. Change Page Orientation from Portrait to Landscape!' },
+      { ku: '٥. کلیک لە Save (Ctrl+S) بکە تا نووسینەکەت لەدەست نەچێت!', en: '5. Click Save (Ctrl+S) so you don\'t lose your work when switching off!' }
+    ];
+
+    function renderUnit5() {
+      const root = document.getElementById('app-root');
+      const m = U5_MISSIONS[u5State.mission];
+
+      root.innerHTML = renderUnitHeader(5, `${u5State.mission + 1} / ${U5_MISSIONS.length}`) + `
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-4 sm:p-5 shadow-md space-y-4">
+          <div class="bg-pink-50 dark:bg-pink-900/30 border-2 border-pink-300 rounded-2xl p-3.5 text-center font-extrabold text-sm sm:text-base text-pink-900 dark:text-pink-100">
+            📝 ${bi(m.ku, m.en)}
+          </div>
+
+          <!-- WordPad Toolbar -->
+          <div class="bg-slate-100 dark:bg-slate-900 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-wrap gap-2 items-center justify-center" dir="ltr">
+            <button onclick="u5Action('save')" class="btn-3d bg-emerald-500 text-white px-3 py-1.5 rounded-xl text-xs font-bold">💾 Save</button>
+            <button onclick="u5Action('copy')" class="btn-3d bg-white dark:bg-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold border">📋 Copy</button>
+            <button onclick="u5Action('paste')" class="btn-3d bg-white dark:bg-slate-700 px-3 py-1.5 rounded-xl text-xs font-bold border">📄 Paste</button>
+            <span class="opacity-30">|</span>
+            <button onclick="u5Action('bold')" class="btn-3d w-9 h-9 rounded-xl font-extrabold border ${u5State.bold ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700'}">B</button>
+            <button onclick="u5Action('italic')" class="btn-3d w-9 h-9 rounded-xl italic font-serif font-bold border ${u5State.italic ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700'}">I</button>
+            <button onclick="u5Action('underline')" class="btn-3d w-9 h-9 rounded-xl underline font-bold border ${u5State.underline ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700'}">U</button>
+            <span class="opacity-30">|</span>
+            <button onclick="u5Action('blue')" class="btn-3d px-3 py-1.5 rounded-xl text-xs font-bold bg-blue-600 text-white">🔵 Blue</button>
+            <button onclick="u5Action('red')" class="btn-3d px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-500 text-white">🔴 Red</button>
+            <button onclick="u5Action('center')" class="btn-3d px-3 py-1.5 rounded-xl text-xs font-bold border ${u5State.align === 'center' ? 'bg-indigo-600 text-white' : 'bg-white dark:bg-slate-700'}">↔️ Center</button>
+            <button onclick="u5Action('landscape')" class="btn-3d px-3 py-1.5 rounded-xl text-xs font-bold border ${u5State.orientation === 'landscape' ? 'bg-amber-500 text-white' : 'bg-white dark:bg-slate-700'}">🖼️ Landscape</button>
+          </div>
+
+          <!-- Live Paper Preview -->
+          <div class="flex justify-center py-2">
+            <div class="bg-white text-slate-900 shadow-lg border-2 border-slate-300 rounded-xl p-6 transition-all duration-300 ${u5State.orientation === 'landscape' ? 'w-full max-w-lg min-h-[140px]' : 'w-64 min-h-[190px]'}" style="text-align: ${u5State.align};">
+              <p style="font-weight:${u5State.bold ? '800' : '400'}; font-style:${u5State.italic ? 'italic' : 'normal'}; text-decoration:${u5State.underline ? 'underline' : 'none'}; color:${u5State.color}; font-size:${u5State.size}px;">
+                Computer
+              </p>
+              ${u5State.pasted ? `<p class="mt-2 text-indigo-600 font-bold">Computer (Pasted!)</p>` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function u5Action(act) {
+      playSound('pop');
+      if (act === 'bold') u5State.bold = !u5State.bold;
+      if (act === 'italic') u5State.italic = !u5State.italic;
+      if (act === 'underline') u5State.underline = !u5State.underline;
+      if (act === 'blue') u5State.color = '#2563eb';
+      if (act === 'red') u5State.color = '#e11d48';
+      if (act === 'center') u5State.align = 'center';
+      if (act === 'copy') { u5State.copied = true; showToast(bi('کۆپی کرا! ئێستا Paste دابگرە.', 'Copied! Now click Paste.'), 'info'); }
+      if (act === 'paste') {
+        if (u5State.copied) u5State.pasted = true;
+        else showToast(bi('سەرەتا Copy دابگرە!', 'Click Copy first!'), 'error');
+      }
+      if (act === 'landscape') u5State.orientation = 'landscape';
+      if (act === 'save') u5State.saved = true;
+
+      // Check Mission Completion
+      if (u5State.mission === 0 && u5State.bold && u5State.italic && u5State.underline) {
+        playSound('chime'); showToast(t('greatJob'), 'success'); u5State.mission = 1;
+      } else if (u5State.mission === 1 && u5State.color === '#2563eb' && u5State.align === 'center') {
+        playSound('chime'); showToast(t('greatJob'), 'success'); u5State.mission = 2; awardUnitStars(5, 1, 30);
+      } else if (u5State.mission === 2 && u5State.pasted) {
+        playSound('chime'); showToast(t('greatJob'), 'success'); u5State.mission = 3;
+      } else if (u5State.mission === 3 && u5State.orientation === 'landscape') {
+        playSound('chime'); showToast(t('greatJob'), 'success'); u5State.mission = 4; awardUnitStars(5, 2, 30);
+      } else if (u5State.mission === 4 && u5State.saved) {
+        u5State.mission = 0; u5State.bold = u5State.italic = u5State.underline = u5State.copied = u5State.pasted = u5State.saved = false;
+        u5State.color = '#1e293b'; u5State.align = 'left'; u5State.orientation = 'portrait';
+        showUnitCompleteModal(5, '📝', 'نووسەری وۆردپاد', 'WordPad Designer');
+        return;
+      }
+      renderUnit5();
+    }
+
+    /* =========================================================================
+       11. UNIT 6: MS PAINT (Tool Matcher + Real Playable HTML5 Canvas Studio)
+       ========================================================================= */
+    const u6State = {
+      stage: 'A', // A: Tool Matcher, B: Real Paint Canvas
+      qIdx: 0,
+      tool: 'pencil',
+      color: '#ef4444',
+      size: 5,
+      quest: { shape: false, brush: false, undoOrErase: false },
+      history: []
+    };
+
+    const U6_TOOL_QS = [
+      { target: 'fill', ku: 'کام ئامراز بۆ پڕکردنەوەی شێوەکان بە ڕەنگ (Fill with Color) بەکاردێت؟', en: 'Which tool fills shapes with colour?' },
+      { target: 'eraser', ku: 'کام ئامراز بۆ سڕینەوەی هەڵەکان (Eraser tool) بەکاردێت؟', en: 'Which tool is used to correct mistakes?' },
+      { target: 'shapes', ku: 'بۆ کێشانی بازنە (Oval) و لاکێشە (Rectangle) و سێگۆشە (Triangle)؟', en: 'Used to draw Oval, Rectangle, and Triangle:' },
+      { target: 'undo', ku: 'بۆ گەڕانەوە لە دوایین کار (Undo button)؟', en: 'Which button undoes your last drawing action?' }
+    ];
+
+    function renderUnit6() {
+      const root = document.getElementById('app-root');
+
+      if (u6State.stage === 'A') {
+        const q = U6_TOOL_QS[u6State.qIdx];
+        const tools = [
+          { id: 'pencil', icon: '✏️', name: 'Pencil' },
+          { id: 'fill', icon: '🪣', name: 'Fill with Color' },
+          { id: 'eraser', icon: '🧽', name: 'Eraser' },
+          { id: 'shapes', icon: '🔺', name: 'Shapes Box' },
+          { id: 'brushes', icon: '🖌️', name: 'Brushes Box' },
+          { id: 'undo', icon: '↩️', name: 'Undo' }
+        ];
+        root.innerHTML = renderUnitHeader(6, 'Stage A') + `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-5 text-center">
+            <div class="bg-fuchsia-50 dark:bg-fuchsia-900/30 border-2 border-fuchsia-300 rounded-2xl p-4 font-extrabold text-base sm:text-lg">
+              🎨 ${bi(q.ku, q.en)}
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              ${tools.map(tl => `
+                <button onclick="u6CheckTool('${tl.id}')" class="btn-3d bg-slate-50 dark:bg-slate-700 hover:bg-fuchsia-100 border-2 border-slate-200 dark:border-slate-600 rounded-2xl p-4 flex flex-col items-center gap-1.5">
+                  <span class="text-4xl">${tl.icon}</span>
+                  <span class="font-extrabold text-sm">${tl.name}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        const colors = ['#0f172a', '#ef4444', '#f97316', '#eab308', '#22c55e', '#3b82f6', '#a855f7', '#ec4899'];
+        const allDone = u6State.quest.shape && u6State.quest.brush && u6State.quest.undoOrErase;
+
+        root.innerHTML = renderUnitHeader(6, 'Paint Studio') + `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-3.5 sm:p-5 shadow-md space-y-3">
+            <!-- 3-Step Drawing Quest -->
+            <div class="bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-200 dark:border-indigo-700 rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
+              <span>${u6State.quest.shape ? '✅' : '⬜'} ${bi('١. شێوەیەک بکێشە', '1. Draw a Shape')}</span>
+              <span>${u6State.quest.brush ? '✅' : '⬜'} ${bi('٢. بە Brush/Pencil وێنە بکێشە', '2. Draw with Brush/Pencil')}</span>
+              <span>${u6State.quest.undoOrErase ? '✅' : '⬜'} ${bi('٣. Eraser یان Undo تاقیبکەوە', '3. Try Eraser or Undo')}</span>
+              ${allDone ? `<button onclick="u6FinishPaint()" class="btn-3d bg-emerald-500 text-white px-3 py-1.5 rounded-xl font-extrabold animate-bounce">🏆 ${t('completeUnit')}</button>` : ''}
+            </div>
+
+            <!-- Paint Toolbar -->
+            <div class="flex flex-wrap gap-1.5 items-center justify-center bg-slate-100 dark:bg-slate-900 p-2 rounded-2xl" dir="ltr">
+              ${[
+                { id: 'pencil', icon: '✏️' }, { id: 'brush', icon: '🖌️' }, { id: 'eraser', icon: '🧽' },
+                { id: 'rect', icon: '⬜' }, { id: 'oval', icon: '⭕' }, { id: 'tri', icon: '🔺' }
+              ].map(b => `
+                <button onclick="u6SetTool('${b.id}')" class="btn-3d w-10 h-10 rounded-xl text-lg flex items-center justify-center border-2 ${u6State.tool === b.id ? 'bg-indigo-600 text-white border-indigo-400' : 'bg-white dark:bg-slate-700 border-slate-300 dark:border-slate-600'}">${b.icon}</button>
+              `).join('')}
+              <span class="opacity-30">|</span>
+              ${[3, 7, 14].map(sz => `
+                <button onclick="u6SetSize(${sz})" class="w-8 h-8 rounded-xl border-2 flex items-center justify-center ${u6State.size === sz ? 'bg-amber-400 border-amber-600' : 'bg-white dark:bg-slate-700 border-slate-300'}">
+                  <span class="rounded-full bg-slate-800 dark:bg-white block" style="width:${sz}px;height:${sz}px;"></span>
+                </button>
+              `).join('')}
+              <span class="opacity-30">|</span>
+              <button onclick="u6Undo()" class="btn-3d px-2.5 h-9 rounded-xl bg-amber-100 text-amber-900 font-bold text-xs">↩️ Undo</button>
+              <button onclick="u6ClearCanvas()" class="btn-3d px-2.5 h-9 rounded-xl bg-rose-100 text-rose-800 font-bold text-xs">🗑️ Clear</button>
+            </div>
+
+            <!-- Color Palette -->
+            <div class="flex flex-wrap gap-2 justify-center">
+              ${colors.map(c => `
+                <button onclick="u6SetColor('${c}')" class="w-8 h-8 rounded-full border-4 transition-transform ${u6State.color === c ? 'scale-125 border-slate-800 dark:border-white' : 'border-white dark:border-slate-700'}" style="background:${c};"></button>
+              `).join('')}
+            </div>
+
+            <!-- Responsive HTML5 Canvas -->
+            <div class="w-full rounded-2xl overflow-hidden border-4 border-slate-300 dark:border-slate-600 bg-white touch-none">
+              <canvas id="paint-canvas" class="w-full h-64 sm:h-80 block cursor-crosshair"></canvas>
+            </div>
+          </div>
+        `;
+        initPaintCanvas();
+      }
+    }
+
+    function u6CheckTool(id) {
+      if (id === U6_TOOL_QS[u6State.qIdx].target) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u6State.qIdx++;
+        if (u6State.qIdx >= U6_TOOL_QS.length) {
+          awardUnitStars(6, 1, 30);
+          u6State.stage = 'B';
+          u6State.qIdx = 0;
+        }
+        renderUnit6();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    function u6SetTool(t) { playSound('pop'); u6State.tool = t; renderUnit6(); }
+    function u6SetSize(s) { playSound('pop'); u6State.size = s; renderUnit6(); }
+    function u6SetColor(c) { playSound('pop'); u6State.color = c; renderUnit6(); }
+
+    let paintCtx = null, paintCanvas = null;
+
+    function initPaintCanvas() {
+      paintCanvas = document.getElementById('paint-canvas');
+      if (!paintCanvas) return;
+      const rect = paintCanvas.getBoundingClientRect();
+      paintCanvas.width = rect.width || 600;
+      paintCanvas.height = rect.height || 300;
+      paintCtx = paintCanvas.getContext('2d');
+      paintCtx.fillStyle = '#ffffff';
+      paintCtx.fillRect(0, 0, paintCanvas.width, paintCanvas.height);
+
+      // Restore last snapshot if available
+      if (u6State.history.length > 0) {
+        const img = new Image();
+        img.onload = () => paintCtx.drawImage(img, 0, 0);
+        img.src = u6State.history[u6State.history.length - 1];
+      }
+
+      let drawing = false, startX = 0, startY = 0, snap = null;
+
+      function getPos(e) {
+        const r = paintCanvas.getBoundingClientRect();
+        return { x: e.clientX - r.left, y: e.clientY - r.top };
+      }
+
+      paintCanvas.addEventListener('pointerdown', (e) => {
+        drawing = true;
+        paintCanvas.setPointerCapture(e.pointerId);
+        const pos = getPos(e);
+        startX = pos.x; startY = pos.y;
+        snap = paintCtx.getImageData(0, 0, paintCanvas.width, paintCanvas.height);
+        paintCtx.beginPath();
+        paintCtx.moveTo(startX, startY);
+      });
+
+      paintCanvas.addEventListener('pointermove', (e) => {
+        if (!drawing) return;
+        const pos = getPos(e);
+        paintCtx.lineCap = 'round';
+        paintCtx.lineJoin = 'round';
+
+        if (u6State.tool === 'pencil' || u6State.tool === 'brush' || u6State.tool === 'eraser') {
+          paintCtx.strokeStyle = u6State.tool === 'eraser' ? '#ffffff' : u6State.color;
+          paintCtx.lineWidth = u6State.tool === 'brush' ? u6State.size * 2 : u6State.tool === 'eraser' ? u6State.size * 3 : u6State.size;
+          paintCtx.lineTo(pos.x, pos.y);
+          paintCtx.stroke();
+        } else {
+          paintCtx.putImageData(snap, 0, 0);
+          paintCtx.strokeStyle = u6State.color;
+          paintCtx.lineWidth = u6State.size;
+          paintCtx.beginPath();
+          if (u6State.tool === 'rect') {
+            paintCtx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
+          } else if (u6State.tool === 'oval') {
+            const rx = Math.abs(pos.x - startX) / 2;
+            const ry = Math.abs(pos.y - startY) / 2;
+            paintCtx.ellipse((startX + pos.x) / 2, (startY + pos.y) / 2, rx, ry, 0, 0, Math.PI * 2);
+            paintCtx.stroke();
+          } else if (u6State.tool === 'tri') {
+            paintCtx.moveTo((startX + pos.x) / 2, startY);
+            paintCtx.lineTo(startX, pos.y);
+            paintCtx.lineTo(pos.x, pos.y);
+            paintCtx.closePath();
+            paintCtx.stroke();
+          }
+        }
+      });
+
+      paintCanvas.addEventListener('pointerup', () => {
+        if (!drawing) return;
+        drawing = false;
+        u6State.history.push(paintCanvas.toDataURL());
+        if (u6State.history.length > 15) u6State.history.shift();
+
+        let updated = false;
+        if (['rect', 'oval', 'tri'].includes(u6State.tool) && !u6State.quest.shape) { u6State.quest.shape = true; updated = true; }
+        if (['pencil', 'brush'].includes(u6State.tool) && !u6State.quest.brush) { u6State.quest.brush = true; updated = true; }
+        if (u6State.tool === 'eraser' && !u6State.quest.undoOrErase) { u6State.quest.undoOrErase = true; updated = true; }
+        if (updated) {
+          playSound('chime');
+          renderUnit6();
+        }
+      });
+    }
+
+    function u6Undo() {
+      playSound('pop');
+      if (u6State.history.length > 1) u6State.history.pop();
+      else u6State.history = [];
+      if (!u6State.quest.undoOrErase) { u6State.quest.undoOrErase = true; playSound('chime'); }
+      renderUnit6();
+    }
+
+    function u6ClearCanvas() {
+      playSound('pop');
+      u6State.history = [];
+      renderUnit6();
+    }
+
+    function u6FinishPaint() {
+      u6State.stage = 'A';
+      u6State.quest = { shape: false, brush: false, undoOrErase: false };
+      u6State.history = [];
+      showUnitCompleteModal(6, '🎨', 'هونەرمەندی پەینت', 'MS Paint Artist');
+    }
+
+    /* =========================================================================
+       12. UNIT 7: HEALTH, SAFETY & ETHICS (Posture Patrol + Safety Inspector)
+       ========================================================================= */
+    const u7State = {
+      stage: 'A', // A: Posture Patrol, B: Safety Inspector
+      checkedPosture: [],
+      safetyIdx: 0
+    };
+
+    const U7_POSTURE_HABITS = [
+      { id: 'straight', icon: '🪑', ku: 'پشتت ڕێک دابنیشە (Sit up straight)', en: 'Sit up straight & back supported' },
+      { id: 'eyes', icon: '👀', ku: 'چاوەکانت هاوئاستی سەرەوەی شاشە بێت (Eyes level with monitor)', en: 'Eyes level with top of screen' },
+      { id: 'arms', icon: '💪', ku: 'شان و قۆڵت ئاسوودە بن (Shoulders & arms relaxed)', en: 'Shoulders relaxed & elbows close' },
+      { id: 'wrist', icon: '🖐️', ku: 'مەچەکت ڕێک بێت لەگەڵ قۆڵت (Wrist straight with forearm)', en: 'Wrist in straight line with forearm' },
+      { id: 'feet', icon: '👟', ku: 'پێیەکانت لەسەر زەوی بن (Feet flat on the floor)', en: 'Feet flat on the floor' }
+    ];
+
+    const U7_SAFETY_SCENARIOS = [
+      { safe: false, icon: '⚡🔌', ku: 'دەستدان لە پلاکی کارەبا (Touching electrical sockets)', en: 'Touching electrical sockets' },
+      { safe: false, icon: '📎💻', ku: 'خستنەناوەوەی شت بۆ ناو بەشەکانی کۆمپیوتەر', en: 'Inserting objects into computer parts' },
+      { safe: true, icon: '🪑😊', ku: 'دانیشتن بە ڕێکی و بەکارهێنانی کۆمپیوتەر بە هێمنی', en: 'Sitting properly in the computer lab' },
+      { safe: false, icon: '🏃‍♂️💨', ku: 'ڕاکردن و یاریکردن لە ناو تاقیگەی کۆمپیوتەر', en: 'Running and playing in the computer lab' },
+      { safe: false, icon: '💧🖐️', ku: 'دەستدان لە کۆمپیوتەر بە دەستی تەڕ (Wet hands)', en: 'Touching computer parts with wet hands' },
+      { safe: false, icon: '🔨⌨️', ku: 'لێدانی دوگمەکانی کیبۆرد بە توندی (Hitting keys too hard)', en: 'Hitting keyboard keys too hard' }
+    ];
+
+    function renderUnit7() {
+      const root = document.getElementById('app-root');
+      let content = '';
+
+      if (u7State.stage === 'A') {
+        const allChecked = u7State.checkedPosture.length === U7_POSTURE_HABITS.length;
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-4">
+            <div class="bg-lime-50 dark:bg-lime-900/30 border-2 border-lime-400 rounded-2xl p-4 text-center">
+              <h2 class="font-extrabold text-lg">🧍 ${bi('قۆناغی A: دانیشتنی دروست (Posture Patrol)', 'Stage A: Good Sitting Posture Patrol')}</h2>
+              <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1">${bi('کلیک لە هەر ٥ یاسای دانیشتنی دروست بکە بۆ پاراستنی مل، پشت، مەچەک و چاوەکانت!', 'Tap all 5 good posture habits to prevent Neck, Back, Wrist & Eye pain!')}</p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${U7_POSTURE_HABITS.map(h => {
+                const done = u7State.checkedPosture.includes(h.id);
+                return `
+                  <button onclick="u7TogglePosture('${h.id}')" class="btn-3d text-start p-4 rounded-2xl border-2 flex items-center gap-3 ${done ? 'bg-emerald-100 dark:bg-emerald-900/40 border-emerald-500' : 'bg-slate-50 dark:bg-slate-700 border-slate-200 dark:border-slate-600'}">
+                    <span class="text-3xl">${done ? '✅' : h.icon}</span>
+                    <span class="font-bold text-sm">${bi(h.ku, h.en)}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${allChecked ? `
+              <div class="text-center pt-2">
+                <button onclick="u7NextStage()" class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold px-6 py-3 rounded-2xl">
+                  ${t('nextStage')} ➡️
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      } else {
+        const sc = U7_SAFETY_SCENARIOS[u7State.safetyIdx];
+        content = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 shadow-md space-y-5 text-center">
+            <div class="text-xs font-bold text-slate-500">${bi('قۆناغی B: پشکنەری سەلامەتی تاقیگە', 'Stage B: Lab Safety Inspector')} (${u7State.safetyIdx + 1}/${U7_SAFETY_SCENARIOS.length})</div>
+            <div class="bg-sky-50 dark:bg-slate-700 border-2 border-sky-200 dark:border-slate-600 rounded-3xl p-6 space-y-2">
+              <div class="text-6xl">${sc.icon}</div>
+              <p class="font-extrabold text-lg sm:text-xl">${bi(sc.ku, sc.en)}</p>
+            </div>
+            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto">
+              <button onclick="u7CheckSafety(true)" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-4 rounded-2xl text-base sm:text-lg">
+                ✅ ${bi('سەلامەتە', 'Safe')}
+              </button>
+              <button onclick="u7CheckSafety(false)" class="btn-3d bg-rose-500 hover:bg-rose-600 text-white font-extrabold py-4 rounded-2xl text-base sm:text-lg">
+                ❌ ${bi('ناسەلامەتە', 'Unsafe')}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      root.innerHTML = renderUnitHeader(7, `Stage ${u7State.stage}`) + content;
+    }
+
+    function u7TogglePosture(id) {
+      if (!u7State.checkedPosture.includes(id)) {
+        playSound('chime');
+        u7State.checkedPosture.push(id);
+        renderUnit7();
+      }
+    }
+
+    function u7NextStage() {
+      playSound('pop');
+      awardUnitStars(7, 1, 30);
+      u7State.stage = 'B';
+      renderUnit7();
+    }
+
+    function u7CheckSafety(isSafeChoice) {
+      const sc = U7_SAFETY_SCENARIOS[u7State.safetyIdx];
+      if (isSafeChoice === sc.safe) {
+        playSound('chime');
+        showToast(t('greatJob'), 'success');
+        u7State.safetyIdx++;
+        if (u7State.safetyIdx >= U7_SAFETY_SCENARIOS.length) {
+          u7State.stage = 'A';
+          u7State.checkedPosture = [];
+          u7State.safetyIdx = 0;
+          showUnitCompleteModal(7, '🛡️', 'پارێزەری سەلامەتی', 'Lab Safety Hero');
+          return;
+        }
+        renderUnit7();
+      } else {
+        playSound('oops');
+        showToast(t('tryAgain'), 'error');
+      }
+    }
+
+    /* =========================================================================
+       13. BONUS: GRAND CHAMPION BOSS QUIZ & PRINTABLE CERTIFICATE
+       ========================================================================= */
+    const BOSS_QUESTIONS = [
+      { ku: 'کام بەش هەموو بەشەکانی کۆمپیوتەر کۆنترۆڵ دەکات؟', en: 'Which part controls all the computer parts?', opts: ['System Unit', 'Printer', 'Speaker'], ans: 0 },
+      { ku: 'لە کۆمپیوتەردا (2 + 3) چییە؟', en: 'In a calculator, what is "2 + 3"?', opts: ['Output', 'Input', 'Recycle Bin'], ans: 1 },
+      { ku: 'بۆ کردنەوەی ئایکۆن (Open an icon) چی بەکاردەهێنین؟', en: 'What is used to open an icon?', opts: ['Double Click', 'Scroll Wheel', 'Spacebar'], ans: 0 },
+      { ku: 'کام دوگمە بۆشایی لە نێوان وشەکان دادەنێت؟', en: 'Which key leaves a space between words?', opts: ['Enter', 'Spacebar', 'Delete'], ans: 1 },
+      { ku: 'کام دوگمە پیتی گەورە (CAPITAL letters) دەنوسێت؟', en: 'Which key is used to type in CAPITAL letters?', opts: ['Caps Lock', 'Arrow key', 'Ctrl'], ans: 0 },
+      { ku: 'کاتێک فایلێک دەسڕیتەوە (Delete)، دەچێتە کوێ؟', en: 'When you delete a file or folder, where does it go?', opts: ['MS Paint', 'Recycle Bin', 'WordPad'], ans: 1 },
+      { ku: 'هێڵی درێژی خوارەوەی Desktop پێی دەوترێت چی؟', en: 'What is the long horizontal bar at the bottom of the desktop?', opts: ['Taskbar', 'Title bar', 'Pointer'], ans: 0 },
+      { ku: 'بۆچی فایلەکەمان لە WordPad خەزن (Save) دەکەین؟', en: 'Why do we Save our work in WordPad?', opts: ['To delete it', 'So we do not lose it when switching off', 'To change wallpaper'], ans: 1 },
+      { ku: 'لە MS Paint، کام ئامراز شێوەکان بە ڕەنگ پڕدەکاتەوە؟', en: 'In MS Paint, which tool fills shapes with color?', opts: ['Eraser', 'Fill with Color', 'Text tool'], ans: 1 },
+      { ku: 'کامەیان یاسایەکی سەلامەتی تاقیگەی کۆمپیوتەرە؟', en: 'Which is a safe rule in the computer lab?', opts: ['Touch with wet hands', 'Run in the lab', 'Sit properly'], ans: 2 }
+    ];
+
+    const bossState = { idx: 0, score: 0, finished: false };
+
+    function renderBossQuiz() {
+      const root = document.getElementById('app-root');
+      if (bossState.finished) {
+        if (bossState.score > state.progress.bossBest) {
+          state.progress.bossBest = bossState.score;
+          state.progress.xp += bossState.score * 15;
+          saveProgress();
+        }
+        root.innerHTML = `
+          <div class="bg-white dark:bg-slate-800 rounded-3xl p-6 shadow-xl text-center space-y-4 max-w-lg mx-auto">
+            <div class="text-6xl animate-bounce-slow">🏆</div>
+            <h2 class="text-2xl font-extrabold text-amber-600 dark:text-amber-300">${bi('تاقیکردنەوەکەت تەواوکرد!', 'Boss Quiz Complete!')}</h2>
+            <div class="text-4xl font-extrabold">${bossState.score} / ${BOSS_QUESTIONS.length}</div>
+            <div class="flex flex-wrap gap-3 justify-center pt-2">
+              <button onclick="openCertificateModal()" class="btn-3d bg-gradient-to-r from-amber-500 to-orange-500 text-white font-extrabold px-6 py-3 rounded-2xl">
+                📜 ${bi('بینینی بڕوانامەکەم', 'View My Certificate')}
+              </button>
+              <button onclick="bossState.idx=0; bossState.score=0; bossState.finished=false; goHome();" class="btn-3d bg-slate-200 dark:bg-slate-700 font-bold px-5 py-3 rounded-2xl">
+                🗺️ ${t('backMap')}
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const q = BOSS_QUESTIONS[bossState.idx];
+      root.innerHTML = `
+        <div class="flex items-center justify-between mb-4 bg-white dark:bg-slate-800 p-3.5 rounded-3xl shadow-sm">
+          <button onclick="goHome()" class="btn-3d bg-slate-100 dark:bg-slate-700 px-3.5 py-2 rounded-2xl text-xs font-bold">🗺️ ${t('backMap')}</button>
+          <span class="font-extrabold text-amber-600 dark:text-amber-300">🏆 Boss Quiz (${bossState.idx + 1}/10)</span>
+          <span class="font-bold text-sm">⭐ ${bossState.score}</span>
+        </div>
+        <div class="bg-white dark:bg-slate-800 rounded-3xl p-5 sm:p-6 shadow-md space-y-5 max-w-2xl mx-auto">
+          <div class="bg-amber-50 dark:bg-amber-900/30 border-2 border-amber-300 rounded-2xl p-4 text-center font-extrabold text-base sm:text-xl">
+            ${bi(q.ku, q.en)}
+          </div>
+          <div class="grid grid-cols-1 gap-3">
+            ${q.opts.map((opt, i) => `
+              <button onclick="answerBoss(${i})" class="btn-3d bg-slate-50 dark:bg-slate-700 hover:bg-sky-100 dark:hover:bg-sky-900/40 border-2 border-slate-200 dark:border-slate-600 p-4 rounded-2xl font-extrabold text-base">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function answerBoss(choice) {
+      const q = BOSS_QUESTIONS[bossState.idx];
+      if (choice === q.ans) {
+        playSound('chime');
+        bossState.score++;
+        showToast(t('greatJob'), 'success');
+      } else {
+        playSound('oops');
+        showToast(bi('وەڵامی دروست: ', 'Correct answer: ') + q.opts[q.ans], 'error');
+      }
+      bossState.idx++;
+      if (bossState.idx >= BOSS_QUESTIONS.length) {
+        bossState.finished = true;
+        playSound('fanfare');
+        launchConfetti();
+      }
+      renderBossQuiz();
+    }
+
+    function openCertificateModal() {
+      playSound('pop');
+      const totalStars = Object.values(state.progress.stars).reduce((a, b) => a + b, 0);
+      const nameVal = state.progress.childName || '';
+      openModal(`
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-extrabold text-lg">📜 ${bi('بڕوانامەی ئەستێرەی کۆمپیوتەر', 'Computer Star Certificate')}</h3>
+            <button onclick="closeModal()" class="text-xl font-bold px-2">✖</button>
+          </div>
+          <div>
+            <label class="block text-xs font-bold mb-1">${bi('ناوی خۆت بنووسە:', 'Type your name:')}</label>
+            <input id="cert-name-input" type="text" value="${nameVal}" oninput="updateCertName(this.value)" placeholder="${bi('بۆ نموونە: ئاریا...', 'e.g. Sara...')}" class="w-full px-4 py-2.5 rounded-xl border-2 border-indigo-300 dark:bg-slate-900 font-bold" />
+          </div>
+
+          <div id="certificate-printable" class="bg-gradient-to-br from-amber-50 via-white to-sky-50 text-slate-900 border-8 border-double border-amber-400 rounded-2xl p-6 text-center space-y-3 shadow-inner">
+            <div class="text-4xl">🏆💻⭐</div>
+            <div class="text-xs font-bold uppercase tracking-widest text-indigo-600">Skills Plus Computer Center • Level 1</div>
+            <h2 class="text-2xl font-extrabold text-amber-600">${bi('بڕوانامەی سەرکەوتن', 'Certificate of Achievement')}</h2>
+            <p class="text-sm text-slate-600">${bi('ئەم بڕوانامەیە پێشکەش دەکرێت بە ئەستێرەی کۆمپیوتەر:', 'Proudly presented to our Computer Star:')}</p>
+            <div id="cert-name-display" class="text-2xl sm:text-3xl font-extrabold text-indigo-800 border-b-2 border-indigo-300 inline-block px-6 pb-1 min-w-[160px]">
+              ${nameVal || bi('ناوەکەت لێرە دەردەکەوێت', 'Your Name')}
+            </div>
+            <p class="text-xs font-bold text-slate-600 pt-1">
+              ⭐ ${totalStars}/21 Stars &nbsp;•&nbsp; ⚡ ${state.progress.xp} XP &nbsp;•&nbsp; 🏆 Boss Quiz: ${state.progress.bossBest}/10
+            </p>
+          </div>
+
+          <div class="flex justify-center gap-3 pt-1">
+            <button onclick="window.print()" class="btn-3d bg-indigo-600 text-white font-bold px-5 py-2.5 rounded-2xl text-sm">🖨️ ${bi('چاپکردن (Print)', 'Print Certificate')}</button>
+            <button onclick="closeModal()" class="btn-3d bg-slate-200 dark:bg-slate-700 font-bold px-5 py-2.5 rounded-2xl text-sm">${bi('داخستن', 'Close')}</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function updateCertName(val) {
+      state.progress.childName = val;
+      saveProgress();
+      const disp = document.getElementById('cert-name-display');
+      if (disp) disp.textContent = val || bi('ناوەکەت لێرە دەردەکەوێت', 'Your Name');
+    }
+
+    /* =========================================================================
+       14. INITIALIZE APP
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      applyThemeAndLang();
+      renderCurrentView();
+    };
+  </script>
+</body>
+</html>
+```
